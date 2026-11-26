@@ -46,7 +46,8 @@ export function showFromEnv(env: NodeJS.ProcessEnv = process.env): Show {
   if (set === '0' || set === 'off') return 'off'
   if (set === 'browser' || set === 'host') return set
   // The Claude desktop app shows web pages in a pane of its own, beside the conversation: the app belongs there.
-  return env.CLAUDE_CODE_ENTRYPOINT === 'claude-desktop' ? 'host' : 'browser'
+  // So does pine (it starts every MCP server with PINE_AGENT): its agent's browser is shown beside the conversation.
+  return env.CLAUDE_CODE_ENTRYPOINT === 'claude-desktop' || env.PINE_AGENT ? 'host' : 'browser'
 }
 
 /**

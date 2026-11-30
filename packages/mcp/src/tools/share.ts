@@ -22,12 +22,12 @@ import type { ViewerSession } from '../viewer/server.js'
 const CHANGES_MODEL = new Set(['run_script', 'clear', 'load', 'restore', 'use_session'])
 
 /** Where an agent opens a page itself. Named for the host that has one, so the agent knows which tool is meant. */
-const OWN_PANE = 'your own browser pane, beside the conversation — in the Claude desktop app with `preview_start`, the Browser pane tool, and its `url` set to this link'
+const OWN_PANE = 'your own browser pane, beside the conversation — in the Claude desktop app with `preview_start`, the Browser pane tool, and its `url` set to this link; in pine with your `browser` tool, action `browser_navigate`, its `url` set to this link'
 
 /** How the app reaches the user, as the agent is told from the first turn on: it depends on the host (Show in share/session.ts). */
 const REACH: Record<Show, string> = {
   host:
-    'SHOWING IT IS YOUR JOB HERE: your host has a browser pane of its own, and the app belongs there — not in the user\'s other browser. The result of the first script that makes a model ends with "App: <link>". Open that link in your browser pane right then, before your next step: in the Claude desktop app with `preview_start`, the Browser pane tool, and its `url` set to the link. Open it ONCE per drawing — the pane stays live and follows every change, so never open or reload it after later scripts. Then tell the user in a few words that the model is in the browser pane; the link need not be in your answer. Only if you have no browser pane tool: call `view` with open: true, which opens the user\'s default browser, and say so. ',
+    'SHOWING IT IS YOUR JOB HERE: your host has a browser pane of its own, and the app belongs there — not in the user\'s other browser. The result of the first script that makes a model ends with "App: <link>". Open that link in your browser pane right then, before your next step: in the Claude desktop app with `preview_start`, the Browser pane tool, and its `url` set to the link; in pine with your `browser` tool, action `browser_navigate`, and its `url` set to the link. Open it ONCE per drawing — the pane stays live and follows every change, so never open or reload it after later scripts. Then tell the user in a few words that the model is in the browser pane; the link need not be in your answer. Only if you have no browser pane tool: call `view` with open: true, which opens the user\'s default browser, and say so. ',
   browser:
     'With the first model it opens by itself in the user\'s default browser, where there is one: the result of that script ends with "App: <link>" and says whether it did. Tell the user ONCE that the app is there, with the link on its own line. ',
   off: 'The result of the first script that makes a model ends with "App: <link>": give the user that link ONCE, on its own line. ',

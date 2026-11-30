@@ -697,6 +697,14 @@ live('the app is offered once, where the host shows it: its own browser pane, or
     // What each agent knows from its first turn on: showing the app is the desktop agent's job, the terminal's opens by itself.
     const told = (await desktop.init()).result.instructions
     assert.ok(/SHOWING IT IS YOUR JOB HERE/.test(told) && /`preview_start`, the Browser pane tool/.test(told), 'the desktop agent is told that it opens the app, and with which tool')
+    // pine shows its agent's browser beside the conversation too: the app is opened there, with pine's tool.
+    const pine = shim({ ...env, PINE_AGENT: 'cad' })
+    try {
+      const toldPine = (await pine.init()).result.instructions
+      assert.ok(/SHOWING IT IS YOUR JOB HERE/.test(toldPine) && /in pine with your `browser` tool, action `browser_navigate`/.test(toldPine), 'the pine agent is told that it opens the app, and with which tool')
+    } finally {
+      await pine.exit()
+    }
     const toldTerminal = (await terminal.init()).result.instructions
     assert.ok(/it opens by itself in the user's default browser/.test(toldTerminal) && !/browser pane/.test(toldTerminal), 'the terminal agent is told nothing of panes')
     // The app is a drawing's: its link is there once the drawing is.

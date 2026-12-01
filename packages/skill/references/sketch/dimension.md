@@ -45,7 +45,7 @@ Creates dimensional constraints — active constraints that drive the solver to 
 
 ## Gotchas
 
-- **`dimPos` at creation fails for HD/VD point pairs** — `Function InitDimensionByPosition not found` (call throws). Create without `dimPos`, then `updateDimensionPosition`. (ANGLE sector `dimPos` is unaffected.)
+- **`dimPos` at creation fails for every type except ANGLE** — OFFSET, HORIZONTAL_DISTANCE, VERTICAL_DISTANCE and RADIUS all answer maxLevel 51 `Function InitDimensionByPosition not found`, create no dimension and leave the geometry as it was. Create without `dimPos`, then `updateDimensionPosition`. (ANGLE takes its sector `dimPos` as before.)
 - **HD/VD point-pair dims are UNSIGNED and branch-keeping:** geomIds order irrelevant, `value` is absolute, and the solver keeps the SEED's side (up/down, left/right) even when the seed is far off. The side is encoded ONLY by the seed; a LARGE driving jump (cascade moving the anchor further than the local feature scale) can re-solve onto the MIRROR branch — all constraints satisfied, lgsState 1, updateDimension result 2, geometry on the wrong side. ANSI tooth sketch: teeth 21→24 in one update flipped working-arc centers below their anchor; **stepping 21→22→23→24 kept the correct branch, float-exact**. Step large changes or add side-encoding constraints.
 - **Negative values at creation fail** — `Couldn't set the value for dimension` (51). Via `updateDimension`: result 0, geometry takes `|value|`.
 - **Over-constraining** — what the call returns depends on the extra dim:

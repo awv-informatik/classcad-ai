@@ -15,7 +15,7 @@ Creates a linear pattern feature that repeats target features along one or two d
 - `dir2` — optional second direction (same sub-params; `count` defaults to 1). Grid total = dir1.count × dir2.count.
 - `name` — default `"LinearPattern"`
 
-`inverted`/`merged` are numeric 0/1, not JS booleans or `'TRUE'`/`'FALSE'`.
+`inverted`/`merged` take `0`/`1` or JS `false`/`true`, not the strings `'TRUE'`/`'FALSE'`.
 
 ## Return Value
 
@@ -24,6 +24,7 @@ Feature ID (numeric), maxLevel=31. null on failure (maxLevel=51).
 ## Gotchas
 
 - **The pattern consumes its targets** — pattern a fresh body for each new pattern.
+- **Several targets with `merged: 1` become one body**: two cylinders × count 4 → one feature holding all 8, which subtracts from a plate in one `part.boolean` (plate 200×200×10 minus 8 holes d 10: 393716.80, unchanged after `common.recalc`).
 - **count=0 errors with a misleading message** (code 1004 "id must be provided"). Minimum count is 1.
 
 ## Common Errors

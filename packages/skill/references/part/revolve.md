@@ -14,7 +14,7 @@ Parametric revolve feature: rotates a closed 2D sketch profile around an axis (c
 - `references` — **required** (despite bracket notation in docs). Region IDs or contour element IDs — both work identically. Closed profile
 - `axisIds` — **required**. Single line `[workAxisId | sketchLineId | brepEdgeId]`, or two points `[p1, p2]` (work points, sketch points, brep vertices)
 - `startAngle` — radians (default 0); `endAngle` — radians (default 2*PI). Numbers, formulas, or expressions: `Math.PI / 2`, `'C:PI/2'`, `'@expr.ANG'`
-- `inverted` — **integer** `0` (default, CCW) or `1` (CW). NOT JS `true`/`false`, NOT `'TRUE'`/`'FALSE'`
+- `inverted` — `0` / `false` (default, CCW) or `1` / `true` (CW); numbers and JS booleans both work. NOT the strings `'TRUE'`/`'FALSE'`
 - `name` — default "Revolve"
 
 ## Angle Behavior

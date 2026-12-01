@@ -9,7 +9,7 @@ Loads a product from data, file, or URL into an existing assembly **as a templat
 ## Key Parameters
 
 - Source, one of: `data` (string from `common.save` or `assembly.exportNode`), `file` (absolute path on the ClassCAD server), `url`. None → "Either data, file or url must be provided to load content from."
-- `format` — `'OFB'` (default) or `'STP'` only. IWP, STL, SCG are NOT supported (unlike `common.load`, which also accepts IWP)
+- `format` — `'OFB'` (default), `'STP'` or `'SCG'`; with `file` the ending decides (`Pin.scg` loads without `format`). IWP and STL are NOT supported (unlike `common.load`, which also accepts IWP). An SCG part comes as tree + graphics without BRep — see `exportDefinition.md` (SCG parts).
 - `encoding` — `'base64'`; `compression` — `'deflate'`. Both must match what was used on save
 - `ident` — string stored in the assembly's `IdentToIdMap` as `[identString, templateId]`, for external systems. No API looks templates up by ident — use `getPartTemplate({ name })`
 
@@ -34,7 +34,7 @@ Loads a product from data, file, or URL into an existing assembly **as a templat
 |---|---|
 | "Assembly building is not initialized!" | No `assembly.create` |
 | "Either data, file or url must be provided..." | No source |
-| "format is not valid. Possible values are: [\"OFB\",\"STP\"]" | Unsupported format |
+| "format is not valid. Possible values are: [\"OFB\",\"STP\",\"SCG\"]" | Unsupported format |
 | "Nothing could be found to import!" | Empty or corrupt data |
 | "Only loading drawings with one single root product is supported." | Multi-root file, or format mismatch (e.g. OFB data with `format: 'STP'` — no specific "wrong format" message) |
 

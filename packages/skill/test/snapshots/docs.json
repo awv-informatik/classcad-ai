@@ -141,8 +141,8 @@
   },
   "api/assembly": {
     "read": {
-      "chars": 241866,
-      "sha": "11ac1926b206",
+      "chars": 254981,
+      "sha": "8f85e0818e53",
       "headings": [
         "## assemblyTemplate([param])",
         "## calculateMassProperties(param)",
@@ -154,14 +154,17 @@
         "## deleteConstraint(param)",
         "## deleteInstance(param)",
         "## deleteTemplate(param)",
+        "## exportDefinition(param)",
         "## exportNode(param)",
         "## fastened(param)",
         "## fastenedOrigin(param)",
         "## finishMovingUnderConstraints(param)",
-        "## from(param)",
+        "## ~~from(param)~~",
         "## gear(param)",
         "## getAssemblyTemplate([param])",
         "## getCircularPattern(param)",
+        "## getCurrentInstance()",
+        "## getCurrentProduct()",
         "## getCylindrical(param)",
         "## getFastened(param)",
         "## getFastenedOrigin(param)",
@@ -169,6 +172,7 @@
         "## getGroup(param)",
         "## getInstance(param)",
         "## getLinearPattern(param)",
+        "## getMetadata([param])",
         "## getParallel(param)",
         "## getPartTemplate([param])",
         "## getPlanar(param)",
@@ -178,6 +182,7 @@
         "## getSpherical(param)",
         "## getWorkGeometry(param)",
         "## group(param)",
+        "## importDefinition(param)",
         "## instance(param)",
         "## linearPattern(param)",
         "## loadProduct(param)",
@@ -211,8 +216,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 241866,
-      "sha": "11ac1926b206",
+      "chars": 254981,
+      "sha": "8f85e0818e53",
       "headings": [
         "## assemblyTemplate([param])",
         "## calculateMassProperties(param)",
@@ -224,14 +229,17 @@
         "## deleteConstraint(param)",
         "## deleteInstance(param)",
         "## deleteTemplate(param)",
+        "## exportDefinition(param)",
         "## exportNode(param)",
         "## fastened(param)",
         "## fastenedOrigin(param)",
         "## finishMovingUnderConstraints(param)",
-        "## from(param)",
+        "## ~~from(param)~~",
         "## gear(param)",
         "## getAssemblyTemplate([param])",
         "## getCircularPattern(param)",
+        "## getCurrentInstance()",
+        "## getCurrentProduct()",
         "## getCylindrical(param)",
         "## getFastened(param)",
         "## getFastenedOrigin(param)",
@@ -239,6 +247,7 @@
         "## getGroup(param)",
         "## getInstance(param)",
         "## getLinearPattern(param)",
+        "## getMetadata([param])",
         "## getParallel(param)",
         "## getPartTemplate([param])",
         "## getPlanar(param)",
@@ -248,6 +257,7 @@
         "## getSpherical(param)",
         "## getWorkGeometry(param)",
         "## group(param)",
+        "## importDefinition(param)",
         "## instance(param)",
         "## linearPattern(param)",
         "## loadProduct(param)",
@@ -280,10 +290,53 @@
       ]
     }
   },
+  "api/brep": {
+    "read": {
+      "chars": 18417,
+      "sha": "14a12431c950",
+      "headings": [
+        "## getAdjacentFaces()",
+        "## getEdges()",
+        "## getEdgesOfFace()",
+        "## getEdgesOfVertex()",
+        "## getElementInfo()",
+        "## getElementType()",
+        "## getFaces()",
+        "## getFacesOfEdge()",
+        "## getFacesOfVertex()",
+        "## getLoopsOfFace()",
+        "## getTangentContinuation()",
+        "## getVertices()",
+        "## getVerticesOfEdge()",
+        "## getVerticesOfFace()"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 18417,
+      "sha": "14a12431c950",
+      "headings": [
+        "## getAdjacentFaces()",
+        "## getEdges()",
+        "## getEdgesOfFace()",
+        "## getEdgesOfVertex()",
+        "## getElementInfo()",
+        "## getElementType()",
+        "## getFaces()",
+        "## getFacesOfEdge()",
+        "## getFacesOfVertex()",
+        "## getLoopsOfFace()",
+        "## getTangentContinuation()",
+        "## getVertices()",
+        "## getVerticesOfEdge()",
+        "## getVerticesOfFace()"
+      ]
+    }
+  },
   "api/common": {
     "read": {
-      "chars": 45765,
-      "sha": "f489dca7f472",
+      "chars": 51300,
+      "sha": "7c9a384949b4",
       "headings": [
         "## batch(param)",
         "## clear([param])",
@@ -293,9 +346,11 @@
         "## getClassFileVersion()",
         "## getDatabaseSettings()",
         "## getFacetingParameters()",
+        "## getPlan()",
         "## getUserData(param)",
         "## getUserDataKeys(param)",
         "## load(param)",
+        "## migrateReferencing(param)",
         "## recalc()",
         "## removeUserData(param)",
         "## requestVisualisation(param)",
@@ -311,8 +366,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 45765,
-      "sha": "f489dca7f472",
+      "chars": 51300,
+      "sha": "7c9a384949b4",
       "headings": [
         "## batch(param)",
         "## clear([param])",
@@ -322,9 +377,11 @@
         "## getClassFileVersion()",
         "## getDatabaseSettings()",
         "## getFacetingParameters()",
+        "## getPlan()",
         "## getUserData(param)",
         "## getUserDataKeys(param)",
         "## load(param)",
+        "## migrateReferencing(param)",
         "## recalc()",
         "## removeUserData(param)",
         "## requestVisualisation(param)",
@@ -341,8 +398,8 @@
   },
   "api/curve": {
     "read": {
-      "chars": 43056,
-      "sha": "94f17c5aa671",
+      "chars": 45936,
+      "sha": "b0b5f371f64c",
       "headings": [
         "## advancedPolyline(param)",
         "## arcBy3Points(param)",
@@ -369,8 +426,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 43056,
-      "sha": "94f17c5aa671",
+      "chars": 45936,
+      "sha": "b0b5f371f64c",
       "headings": [
         "## advancedPolyline(param)",
         "## arcBy3Points(param)",
@@ -474,8 +531,8 @@
   },
   "api/part": {
     "read": {
-      "chars": 261255,
-      "sha": "19454fdffa01",
+      "chars": 290909,
+      "sha": "5f19ed1e1937",
       "headings": [
         "## boolean(param)",
         "## box(param)",
@@ -485,6 +542,7 @@
         "## closeFeature(param)",
         "## compositeCurve(param)",
         "## cone(param)",
+        "## convertToTemplate(param)",
         "## create([param])",
         "## createUncommitedObject(param)",
         "## cylinder(param)",
@@ -497,16 +555,19 @@
         "## fillet(param)",
         "## getBrepGeometryByIndex(param)",
         "## getBrepGeometryIndex(param)",
+        "## getCurrentProduct()",
         "## getExpression(param)",
         "## getFeature(param)",
         "## getGeometryIds(param)",
         "## getGeometryPositions(param)",
+        "## getMetadata([param])",
         "## getSketch(param)",
         "## getSketchRegion(param)",
         "## getWorkGeometry(param)",
         "## importFeature(param)",
         "## linearPattern(param)",
         "## linkWithExpression(param)",
+        "## loadImportedSolids(param)",
         "## mirror(param)",
         "## openFeature(param)",
         "## operationMoveBefore(param)",
@@ -557,8 +618,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 261255,
-      "sha": "19454fdffa01",
+      "chars": 290909,
+      "sha": "5f19ed1e1937",
       "headings": [
         "## boolean(param)",
         "## box(param)",
@@ -568,6 +629,7 @@
         "## closeFeature(param)",
         "## compositeCurve(param)",
         "## cone(param)",
+        "## convertToTemplate(param)",
         "## create([param])",
         "## createUncommitedObject(param)",
         "## cylinder(param)",
@@ -580,16 +642,19 @@
         "## fillet(param)",
         "## getBrepGeometryByIndex(param)",
         "## getBrepGeometryIndex(param)",
+        "## getCurrentProduct()",
         "## getExpression(param)",
         "## getFeature(param)",
         "## getGeometryIds(param)",
         "## getGeometryPositions(param)",
+        "## getMetadata([param])",
         "## getSketch(param)",
         "## getSketchRegion(param)",
         "## getWorkGeometry(param)",
         "## importFeature(param)",
         "## linearPattern(param)",
         "## linkWithExpression(param)",
+        "## loadImportedSolids(param)",
         "## mirror(param)",
         "## openFeature(param)",
         "## operationMoveBefore(param)",
@@ -641,11 +706,12 @@
   },
   "api/sketch": {
     "read": {
-      "chars": 108156,
-      "sha": "6cb8521f0b84",
+      "chars": 126857,
+      "sha": "df69167619ff",
       "headings": [
         "## arcBy3Points(param)",
         "## arcByCenter(param)",
+        "## bezier(param)",
         "## changeReferenceGeometry(param)",
         "## circle(param)",
         "## circularPattern(param)",
@@ -668,6 +734,7 @@
         "## getPositions(param)",
         "## getSketchRegion(param)",
         "## getTopologyInfo(param)",
+        "## interpolationSpline(param)",
         "## line(param)",
         "## linearPattern(param)",
         "## loadFrom(param)",
@@ -682,6 +749,7 @@
         "## setReferences(param)",
         "## setWorkPlane(param)",
         "## sketchRegion(param)",
+        "## spline(param)",
         "## ~~splitAllCurves(param)~~",
         "## splitCurve(param)",
         "## ~~splitCurves(param)~~",
@@ -698,11 +766,12 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 108156,
-      "sha": "6cb8521f0b84",
+      "chars": 126857,
+      "sha": "df69167619ff",
       "headings": [
         "## arcBy3Points(param)",
         "## arcByCenter(param)",
+        "## bezier(param)",
         "## changeReferenceGeometry(param)",
         "## circle(param)",
         "## circularPattern(param)",
@@ -725,6 +794,7 @@
         "## getPositions(param)",
         "## getSketchRegion(param)",
         "## getTopologyInfo(param)",
+        "## interpolationSpline(param)",
         "## line(param)",
         "## linearPattern(param)",
         "## loadFrom(param)",
@@ -739,6 +809,7 @@
         "## setReferences(param)",
         "## setWorkPlane(param)",
         "## sketchRegion(param)",
+        "## spline(param)",
         "## ~~splitAllCurves(param)~~",
         "## splitCurve(param)",
         "## ~~splitCurves(param)~~",
@@ -846,8 +917,8 @@
   },
   "assembly/calculateMassProperties": {
     "read": {
-      "chars": 3946,
-      "sha": "1ba96747ce34",
+      "chars": 4142,
+      "sha": "a0c95c9df551",
       "headings": [
         "# assembly.calculateMassProperties",
         "## Key Parameters",
@@ -859,8 +930,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3946,
-      "sha": "1ba96747ce34",
+      "chars": 4142,
+      "sha": "a0c95c9df551",
       "headings": [
         "# assembly.calculateMassProperties",
         "## Key Parameters",
@@ -1121,10 +1192,39 @@
       ]
     }
   },
+  "assembly/exportDefinition": {
+    "read": {
+      "chars": 4107,
+      "sha": "c48bd34a7063",
+      "headings": [
+        "# assembly.exportDefinition",
+        "## Key Parameters",
+        "## Return Value",
+        "## Round trip",
+        "## SCG parts (`partFormat: 'SCG'`)",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 4107,
+      "sha": "c48bd34a7063",
+      "headings": [
+        "# assembly.exportDefinition",
+        "## Key Parameters",
+        "## Return Value",
+        "## Round trip",
+        "## SCG parts (`partFormat: 'SCG'`)",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
   "assembly/exportNode": {
     "read": {
-      "chars": 2918,
-      "sha": "d6dc911784d8",
+      "chars": 2930,
+      "sha": "aa486a700e80",
       "headings": [
         "# assembly.exportNode",
         "## Key Parameters",
@@ -1138,8 +1238,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 2918,
-      "sha": "d6dc911784d8",
+      "chars": 2930,
+      "sha": "aa486a700e80",
       "headings": [
         "# assembly.exportNode",
         "## Key Parameters",
@@ -1226,44 +1326,18 @@
   },
   "assembly/from": {
     "read": {
-      "chars": 9413,
-      "sha": "d9d50f605b64",
+      "chars": 330,
+      "sha": "9bb299892d3e",
       "headings": [
-        "# assembly.from",
-        "## Schema versions",
-        "## Top-level fields",
-        "## Template",
-        "## Instance",
-        "## Constraint",
-        "### Mate",
-        "## Return Value",
-        "## Gotchas",
-        "## Common Errors",
-        "## When to use",
-        "## Working Example (v1)",
-        "### Sub-assembly",
-        "## Related"
+        "# assembly.from"
       ]
     },
     "describe": {
       "kind": "doc",
-      "chars": 9413,
-      "sha": "d9d50f605b64",
+      "chars": 330,
+      "sha": "9bb299892d3e",
       "headings": [
-        "# assembly.from",
-        "## Schema versions",
-        "## Top-level fields",
-        "## Template",
-        "## Instance",
-        "## Constraint",
-        "### Mate",
-        "## Return Value",
-        "## Gotchas",
-        "## Common Errors",
-        "## When to use",
-        "## Working Example (v1)",
-        "### Sub-assembly",
-        "## Related"
+        "# assembly.from"
       ]
     }
   },
@@ -1368,6 +1442,54 @@
       ]
     }
   },
+  "assembly/getCurrentInstance": {
+    "read": {
+      "chars": 1010,
+      "sha": "259e97935634",
+      "headings": [
+        "# assembly.getCurrentInstance",
+        "## Return Value",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 1010,
+      "sha": "259e97935634",
+      "headings": [
+        "# assembly.getCurrentInstance",
+        "## Return Value",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "assembly/getCurrentProduct": {
+    "read": {
+      "chars": 1428,
+      "sha": "cda205123805",
+      "headings": [
+        "# assembly.getCurrentProduct",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 1428,
+      "sha": "cda205123805",
+      "headings": [
+        "# assembly.getCurrentProduct",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
   "assembly/getFastened": {
     "read": {
       "chars": 3001,
@@ -1450,6 +1572,31 @@
         "## Return Value",
         "## Gotchas",
         "## Common Errors",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "assembly/getMetadata": {
+    "read": {
+      "chars": 2309,
+      "sha": "874a506a1477",
+      "headings": [
+        "# assembly.getMetadata",
+        "## Key Parameters",
+        "## Return Value",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 2309,
+      "sha": "874a506a1477",
+      "headings": [
+        "# assembly.getMetadata",
+        "## Key Parameters",
+        "## Return Value",
         "## Working Example",
         "## Related"
       ]
@@ -1573,6 +1720,51 @@
       ]
     }
   },
+  "assembly/importDefinition": {
+    "read": {
+      "chars": 10846,
+      "sha": "bc48266de9df",
+      "headings": [
+        "# assembly.importDefinition",
+        "## Parameters",
+        "## Schema versions",
+        "## Top-level fields",
+        "## Template",
+        "## Instance",
+        "## Constraint",
+        "### Mate",
+        "## Return Value",
+        "## Gotchas",
+        "## Common Errors",
+        "## When to use",
+        "## Working Example (v1)",
+        "### Sub-assembly",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 10846,
+      "sha": "bc48266de9df",
+      "headings": [
+        "# assembly.importDefinition",
+        "## Parameters",
+        "## Schema versions",
+        "## Top-level fields",
+        "## Template",
+        "## Instance",
+        "## Constraint",
+        "### Mate",
+        "## Return Value",
+        "## Gotchas",
+        "## Common Errors",
+        "## When to use",
+        "## Working Example (v1)",
+        "### Sub-assembly",
+        "## Related"
+      ]
+    }
+  },
   "assembly/instance": {
     "read": {
       "chars": 3790,
@@ -1637,8 +1829,8 @@
   },
   "assembly/loadProduct": {
     "read": {
-      "chars": 3841,
-      "sha": "1aabf180e6e8",
+      "chars": 4010,
+      "sha": "b5e271cce4b0",
       "headings": [
         "# assembly.loadProduct",
         "## Prerequisites",
@@ -1653,8 +1845,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3841,
-      "sha": "1aabf180e6e8",
+      "chars": 4010,
+      "sha": "b5e271cce4b0",
       "headings": [
         "# assembly.loadProduct",
         "## Prerequisites",
@@ -2093,13 +2285,423 @@
       ]
     }
   },
+  "brep/generic": {
+    "read": {
+      "chars": 5618,
+      "sha": "01a5072b1544",
+      "headings": [
+        "# brep — topology queries",
+        "## The ids",
+        "## Calling convention",
+        "## Info objects (`getInfo: true`, `getElementInfo`)",
+        "## Types (`getElementType`)",
+        "## Topology facts to count on",
+        "## Recipes",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 5618,
+      "sha": "01a5072b1544",
+      "headings": [
+        "# brep — topology queries",
+        "## The ids",
+        "## Calling convention",
+        "## Info objects (`getInfo: true`, `getElementInfo`)",
+        "## Types (`getElementType`)",
+        "## Topology facts to count on",
+        "## Recipes",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getAdjacentFaces": {
+    "read": {
+      "chars": 995,
+      "sha": "71fe92c5d29a",
+      "headings": [
+        "# brep.getAdjacentFaces",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 995,
+      "sha": "71fe92c5d29a",
+      "headings": [
+        "# brep.getAdjacentFaces",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getEdges": {
+    "read": {
+      "chars": 1099,
+      "sha": "501dd59b011c",
+      "headings": [
+        "# brep.getEdges",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 1099,
+      "sha": "501dd59b011c",
+      "headings": [
+        "# brep.getEdges",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getEdgesOfFace": {
+    "read": {
+      "chars": 890,
+      "sha": "2deaa75584cb",
+      "headings": [
+        "# brep.getEdgesOfFace",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 890,
+      "sha": "2deaa75584cb",
+      "headings": [
+        "# brep.getEdgesOfFace",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getEdgesOfVertex": {
+    "read": {
+      "chars": 917,
+      "sha": "3482095ccd97",
+      "headings": [
+        "# brep.getEdgesOfVertex",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 917,
+      "sha": "3482095ccd97",
+      "headings": [
+        "# brep.getEdgesOfVertex",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getElementInfo": {
+    "read": {
+      "chars": 951,
+      "sha": "08742aaf9186",
+      "headings": [
+        "# brep.getElementInfo",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 951,
+      "sha": "08742aaf9186",
+      "headings": [
+        "# brep.getElementInfo",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getElementType": {
+    "read": {
+      "chars": 1041,
+      "sha": "535468d7bfd9",
+      "headings": [
+        "# brep.getElementType",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 1041,
+      "sha": "535468d7bfd9",
+      "headings": [
+        "# brep.getElementType",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getFaces": {
+    "read": {
+      "chars": 1060,
+      "sha": "73238278f3ee",
+      "headings": [
+        "# brep.getFaces",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 1060,
+      "sha": "73238278f3ee",
+      "headings": [
+        "# brep.getFaces",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getFacesOfEdge": {
+    "read": {
+      "chars": 841,
+      "sha": "5166529a687c",
+      "headings": [
+        "# brep.getFacesOfEdge",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 841,
+      "sha": "5166529a687c",
+      "headings": [
+        "# brep.getFacesOfEdge",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getFacesOfVertex": {
+    "read": {
+      "chars": 795,
+      "sha": "6d0b877f6849",
+      "headings": [
+        "# brep.getFacesOfVertex",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 795,
+      "sha": "6d0b877f6849",
+      "headings": [
+        "# brep.getFacesOfVertex",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getLoopsOfFace": {
+    "read": {
+      "chars": 1190,
+      "sha": "8dabaed5d697",
+      "headings": [
+        "# brep.getLoopsOfFace",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 1190,
+      "sha": "8dabaed5d697",
+      "headings": [
+        "# brep.getLoopsOfFace",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getTangentContinuation": {
+    "read": {
+      "chars": 1733,
+      "sha": "d128e99eed59",
+      "headings": [
+        "# brep.getTangentContinuation",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 1733,
+      "sha": "d128e99eed59",
+      "headings": [
+        "# brep.getTangentContinuation",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getVertices": {
+    "read": {
+      "chars": 899,
+      "sha": "11d2b7fb875c",
+      "headings": [
+        "# brep.getVertices",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 899,
+      "sha": "11d2b7fb875c",
+      "headings": [
+        "# brep.getVertices",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getVerticesOfEdge": {
+    "read": {
+      "chars": 754,
+      "sha": "33416ef3c1cd",
+      "headings": [
+        "# brep.getVerticesOfEdge",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 754,
+      "sha": "33416ef3c1cd",
+      "headings": [
+        "# brep.getVerticesOfEdge",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "brep/getVerticesOfFace": {
+    "read": {
+      "chars": 820,
+      "sha": "cb6d73663a1a",
+      "headings": [
+        "# brep.getVerticesOfFace",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 820,
+      "sha": "cb6d73663a1a",
+      "headings": [
+        "# brep.getVerticesOfFace",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
   "common/batch": {
     "read": {
-      "chars": 2146,
-      "sha": "f8581ef8612d",
+      "chars": 4146,
+      "sha": "dd69f3202ebe",
       "headings": [
         "# common.batch",
         "## Key Parameters",
+        "## References to earlier results",
         "## Return Value",
         "## Gotchas",
         "## Common Errors",
@@ -2109,11 +2711,12 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 2146,
-      "sha": "f8581ef8612d",
+      "chars": 4146,
+      "sha": "dd69f3202ebe",
       "headings": [
         "# common.batch",
         "## Key Parameters",
+        "## References to earlier results",
         "## Return Value",
         "## Gotchas",
         "## Common Errors",
@@ -2320,8 +2923,8 @@
   },
   "common/format-comparison": {
     "read": {
-      "chars": 3939,
-      "sha": "6d9d1e5a2ce7",
+      "chars": 4358,
+      "sha": "a57305d78299",
       "headings": [
         "# Format Comparison — OFB vs STP vs STL vs SCG vs IWP vs DXF",
         "## Quick Decision Table",
@@ -2336,8 +2939,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3939,
-      "sha": "6d9d1e5a2ce7",
+      "chars": 4358,
+      "sha": "a57305d78299",
       "headings": [
         "# Format Comparison — OFB vs STP vs STL vs SCG vs IWP vs DXF",
         "## Quick Decision Table",
@@ -2462,8 +3065,8 @@
   },
   "common/getDatabaseSettings": {
     "read": {
-      "chars": 3693,
-      "sha": "da4f0cf0b3c2",
+      "chars": 4174,
+      "sha": "d6276b04723d",
       "headings": [
         "# common.getDatabaseSettings",
         "## Key Fields",
@@ -2478,8 +3081,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3693,
-      "sha": "da4f0cf0b3c2",
+      "chars": 4174,
+      "sha": "d6276b04723d",
       "headings": [
         "# common.getDatabaseSettings",
         "## Key Fields",
@@ -2510,6 +3113,29 @@
       "sha": "8eb45e1ca87d",
       "headings": [
         "# common.getFacetingParameters",
+        "## Return Value",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "common/getPlan": {
+    "read": {
+      "chars": 989,
+      "sha": "ebd162258d56",
+      "headings": [
+        "# common.getPlan",
+        "## Return Value",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 989,
+      "sha": "ebd162258d56",
+      "headings": [
+        "# common.getPlan",
         "## Return Value",
         "## Working Example",
         "## Related"
@@ -2576,8 +3202,8 @@
   },
   "common/load": {
     "read": {
-      "chars": 3817,
-      "sha": "85e669dfc882",
+      "chars": 4480,
+      "sha": "78122f078478",
       "headings": [
         "# common.load",
         "## Prerequisites",
@@ -2592,8 +3218,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3817,
-      "sha": "85e669dfc882",
+      "chars": 4480,
+      "sha": "78122f078478",
       "headings": [
         "# common.load",
         "## Prerequisites",
@@ -2602,6 +3228,33 @@
         "## Formats",
         "## Gotchas",
         "## Common Errors",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "common/migrateReferencing": {
+    "read": {
+      "chars": 2145,
+      "sha": "a09007faa367",
+      "headings": [
+        "# common.migrateReferencing",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 2145,
+      "sha": "a09007faa367",
+      "headings": [
+        "# common.migrateReferencing",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
         "## Working Example",
         "## Related"
       ]
@@ -2708,8 +3361,8 @@
   },
   "common/save": {
     "read": {
-      "chars": 3912,
-      "sha": "61453d8345cc",
+      "chars": 4591,
+      "sha": "094b0fc6c4e9",
       "headings": [
         "# common.save",
         "## Prerequisites",
@@ -2724,8 +3377,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3912,
-      "sha": "61453d8345cc",
+      "chars": 4591,
+      "sha": "094b0fc6c4e9",
       "headings": [
         "# common.save",
         "## Prerequisites",
@@ -2772,8 +3425,8 @@
   },
   "common/setDatabaseSettings": {
     "read": {
-      "chars": 4725,
-      "sha": "367e0727e498",
+      "chars": 5065,
+      "sha": "7c3bb8fc667d",
       "headings": [
         "# common.setDatabaseSettings",
         "## Key Parameters",
@@ -2789,8 +3442,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 4725,
-      "sha": "367e0727e498",
+      "chars": 5065,
+      "sha": "7c3bb8fc667d",
       "headings": [
         "# common.setDatabaseSettings",
         "## Key Parameters",
@@ -3055,8 +3708,8 @@
   },
   "curve/arcByCenter": {
     "read": {
-      "chars": 4099,
-      "sha": "0047f366f13c",
+      "chars": 5074,
+      "sha": "65368de8797e",
       "headings": [
         "# curve.arcByCenter",
         "## Key Parameters",
@@ -3070,8 +3723,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 4099,
-      "sha": "0047f366f13c",
+      "chars": 5074,
+      "sha": "65368de8797e",
       "headings": [
         "# curve.arcByCenter",
         "## Key Parameters",
@@ -3237,11 +3890,11 @@
   },
   "curve/interpolationCurve": {
     "read": {
-      "chars": 2701,
-      "sha": "8150789297df",
+      "chars": 3712,
+      "sha": "cfff8b5bf9d8",
       "headings": [
         "# curve.interpolationCurve",
-        "## Key Parameters (only these two)",
+        "## Key Parameters",
         "## Return Value",
         "## Gotchas",
         "## Interpolation vs Bezier",
@@ -3252,11 +3905,11 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 2701,
-      "sha": "8150789297df",
+      "chars": 3712,
+      "sha": "cfff8b5bf9d8",
       "headings": [
         "# curve.interpolationCurve",
-        "## Key Parameters (only these two)",
+        "## Key Parameters",
         "## Return Value",
         "## Gotchas",
         "## Interpolation vs Bezier",
@@ -3299,8 +3952,8 @@
   },
   "curve/polyline2d": {
     "read": {
-      "chars": 4173,
-      "sha": "e1d18a9ca69d",
+      "chars": 4304,
+      "sha": "6843b84c0298",
       "headings": [
         "# curve.polyline2d",
         "## Key Parameters",
@@ -3313,8 +3966,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 4173,
-      "sha": "e1d18a9ca69d",
+      "chars": 4304,
+      "sha": "6843b84c0298",
       "headings": [
         "# curve.polyline2d",
         "## Key Parameters",
@@ -3753,8 +4406,8 @@
   },
   "part/calculateMassProperties": {
     "read": {
-      "chars": 4119,
-      "sha": "d58b3826bffe",
+      "chars": 4743,
+      "sha": "f897a9b877f4",
       "headings": [
         "# part.calculateMassProperties",
         "## Key Parameters",
@@ -3769,8 +4422,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 4119,
-      "sha": "d58b3826bffe",
+      "chars": 4743,
+      "sha": "f897a9b877f4",
       "headings": [
         "# part.calculateMassProperties",
         "## Key Parameters",
@@ -3786,11 +4439,12 @@
   },
   "part/chamfer": {
     "read": {
-      "chars": 4979,
-      "sha": "531eb0477eac",
+      "chars": 6599,
+      "sha": "61d0acfc597f",
       "headings": [
         "# part.chamfer",
         "## Key Parameters",
+        "## Faces and tangent chains",
         "## Return Value",
         "## Gotchas",
         "## updateChamfer",
@@ -3800,11 +4454,12 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 4979,
-      "sha": "531eb0477eac",
+      "chars": 6599,
+      "sha": "61d0acfc597f",
       "headings": [
         "# part.chamfer",
         "## Key Parameters",
+        "## Faces and tangent chains",
         "## Return Value",
         "## Gotchas",
         "## updateChamfer",
@@ -3815,8 +4470,8 @@
   },
   "part/circularPattern": {
     "read": {
-      "chars": 4797,
-      "sha": "72c95266e6de",
+      "chars": 4957,
+      "sha": "fcb13cc2bf6b",
       "headings": [
         "# part.circularPattern",
         "## Key Parameters",
@@ -3829,8 +4484,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 4797,
-      "sha": "72c95266e6de",
+      "chars": 4957,
+      "sha": "fcb13cc2bf6b",
       "headings": [
         "# part.circularPattern",
         "## Key Parameters",
@@ -3901,6 +4556,33 @@
         "## Gotchas",
         "## Common Errors",
         "## updateCone",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "part/convertToTemplate": {
+    "read": {
+      "chars": 1788,
+      "sha": "e4f372b943cd",
+      "headings": [
+        "# part.convertToTemplate",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 1788,
+      "sha": "e4f372b943cd",
+      "headings": [
+        "# part.convertToTemplate",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
         "## Working Example",
         "## Related"
       ]
@@ -4137,8 +4819,8 @@
   },
   "part/expression": {
     "read": {
-      "chars": 6947,
-      "sha": "363fe0e0f5cf",
+      "chars": 6997,
+      "sha": "3c86da1bdfca",
       "headings": [
         "# part.expression",
         "## Key Parameters",
@@ -4154,8 +4836,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 6947,
-      "sha": "363fe0e0f5cf",
+      "chars": 6997,
+      "sha": "3c86da1bdfca",
       "headings": [
         "# part.expression",
         "## Key Parameters",
@@ -4201,13 +4883,14 @@
   },
   "part/extrusion": {
     "read": {
-      "chars": 8327,
-      "sha": "a32517eb3e0a",
+      "chars": 10080,
+      "sha": "2632e94370c2",
       "headings": [
         "# part.extrusion",
         "## Prerequisites",
         "## Key Parameters",
         "## Type Behavior",
+        "## Boolean in one step (`boolean`)",
         "## Return Value",
         "## Profiles with holes (multi-loop)",
         "## Gotchas",
@@ -4218,13 +4901,14 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 8327,
-      "sha": "a32517eb3e0a",
+      "chars": 10080,
+      "sha": "2632e94370c2",
       "headings": [
         "# part.extrusion",
         "## Prerequisites",
         "## Key Parameters",
         "## Type Behavior",
+        "## Boolean in one step (`boolean`)",
         "## Return Value",
         "## Profiles with holes (multi-loop)",
         "## Gotchas",
@@ -4267,11 +4951,12 @@
   },
   "part/fillet": {
     "read": {
-      "chars": 3828,
-      "sha": "bfeece3974ed",
+      "chars": 5496,
+      "sha": "1c33349f1c26",
       "headings": [
         "# part.fillet",
         "## Key Parameters",
+        "## Faces and tangent chains",
         "## Return Value",
         "## Gotchas",
         "## Common Errors",
@@ -4282,11 +4967,12 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3828,
-      "sha": "bfeece3974ed",
+      "chars": 5496,
+      "sha": "1c33349f1c26",
       "headings": [
         "# part.fillet",
         "## Key Parameters",
+        "## Faces and tangent chains",
         "## Return Value",
         "## Gotchas",
         "## Common Errors",
@@ -4360,10 +5046,33 @@
       ]
     }
   },
+  "part/getCurrentProduct": {
+    "read": {
+      "chars": 953,
+      "sha": "01ee5658ce6e",
+      "headings": [
+        "# part.getCurrentProduct",
+        "## Return Value",
+        "## Use",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 953,
+      "sha": "01ee5658ce6e",
+      "headings": [
+        "# part.getCurrentProduct",
+        "## Return Value",
+        "## Use",
+        "## Related"
+      ]
+    }
+  },
   "part/getExpression": {
     "read": {
-      "chars": 2304,
-      "sha": "64e7fa13f860",
+      "chars": 2676,
+      "sha": "07a49a8d2bd6",
       "headings": [
         "# part.getExpression",
         "## Key Parameters",
@@ -4376,8 +5085,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 2304,
-      "sha": "64e7fa13f860",
+      "chars": 2676,
+      "sha": "07a49a8d2bd6",
       "headings": [
         "# part.getExpression",
         "## Key Parameters",
@@ -4491,6 +5200,31 @@
         "## Round-Trip → getGeometryIds",
         "## Gotchas",
         "## Common Errors",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "part/getMetadata": {
+    "read": {
+      "chars": 1763,
+      "sha": "b22dae6eab7a",
+      "headings": [
+        "# part.getMetadata",
+        "## Key Parameters",
+        "## Return Value",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 1763,
+      "sha": "b22dae6eab7a",
+      "headings": [
+        "# part.getMetadata",
+        "## Key Parameters",
+        "## Return Value",
         "## Working Example",
         "## Related"
       ]
@@ -4649,8 +5383,8 @@
   },
   "part/linearPattern": {
     "read": {
-      "chars": 3197,
-      "sha": "7a5cf4eb9d30",
+      "chars": 3455,
+      "sha": "d722a7c452c5",
       "headings": [
         "# part.linearPattern",
         "## Key Parameters",
@@ -4663,8 +5397,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3197,
-      "sha": "7a5cf4eb9d30",
+      "chars": 3455,
+      "sha": "d722a7c452c5",
       "headings": [
         "# part.linearPattern",
         "## Key Parameters",
@@ -4700,6 +5434,35 @@
         "## Return Value",
         "## Gotchas",
         "## Common Errors",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
+  "part/loadImportedSolids": {
+    "read": {
+      "chars": 3138,
+      "sha": "71c2fdbd8b94",
+      "headings": [
+        "# part.loadImportedSolids",
+        "## Prerequisites",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 3138,
+      "sha": "71c2fdbd8b94",
+      "headings": [
+        "# part.loadImportedSolids",
+        "## Prerequisites",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
         "## Working Example",
         "## Related"
       ]
@@ -4835,13 +5598,14 @@
   },
   "part/revolve": {
     "read": {
-      "chars": 4666,
-      "sha": "75eebcf09add",
+      "chars": 6300,
+      "sha": "04b9969cfa07",
       "headings": [
         "# part.revolve",
         "## Prerequisites",
         "## Key Parameters",
         "## Angle Behavior",
+        "## Boolean in one step (`boolean`)",
         "## Return Value",
         "## Gotchas",
         "## Common Errors",
@@ -4851,13 +5615,14 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 4666,
-      "sha": "75eebcf09add",
+      "chars": 6300,
+      "sha": "04b9969cfa07",
       "headings": [
         "# part.revolve",
         "## Prerequisites",
         "## Key Parameters",
         "## Angle Behavior",
+        "## Boolean in one step (`boolean`)",
         "## Return Value",
         "## Gotchas",
         "## Common Errors",
@@ -5352,8 +6117,8 @@
   },
   "part/updateExtrusion": {
     "read": {
-      "chars": 4035,
-      "sha": "5abfe5dce0b7",
+      "chars": 4777,
+      "sha": "99f53fe182bc",
       "headings": [
         "# part.updateExtrusion",
         "## Key Parameters",
@@ -5367,8 +6132,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 4035,
-      "sha": "5abfe5dce0b7",
+      "chars": 4777,
+      "sha": "99f53fe182bc",
       "headings": [
         "# part.updateExtrusion",
         "## Key Parameters",
@@ -5466,8 +6231,8 @@
   },
   "part/updateRevolve": {
     "read": {
-      "chars": 3471,
-      "sha": "68712a2713df",
+      "chars": 4206,
+      "sha": "3f64ffb5a173",
       "headings": [
         "# part.updateRevolve",
         "## Key Parameters",
@@ -5480,8 +6245,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3471,
-      "sha": "68712a2713df",
+      "chars": 4206,
+      "sha": "3f64ffb5a173",
       "headings": [
         "# part.updateRevolve",
         "## Key Parameters",
@@ -6087,8 +6852,8 @@
   },
   "recipes/direct-modeling-eif": {
     "read": {
-      "chars": 4847,
-      "sha": "40985ffbd0b7",
+      "chars": 4897,
+      "sha": "07d97178c26c",
       "headings": [
         "# Recipe: Direct modeling with solid.\\* inside an Entity Injection Feature (EIF)",
         "## Operation order — the rule that shapes everything",
@@ -6102,8 +6867,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 4847,
-      "sha": "40985ffbd0b7",
+      "chars": 4897,
+      "sha": "07d97178c26c",
       "headings": [
         "# Recipe: Direct modeling with solid.\\* inside an Entity Injection Feature (EIF)",
         "## Operation order — the rule that shapes everything",
@@ -6287,6 +7052,35 @@
       ]
     }
   },
+  "sketch/bezier": {
+    "read": {
+      "chars": 2521,
+      "sha": "fb01757bdc69",
+      "headings": [
+        "# sketch.bezier",
+        "## Prerequisites",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 2521,
+      "sha": "fb01757bdc69",
+      "headings": [
+        "# sketch.bezier",
+        "## Prerequisites",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
   "sketch/changeReferenceGeometry": {
     "read": {
       "chars": 1564,
@@ -6376,8 +7170,8 @@
   },
   "sketch/constraint": {
     "read": {
-      "chars": 9041,
-      "sha": "0f3f29b7a167",
+      "chars": 9962,
+      "sha": "4a106835ce05",
       "headings": [
         "# sketch.constraint",
         "## Key Parameters",
@@ -6395,8 +7189,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 9041,
-      "sha": "0f3f29b7a167",
+      "chars": 9962,
+      "sha": "4a106835ce05",
       "headings": [
         "# sketch.constraint",
         "## Key Parameters",
@@ -6560,8 +7354,8 @@
   },
   "sketch/dimension": {
     "read": {
-      "chars": 8908,
-      "sha": "ba42a3d8fde6",
+      "chars": 9041,
+      "sha": "6053b98a07b2",
       "headings": [
         "# sketch.dimension",
         "## Key Parameters",
@@ -6576,8 +7370,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 8908,
-      "sha": "ba42a3d8fde6",
+      "chars": 9041,
+      "sha": "6053b98a07b2",
       "headings": [
         "# sketch.dimension",
         "## Key Parameters",
@@ -6651,8 +7445,8 @@
   },
   "sketch/geometry": {
     "read": {
-      "chars": 3800,
-      "sha": "15ab2e26f962",
+      "chars": 4231,
+      "sha": "e5fc8e26f182",
       "headings": [
         "# sketch.geometry",
         "## Key Parameters",
@@ -6665,8 +7459,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3800,
-      "sha": "15ab2e26f962",
+      "chars": 4231,
+      "sha": "e5fc8e26f182",
       "headings": [
         "# sketch.geometry",
         "## Key Parameters",
@@ -6711,8 +7505,8 @@
   },
   "sketch/getGeometry": {
     "read": {
-      "chars": 2366,
-      "sha": "c8205f44d0e3",
+      "chars": 2534,
+      "sha": "751c90fb2ab5",
       "headings": [
         "# sketch.getGeometry",
         "## Key Parameters",
@@ -6725,8 +7519,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 2366,
-      "sha": "c8205f44d0e3",
+      "chars": 2534,
+      "sha": "751c90fb2ab5",
       "headings": [
         "# sketch.getGeometry",
         "## Key Parameters",
@@ -6798,8 +7592,8 @@
   },
   "sketch/getObjectsLists": {
     "read": {
-      "chars": 7841,
-      "sha": "45c616aef286",
+      "chars": 8054,
+      "sha": "741224d78019",
       "headings": [
         "# sketch.getObjectsLists",
         "## Result",
@@ -6811,8 +7605,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 7841,
-      "sha": "45c616aef286",
+      "chars": 8054,
+      "sha": "741224d78019",
       "headings": [
         "# sketch.getObjectsLists",
         "## Result",
@@ -6912,8 +7706,8 @@
   },
   "sketch/getTopologyInfo": {
     "read": {
-      "chars": 7418,
-      "sha": "e725442b42a7",
+      "chars": 7719,
+      "sha": "93352b46acb8",
       "headings": [
         "# sketch.getTopologyInfo",
         "## What each list reports",
@@ -6926,8 +7720,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 7418,
-      "sha": "e725442b42a7",
+      "chars": 7719,
+      "sha": "93352b46acb8",
       "headings": [
         "# sketch.getTopologyInfo",
         "## What each list reports",
@@ -6935,6 +7729,35 @@
         "## Traps",
         "## Errors (maxLevel 51; scripts throw)",
         "## Working example",
+        "## Related"
+      ]
+    }
+  },
+  "sketch/interpolationSpline": {
+    "read": {
+      "chars": 4045,
+      "sha": "2b6330521897",
+      "headings": [
+        "# sketch.interpolationSpline",
+        "## Prerequisites",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 4045,
+      "sha": "2b6330521897",
+      "headings": [
+        "# sketch.interpolationSpline",
+        "## Prerequisites",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
         "## Related"
       ]
     }
@@ -7359,6 +8182,35 @@
       ]
     }
   },
+  "sketch/spline": {
+    "read": {
+      "chars": 3669,
+      "sha": "6c7cecb86643",
+      "headings": [
+        "# sketch.spline",
+        "## Prerequisites",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    },
+    "describe": {
+      "kind": "doc",
+      "chars": 3669,
+      "sha": "6c7cecb86643",
+      "headings": [
+        "# sketch.spline",
+        "## Prerequisites",
+        "## Key Parameters",
+        "## Return Value",
+        "## Gotchas",
+        "## Working Example",
+        "## Related"
+      ]
+    }
+  },
   "sketch/splitAllCurves": {
     "read": {
       "chars": 2181,
@@ -7631,8 +8483,8 @@
   },
   "sketch/updateGeometry": {
     "read": {
-      "chars": 3079,
-      "sha": "0045c662a4fe",
+      "chars": 3783,
+      "sha": "3d8ff50beef1",
       "headings": [
         "# sketch.updateGeometry",
         "## Key Parameters",
@@ -7645,8 +8497,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3079,
-      "sha": "0045c662a4fe",
+      "chars": 3783,
+      "sha": "3d8ff50beef1",
       "headings": [
         "# sketch.updateGeometry",
         "## Key Parameters",
@@ -7784,8 +8636,8 @@
   },
   "solid/curves-parameter": {
     "read": {
-      "chars": 4760,
-      "sha": "e9d64ecdf333",
+      "chars": 4805,
+      "sha": "a8472edef54e",
       "headings": [
         "# The `curves` Parameter (solid.extrusion & solid.revolve)",
         "## Accepted ID Types",
@@ -7798,8 +8650,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 4760,
-      "sha": "e9d64ecdf333",
+      "chars": 4805,
+      "sha": "a8472edef54e",
       "headings": [
         "# The `curves` Parameter (solid.extrusion & solid.revolve)",
         "## Accepted ID Types",

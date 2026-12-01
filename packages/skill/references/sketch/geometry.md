@@ -1,6 +1,6 @@
 # sketch.geometry
 
-Batch-creates points, lines, arcs, and circles in one call — equivalent to `sketch.point`/`line`/`circle`/`arcBy3Points`/`arcByCenter`, fewer round-trips.
+Batch-creates points, lines, arcs, circles and spline curves in one call — equivalent to `sketch.point`/`line`/`circle`/`arcBy3Points`/`arcByCenter`/`spline`/`interpolationSpline`/`bezier`, fewer round-trips.
 
 ## Key Parameters
 
@@ -10,6 +10,9 @@ Batch-creates points, lines, arcs, and circles in one call — equivalent to `sk
 - `arcsBy3Points` — `[{ startPos, endPos, midPos, isConstruction? }]` — `midPos` is ON the arc, not the center
 - `arcsByCenter` — `[{ startPos, endPos, centerPos, isClockwise?, isConstruction? }]` — `isClockwise` default TRUE
 - `circles` — `[{ centerPos, radius, isConstruction? }]`
+- `splines` — `[{ points, knots, degree?, weights?, isConstruction? }]` — control points; `knots` required, `points.length + degree + 1` values (see `spline.md`)
+- `interpolationSplines` — `[{ points, isConstruction? }]` — fit points, 2 to 20 (see `interpolationSpline.md`)
+- `beziers` — `[{ points, isConstruction? }]` — control points
 - `genFixation` (fixation at origin), `genIncidence` (coincidence at overlapping endpoints), `genTangency` (tangency between touching curves), `genVertAndHoriz` (H/V for axis-aligned lines) — all default TRUE, and apply to EVERY item in the call
 
 All arrays optional, any combination; `{ id }` alone or empty arrays return all-empty results without error.
@@ -18,7 +21,7 @@ All arrays optional, any combination; `{ id }` alone or empty arrays return all-
 
 ## Return Value
 
-`result: { points, lines, arcsBy3Points, arcsByCenter, circles }` — always all 5 arrays (unrequested ones `[]`); IDs ascending, matching input order.
+`result: { points, lines, arcsBy3Points, arcsByCenter, circles, splines, interpolationSplines, beziers }` — always all 8 arrays (unrequested ones `[]`); IDs ascending, matching input order.
 
 ## Auto-constraints
 

@@ -71,4 +71,4 @@ const r = await api.v1.assembly.exportNode({
 
 ## Related
 
-`assembly.loadProduct` · `common.save` · `common.load` · `assembly.from`
+`assembly.loadProduct` · `common.save` · `common.load` · `assembly.importDefinition`

@@ -30,6 +30,22 @@ Parametric extrusion feature: sweeps a closed 2D sketch profile along a directio
 
 "Up"/"down" are relative to the sketch normal, not world Z (Front plane, normal [0,1,0] → UP extrudes along Y).
 
+## Boolean in one step (`boolean`)
+
+`boolean: { targets, type }` makes the extrusion cut into, add to or intersect existing bodies — a pocket, a hole, a boss or a groove without a separate `part.boolean`:
+
+```js
+// through hole r 10 in a 10 mm plate: the circle sketched on the plate's bottom plane, extruded 10 up
+const cutId = (await api.v1.part.extrusion({ id: partId, references: [circleId], limit2: 10, boolean: { targets: [plateId] } })).result
+```
+
+- `type` — `'SUBTRACTION'` (**the default** when `boolean` is given), `'UNION'`, `'INTERSECTION'`, `'NONE'` (a plain extrusion, as without `boolean`).
+- `targets` — feature ids, or `[{ id, indices: [0] }]` for single solids of a multi-solid feature. Required for every type except `NONE`: `boolean: {}` → `The parameter "targets" must be provided in the api call!`; `targets: []` → `A target is needed for the boolean type SUBTRACTION. Give at least one target, or set the type to NONE for a plain extrusion.`
+- The result is exact: plate 80×60×10 minus a circle r 10 extruded 10: 44858.41 = 48000 − 1000π; `UNION` with `limit2: 25`: 52712.39 (a 15 mm boss); `INTERSECTION`: 3141.59.
+- The feature is a class of its own — `CC_ExtrudedCut`, `CC_ExtrudedAdd`, `CC_ExtrudedIntersect` (default names `ExtrudedCut` …) — and the call returns its id.
+- **The targets are consumed**, as by `part.boolean`: the next feature must target the id this call returned. Reusing the old target id fails with 1014 `Entity "Box" is not available. It has already been consumed/used in another operation.`
+- A tool that misses its target is not an error (maxLevel 31, body unchanged) — check the volume.
+
 ## Return Value
 
 Feature ID (numeric), maxLevel 31; works with `openFeature`, `closeFeature`, `updateExtrusion`. On error: null, or a feature ID with maxLevel 51 (degenerate feature).
@@ -51,7 +67,7 @@ Feature ID (numeric), maxLevel 31; works with `openFeature`, `closeFeature`, `up
 - **Direction can't be perpendicular to the sketch normal** (error 1122; `[1,0,0]` on XY is invalid).
 - **`limit2=0` creates a degenerate feature** (feature ID, maxLevel 51, error 1122). Negative `limit2` is valid: UP with -30 extrudes downward, DOWN with -30 upward.
 - **Feature params are not readable via `getExpression`** — `getExpression({ id: featureId, name: 'limit2' })` returns null; they are internal, not named expressions.
-- **Extrusions are additive**: each creates a separate body. For cuts, extrude then `part.boolean`.
+- **An extrusion without `boolean` is additive**: it creates a separate body. For a cut, a boss on an existing body or an intersection pass `boolean` (above); `part.boolean` afterwards does the same in two steps.
 - **Taper + non-normal CUSTOM direction fails**: taper only works when direction is perpendicular to the sketch plane; `[1,0,2]` with taperAngle > 0 → "Extrudedirection with taper angle is not normal to curves."
 
 ## Common Errors

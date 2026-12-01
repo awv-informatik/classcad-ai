@@ -1,6 +1,6 @@
 # sketch.getGeometry
 
-Returns geometry IDs grouped by type: `{ points, lines, arcs, circles }`.
+Returns geometry IDs grouped by type: `{ points, lines, arcs, circles }`. Spline curves (`sketch.spline`, `interpolationSpline`, `bezier`) are not in it — find them in `sketch.getObjectsLists` (`solidGeometry`) or keep the ids from creation.
 
 ## Key Parameters
 

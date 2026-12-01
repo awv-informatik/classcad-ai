@@ -18,7 +18,12 @@ await api.v1.part.closeFeature({ id: extId })
 - `limit1` — start offset (CUSTOM only); creates a gap between sketch plane and extrusion start
 - `direction` — **sketch-local** (CUSTOM only): `[0,0,1]` follows the sketch normal, including on Front/Right planes
 - `taperAngle` — radians; positive = inward (top smaller), negative = outward; 0 removes taper
-- `capEnds` — integer `1` (solid) or `0` (sheet). Strings `'TRUE'`/`'FALSE'` → error 1001
+- `capEnds` — `1` / `true` (solid) or `0` / `false` (sheet). Strings `'TRUE'`/`'FALSE'` → error 1001
+- `boolean` — changes the boolean of the feature (see `extrusion.md`):
+  - `boolean: { type: 'UNION' }` — new type, same targets; the feature changes its class and default name (`ExtrudedCut` → `ExtrudedAdd`)
+  - `boolean: { type: 'NONE' }` — removes the boolean: the feature becomes a plain extrusion and the target is a body of its own again
+  - `boolean: { targets: [id], type }` — new targets; **needed to switch the boolean on again after `NONE`** (`{ type: 'SUBTRACTION' }` alone then fails: `The parameter "targets" must be provided in the api call!`)
+  - `targets: []` with a type other than `NONE` is refused; without `boolean` in the call the boolean stays as it is (`limit2`/angles change the pocket, not the operation)
 
 ## Return Value
 

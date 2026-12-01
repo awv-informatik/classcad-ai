@@ -38,13 +38,14 @@ signed bulge values** per segment — one call, every arc encoded by its sweep:
   seen from +Z = the arc bulges **right of the travel direction**. Walk the outline
   counterclockwise and positive rounds outward; walk it clockwise and the same
   positive value cuts inward ([curve/polyline2d](../references/curve/polyline2d.md)).
-- Points must share one z. Draw in XY and orient with the shape rotation/transform
+- Points must share one z (any height). Draw in XY and orient with the shape rotation/transform
   (e.g. rotate an XY profile by `[Math.PI/2, 0, 0]` to stand it in XZ for a revolve
   about +Z) — the bulges follow the transform.
 - Line + arc chains work too, but choose each arc's constructor by what it pins:
   `curve.arcBy3Points` (a point on the arc), `curve.arcByCenterRadAngle`
   (counterclockwise about an explicit `normal`) or `curve.arcByCenter`, whose
-  `isClockwise` means major (`true`) / minor (`false`) arc, not a world direction
+  `isClockwise` is the direction from start to end seen from the tip of `normal`
+  (default +Z) and defaults to `true`
   ([curve/arcByCenter](../references/curve/arcByCenter.md)).
 
 ## Instancing without a pattern feature

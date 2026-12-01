@@ -5,7 +5,8 @@ Creates a chamfer feature (angled flat face) on brep edges of a part.
 ## Key Parameters
 
 - `id` — **part ID** (not feature ID)
-- `references` — array of brep edge IDs (from `part.getGeometryIds` or the graphic payload). One feature covers all edges; corner transitions between adjacent chamfered edges are automatic.
+- `references` — array of brep **edge or face IDs** (from `brep.*`, `part.getGeometryIds` or the graphic payload). A face stands for all edges of its **outer loop**; faces and edges can be mixed. One feature covers all edges; corner transitions between adjacent chamfered edges are automatic.
+- `tangentPropagation` — default `true`: every referenced edge stands for its whole tangent-continuous chain, found anew on each recompute. Pass **one edge of a rounded outline** and the blend runs around all of it, and keeps doing so when an earlier fillet changes the chain. `false` blends exactly the referenced edges.
 - `type` — `"EQUAL_DISTANCE"` (default), `"TWO_DISTANCES"`, `"DISTANCE_ANGLE"`
 - `distance1` — default=2, used by all types. Accepts `@expr.NAME`.
 - `distance2` — TWO_DISTANCES only (default=2). Accepts expressions.
@@ -16,6 +17,20 @@ Creates a chamfer feature (angled flat face) on brep edges of a part.
 | `EQUAL_DISTANCE` | Symmetric 45° cut; `distance1` on both adjacent faces |
 | `TWO_DISTANCES` | Asymmetric; `distance1` / `distance2` per adjacent face |
 | `DISTANCE_ANGLE` | `distance1` on one face, `angle` sets the slope |
+
+## Faces and tangent chains
+
+```js
+// Round the whole rim of the top face: one face id instead of four edge ids
+const faces = (await api.v1.brep.getFaces({ ids: [featureId], getInfo: true })).result[0]
+const top = faces.find((f) => f.normal.z > 0.99)
+await api.v1.part.chamfer({ id: partId, references: [top.id], distance1: 3 })
+```
+
+- Box 80×60×40, 3 mm with `[topFaceId]` and with its four top edge ids: the same volume (190776). On a block with a through hole the top face blends only the four outer edges; the hole rim needs its edge id (`brep.getLoopsOfFace` → `innerLoops`).
+- Tangent chain (block with two vertical edges rounded r 10, then the top): one edge with the default propagation = all five chain edges listed explicitly (189904.567, 2 mm); the same one edge with `tangentPropagation: false` blends only that straight piece (190149.989).
+- The chain is found again on every recompute: enlarging the corner fillets from r 10 to r 20 afterwards leaves the propagated top blend complete.
+- `part.updateChamfer({ id, tangentPropagation: false })` (inside `openFeature` / `closeFeature`) switches the extension off for an existing feature, `true` on again; the body changes on close.
 
 ## Return Value
 

@@ -1,6 +1,6 @@
 # part.calculateMassProperties
 
-Calculates center of gravity (COG) and volume of a part, assembly, instance, or single solid. On a part/assembly, sums all contained solids and returns the volume-weighted COG.
+Calculates center of gravity (COG), volume and — for a part, an instance or a solid — the inertia tensor. On a part/assembly, sums all contained solids and returns the volume-weighted COG.
 
 ## Key Parameters
 
@@ -14,11 +14,13 @@ Calculates center of gravity (COG) and volume of a part, assembly, instance, or 
 ## Return Value
 
 ```js
-{ result: { cog: { x, y, z }, volume: number } | null, messages: [], maxLevel: 31 }
+{ result: { cog: { x, y, z }, volume: number, inertia?: number[][] } | null, messages: [], maxLevel: 31 }
 ```
 
 - **`cog`** — `{ x, y, z }` **object**, NOT an `[x, y, z]` array (despite docs saying "point"). Use `result.cog.x`, not `result.cog[0]`.
 - **`volume`** — mm³
+- **`inertia`** — 3×3 tensor about `cog`, **per unit density** (mm⁵): `inertia[0][0]` = ∫(y² + z²) dV, `inertia[0][1]` = −∫x·y dV, axes parallel to the part axes. Multiply by the density for mass moments of inertia. Box 80×60×40: diagonal 83 200 000 / 128 000 000 / 160 000 000 = V/12·(b² + c²) exactly, off-diagonals 0. Several bodies in one part are combined about the common cog. **An assembly id returns no `inertia`** (its parts may differ in density).
+- ClassCAD has no materials: `cog` is the volume-weighted centre — the centre of gravity only when everything has the same density.
 - On error: `result: null`, `maxLevel: 51`
 
 ## Volume Accuracy

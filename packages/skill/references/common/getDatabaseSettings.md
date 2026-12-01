@@ -14,6 +14,8 @@ Returns the global database settings for tessellation, graphic generation, and c
 | `isInvisibleGraphicEnabled` | 0 | Whether invisible/hidden objects get tessellated. |
 | `isSketchGraphicEnabled` | 1 | Client rendering hint for sketch geometry. No effect in CLI context. |
 | `doCurveTessellation` | 1 | 1 = edges as tessellated polylines, 0 = analytic curves (see below). |
+| `referencingVersion` | 3 | The referencing version new models are built with and the loaded model uses (how features remember the faces and edges they refer to). |
+| `defaultReferencingVersion` | 3 | The newest version this engine knows. Read-only. |
 
 Booleans return as `0`/`1` (writes also accept JS `true`/`false`).
 
@@ -37,6 +39,7 @@ A structural change in the payload, not just size.
 ## Persistence
 
 - **Worker-level state.** Survives `common.clear()` and `part.create()`; unchanged by creating/modifying geometry.
+- **`referencingVersion` follows the model**: `common.load` sets it to the version of the loaded model (after converting an older model to the default, see `load.md`), `common.migrateReferencing` to the version it converted to.
 - **NOT saved to OFB.** `common.load()` restores no settings (not chordHeightTol, angleTol, facetingParamsMode, nor any other) — values stay at whatever the worker had. Re-apply non-default settings after load.
 
 ## Relationship to getFacetingParameters

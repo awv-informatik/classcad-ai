@@ -14,6 +14,7 @@ Sets global database settings for tessellation, graphic generation, and curve re
 | `isCCGraphicEnabled` | boolean | 1 | Client rendering hint. No effect on API response data. |
 | `isInvisibleGraphicEnabled` | boolean | 0 | Whether invisible objects get tessellated. |
 | `isSketchGraphicEnabled` | boolean | 1 | Client rendering hint. No effect in CLI context. |
+| `referencingVersion` | real | 3 | Referencing version for models created from now on. **Leave it alone**: any number is accepted without a check (0, 4, 99), it stays set through `clear` and `part.create`, and a version the engine does not know breaks feature creation. To move an existing model forward use `common.migrateReferencing`. |
 
 Booleans accept JS `true`/`false` or `0`/`1`; readback is always `0`/`1`.
 

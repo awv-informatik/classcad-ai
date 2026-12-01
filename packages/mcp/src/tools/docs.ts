@@ -124,7 +124,7 @@ export function registerDocsTools(server: McpServer): void {
         'A no-hit result does NOT mean the operation is missing — browse the domain instead.',
       inputSchema: {
         domain: z
-          .enum(['assembly', 'common', 'curve', 'drawing2d', 'part', 'sketch', 'solid'])
+          .enum(['assembly', 'brep', 'common', 'curve', 'drawing2d', 'part', 'sketch', 'solid'])
           .optional()
           .describe('Restrict to one domain.'),
         search: z

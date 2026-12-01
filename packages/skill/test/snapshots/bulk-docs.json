@@ -62,8 +62,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 46713,
-      "sha": "e5bfcddf7c2e",
+      "chars": 42809,
+      "sha": "4ae59f4de18e",
       "sections": [
         "# ═══ api/assembly (page 1/6) ═══"
       ],
@@ -78,8 +78,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 40848,
-      "sha": "7c60083ece2f",
+      "chars": 46563,
+      "sha": "59ec8b74c1b3",
       "sections": [
         "# ═══ api/assembly (page 2/6) ═══"
       ],
@@ -94,8 +94,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 46877,
-      "sha": "33dd286c28a8",
+      "chars": 37435,
+      "sha": "35a75f770d6f",
       "sections": [
         "# ═══ api/assembly (page 3/6) ═══"
       ],
@@ -110,8 +110,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 37954,
-      "sha": "58675cd7d2d5",
+      "chars": 44971,
+      "sha": "c4e8d17d5e46",
       "sections": [
         "# ═══ api/assembly (page 4/6) ═══"
       ],
@@ -126,8 +126,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 39426,
-      "sha": "2cd1b5acda7a",
+      "chars": 41973,
+      "sha": "0a270ce3261b",
       "sections": [
         "# ═══ api/assembly (page 5/6) ═══"
       ],
@@ -142,10 +142,24 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 30548,
-      "sha": "8ff942dfb4fc",
+      "chars": 41730,
+      "sha": "53a77f3312e3",
       "sections": [
         "# ═══ api/assembly (page 6/6) ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "api/brep": {
+      "found": [
+        "api/brep"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 18437,
+      "sha": "0fa263dd27d2",
+      "sections": [
+        "# ═══ api/brep ═══"
       ],
       "footers": [],
       "underBudget": true
@@ -156,10 +170,26 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 45787,
-      "sha": "a2de206793bc",
+      "chars": 46052,
+      "sha": "ec438e27f751",
       "sections": [
-        "# ═══ api/common ═══"
+        "# ═══ api/common (page 1/2) ═══"
+      ],
+      "footers": [
+        "[api/common: page 1/2 — continue with \"api/common#2\"]"
+      ],
+      "underBudget": true
+    },
+    "api/common#2": {
+      "found": [
+        "api/common#2"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 5368,
+      "sha": "4f096ea5cb0e",
+      "sections": [
+        "# ═══ api/common (page 2/2) ═══"
       ],
       "footers": [],
       "underBudget": true
@@ -170,8 +200,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 43077,
-      "sha": "c5c900addbe4",
+      "chars": 45957,
+      "sha": "589fd1264fa4",
       "sections": [
         "# ═══ api/curve ═══"
       ],
@@ -228,13 +258,13 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 46282,
-      "sha": "fa1b60cbf43b",
+      "chars": 40282,
+      "sha": "f369e45d1849",
       "sections": [
-        "# ═══ api/part (page 1/6) ═══"
+        "# ═══ api/part (page 1/7) ═══"
       ],
       "footers": [
-        "[api/part: page 1/6 — continue with \"api/part#2\"]"
+        "[api/part: page 1/7 — continue with \"api/part#2\"]"
       ],
       "underBudget": true
     },
@@ -244,13 +274,13 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 46790,
-      "sha": "19dfe872ae8c",
+      "chars": 44965,
+      "sha": "d661b482b036",
       "sections": [
-        "# ═══ api/part (page 2/6) ═══"
+        "# ═══ api/part (page 2/7) ═══"
       ],
       "footers": [
-        "[api/part: page 2/6 — continue with \"api/part#3\"]"
+        "[api/part: page 2/7 — continue with \"api/part#3\"]"
       ],
       "underBudget": true
     },
@@ -260,13 +290,13 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 45690,
-      "sha": "2f58dad419db",
+      "chars": 41093,
+      "sha": "4ce85ef38bcf",
       "sections": [
-        "# ═══ api/part (page 3/6) ═══"
+        "# ═══ api/part (page 3/7) ═══"
       ],
       "footers": [
-        "[api/part: page 3/6 — continue with \"api/part#4\"]"
+        "[api/part: page 3/7 — continue with \"api/part#4\"]"
       ],
       "underBudget": true
     },
@@ -276,13 +306,13 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 43344,
-      "sha": "0c5712b021eb",
+      "chars": 46039,
+      "sha": "6ba66b281d07",
       "sections": [
-        "# ═══ api/part (page 4/6) ═══"
+        "# ═══ api/part (page 4/7) ═══"
       ],
       "footers": [
-        "[api/part: page 4/6 — continue with \"api/part#5\"]"
+        "[api/part: page 4/7 — continue with \"api/part#5\"]"
       ],
       "underBudget": true
     },
@@ -292,13 +322,13 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 46602,
-      "sha": "754aa526abbc",
+      "chars": 46669,
+      "sha": "ecee2dd7be5b",
       "sections": [
-        "# ═══ api/part (page 5/6) ═══"
+        "# ═══ api/part (page 5/7) ═══"
       ],
       "footers": [
-        "[api/part: page 5/6 — continue with \"api/part#6\"]"
+        "[api/part: page 5/7 — continue with \"api/part#6\"]"
       ],
       "underBudget": true
     },
@@ -308,10 +338,26 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 32983,
-      "sha": "b6bb57ce3a0c",
+      "chars": 43568,
+      "sha": "50b68861291b",
       "sections": [
-        "# ═══ api/part (page 6/6) ═══"
+        "# ═══ api/part (page 6/7) ═══"
+      ],
+      "footers": [
+        "[api/part: page 6/7 — continue with \"api/part#7\"]"
+      ],
+      "underBudget": true
+    },
+    "api/part#7": {
+      "found": [
+        "api/part#7"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 28810,
+      "sha": "3cff09bdb6c0",
+      "sections": [
+        "# ═══ api/part (page 7/7) ═══"
       ],
       "footers": [],
       "underBudget": true
@@ -322,8 +368,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 47044,
-      "sha": "b90e80ea790f",
+      "chars": 37953,
+      "sha": "0668fbd9bdcf",
       "sections": [
         "# ═══ api/sketch (page 1/3) ═══"
       ],
@@ -338,8 +384,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 46279,
-      "sha": "5fc39b1428f6",
+      "chars": 45084,
+      "sha": "3c7a4e0234d3",
       "sections": [
         "# ═══ api/sketch (page 2/3) ═══"
       ],
@@ -354,8 +400,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 15040,
-      "sha": "988686d733ec",
+      "chars": 44027,
+      "sha": "7005e0d3a84d",
       "sections": [
         "# ═══ api/sketch (page 3/3) ═══"
       ],
@@ -438,8 +484,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4886,
-      "sha": "8322c6276d6f",
+      "chars": 4936,
+      "sha": "d896281b5bf5",
       "sections": [
         "# ═══ recipes/direct-modeling-eif ═══"
       ],
@@ -516,6 +562,20 @@
       "footers": [],
       "underBudget": true
     },
+    "brep/generic": {
+      "found": [
+        "brep/generic"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 5642,
+      "sha": "6ca15c897787",
+      "sections": [
+        "# ═══ brep/generic ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
     "common/encoding-pipeline": {
       "found": [
         "common/encoding-pipeline"
@@ -564,8 +624,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 3975,
-      "sha": "039561a8c983",
+      "chars": 4394,
+      "sha": "1abd514bc235",
       "sections": [
         "# ═══ common/format-comparison ═══"
       ],
@@ -676,8 +736,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4794,
-      "sha": "acff9fa9acd3",
+      "chars": 4839,
+      "sha": "f8668bac1afa",
       "sections": [
         "# ═══ solid/curves-parameter ═══"
       ],
@@ -732,8 +792,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4566,
-      "sha": "5ada811718ea",
+      "chars": 5761,
+      "sha": "3e556be862a3",
       "sections": [
         "# ═══ v1.assembly.calculateMassProperties ═══"
       ],
@@ -852,14 +912,28 @@
       "footers": [],
       "underBudget": true
     },
+    "v1.assembly.exportDefinition": {
+      "found": [
+        "v1.assembly.exportDefinition"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 4581,
+      "sha": "f47781b9b978",
+      "sections": [
+        "# ═══ v1.assembly.exportDefinition ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
     "v1.assembly.exportNode": {
       "found": [
         "v1.assembly.exportNode"
       ],
       "missing": [],
       "deferred": [],
-      "chars": 3625,
-      "sha": "491590bfcd78",
+      "chars": 3637,
+      "sha": "f3f917a4735c",
       "sections": [
         "# ═══ v1.assembly.exportNode ═══"
       ],
@@ -914,8 +988,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 9700,
-      "sha": "5ad2b396f7ef",
+      "chars": 705,
+      "sha": "369d01d899f0",
       "sections": [
         "# ═══ v1.assembly.from ═══"
       ],
@@ -960,6 +1034,34 @@
       "sha": "619e55f6db66",
       "sections": [
         "# ═══ v1.assembly.getCircularPattern ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.assembly.getCurrentInstance": {
+      "found": [
+        "v1.assembly.getCurrentInstance"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1212,
+      "sha": "b62c6d88c068",
+      "sections": [
+        "# ═══ v1.assembly.getCurrentInstance ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.assembly.getCurrentProduct": {
+      "found": [
+        "v1.assembly.getCurrentProduct"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1568,
+      "sha": "e3041d9455ba",
+      "sections": [
+        "# ═══ v1.assembly.getCurrentProduct ═══"
       ],
       "footers": [],
       "underBudget": true
@@ -1058,6 +1160,20 @@
       "sha": "e092c123c385",
       "sections": [
         "# ═══ v1.assembly.getLinearPattern ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.assembly.getMetadata": {
+      "found": [
+        "v1.assembly.getMetadata"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 3226,
+      "sha": "8f15b1d24331",
+      "sections": [
+        "# ═══ v1.assembly.getMetadata ═══"
       ],
       "footers": [],
       "underBudget": true
@@ -1188,6 +1304,20 @@
       "footers": [],
       "underBudget": true
     },
+    "v1.assembly.importDefinition": {
+      "found": [
+        "v1.assembly.importDefinition"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 11201,
+      "sha": "0b5f7db6c846",
+      "sections": [
+        "# ═══ v1.assembly.importDefinition ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
     "v1.assembly.instance": {
       "found": [
         "v1.assembly.instance"
@@ -1222,8 +1352,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4141,
-      "sha": "3360cd684597",
+      "chars": 4310,
+      "sha": "119eb06dd1de",
       "sections": [
         "# ═══ v1.assembly.loadProduct ═══"
       ],
@@ -1594,14 +1724,210 @@
       "footers": [],
       "underBudget": true
     },
+    "v1.brep.getAdjacentFaces": {
+      "found": [
+        "v1.brep.getAdjacentFaces"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1204,
+      "sha": "f7884fa4133f",
+      "sections": [
+        "# ═══ v1.brep.getAdjacentFaces ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getEdges": {
+      "found": [
+        "v1.brep.getEdges"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1277,
+      "sha": "e9afb30f4e67",
+      "sections": [
+        "# ═══ v1.brep.getEdges ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getEdgesOfFace": {
+      "found": [
+        "v1.brep.getEdgesOfFace"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1089,
+      "sha": "1694ce4ed6d9",
+      "sections": [
+        "# ═══ v1.brep.getEdgesOfFace ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getEdgesOfVertex": {
+      "found": [
+        "v1.brep.getEdgesOfVertex"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1123,
+      "sha": "dd45253dc472",
+      "sections": [
+        "# ═══ v1.brep.getEdgesOfVertex ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getElementInfo": {
+      "found": [
+        "v1.brep.getElementInfo"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1159,
+      "sha": "c2aecf42421f",
+      "sections": [
+        "# ═══ v1.brep.getElementInfo ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getElementType": {
+      "found": [
+        "v1.brep.getElementType"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1247,
+      "sha": "d726a10fdfdc",
+      "sections": [
+        "# ═══ v1.brep.getElementType ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getFaces": {
+      "found": [
+        "v1.brep.getFaces"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1238,
+      "sha": "cc3188a4dd80",
+      "sections": [
+        "# ═══ v1.brep.getFaces ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getFacesOfEdge": {
+      "found": [
+        "v1.brep.getFacesOfEdge"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1042,
+      "sha": "4c64c3f2d645",
+      "sections": [
+        "# ═══ v1.brep.getFacesOfEdge ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getFacesOfVertex": {
+      "found": [
+        "v1.brep.getFacesOfVertex"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1001,
+      "sha": "c772f593feca",
+      "sections": [
+        "# ═══ v1.brep.getFacesOfVertex ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getLoopsOfFace": {
+      "found": [
+        "v1.brep.getLoopsOfFace"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1421,
+      "sha": "7573c97283f1",
+      "sections": [
+        "# ═══ v1.brep.getLoopsOfFace ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getTangentContinuation": {
+      "found": [
+        "v1.brep.getTangentContinuation"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 2217,
+      "sha": "288b8622db15",
+      "sections": [
+        "# ═══ v1.brep.getTangentContinuation ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getVertices": {
+      "found": [
+        "v1.brep.getVertices"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1086,
+      "sha": "550799ac6f89",
+      "sections": [
+        "# ═══ v1.brep.getVertices ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getVerticesOfEdge": {
+      "found": [
+        "v1.brep.getVerticesOfEdge"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 962,
+      "sha": "14a8f95611ed",
+      "sections": [
+        "# ═══ v1.brep.getVerticesOfEdge ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.brep.getVerticesOfFace": {
+      "found": [
+        "v1.brep.getVerticesOfFace"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1028,
+      "sha": "d41c6cc15d50",
+      "sections": [
+        "# ═══ v1.brep.getVerticesOfFace ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
     "v1.common.batch": {
       "found": [
         "v1.common.batch"
       ],
       "missing": [],
       "deferred": [],
-      "chars": 2403,
-      "sha": "e3a98e6b5e0c",
+      "chars": 5106,
+      "sha": "660035fa9b3f",
       "sections": [
         "# ═══ v1.common.batch ═══"
       ],
@@ -1684,8 +2010,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 3859,
-      "sha": "1148d1628341",
+      "chars": 4340,
+      "sha": "f9b285396ed6",
       "sections": [
         "# ═══ v1.common.getDatabaseSettings ═══"
       ],
@@ -1702,6 +2028,20 @@
       "sha": "d6c85b9579d3",
       "sections": [
         "# ═══ v1.common.getFacetingParameters ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.common.getPlan": {
+      "found": [
+        "v1.common.getPlan"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1269,
+      "sha": "f80e522b58cb",
+      "sections": [
+        "# ═══ v1.common.getPlan ═══"
       ],
       "footers": [],
       "underBudget": true
@@ -1740,10 +2080,24 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4785,
-      "sha": "5822c90256de",
+      "chars": 5448,
+      "sha": "55240673e99d",
       "sections": [
         "# ═══ v1.common.load ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.common.migrateReferencing": {
+      "found": [
+        "v1.common.migrateReferencing"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 2845,
+      "sha": "a0ae95e70175",
+      "sections": [
+        "# ═══ v1.common.migrateReferencing ═══"
       ],
       "footers": [],
       "underBudget": true
@@ -1796,8 +2150,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 6766,
-      "sha": "e4f2ab2dc811",
+      "chars": 7445,
+      "sha": "12a8844376cb",
       "sections": [
         "# ═══ v1.common.save ═══"
       ],
@@ -1824,8 +2178,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 5167,
-      "sha": "176c32acb3ea",
+      "chars": 5529,
+      "sha": "340a8bbeeeb1",
       "sections": [
         "# ═══ v1.common.setDatabaseSettings ═══"
       ],
@@ -1936,8 +2290,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4426,
-      "sha": "e8efa28a6782",
+      "chars": 5411,
+      "sha": "a8b59dac36f4",
       "sections": [
         "# ═══ v1.curve.arcByCenter ═══"
       ],
@@ -2048,8 +2402,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 2981,
-      "sha": "c2945dcdeb73",
+      "chars": 4002,
+      "sha": "577c4206eb9d",
       "sections": [
         "# ═══ v1.curve.interpolationCurve ═══"
       ],
@@ -2090,8 +2444,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4830,
-      "sha": "f04f679741f6",
+      "chars": 5127,
+      "sha": "e8348a85c585",
       "sections": [
         "# ═══ v1.curve.polyline2d ═══"
       ],
@@ -2384,8 +2738,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4731,
-      "sha": "c347bd3e2110",
+      "chars": 6354,
+      "sha": "99c39981e337",
       "sections": [
         "# ═══ v1.part.calculateMassProperties ═══"
       ],
@@ -2398,8 +2752,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 5339,
-      "sha": "08d29c5fb351",
+      "chars": 6981,
+      "sha": "0b8a295f3b76",
       "sections": [
         "# ═══ v1.part.chamfer ═══"
       ],
@@ -2412,8 +2766,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 5227,
-      "sha": "2a505fbfa9e0",
+      "chars": 5387,
+      "sha": "d1633b4f4b83",
       "sections": [
         "# ═══ v1.part.circularPattern ═══"
       ],
@@ -2458,6 +2812,20 @@
       "sha": "b8594ea7a80e",
       "sections": [
         "# ═══ v1.part.cone ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.part.convertToTemplate": {
+      "found": [
+        "v1.part.convertToTemplate"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 2184,
+      "sha": "9fcd9fd3aa04",
+      "sections": [
+        "# ═══ v1.part.convertToTemplate ═══"
       ],
       "footers": [],
       "underBudget": true
@@ -2566,8 +2934,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 7234,
-      "sha": "3ca112bf6422",
+      "chars": 7284,
+      "sha": "d5cd8367b721",
       "sections": [
         "# ═══ v1.part.expression ═══"
       ],
@@ -2580,8 +2948,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 8717,
-      "sha": "aab8d6da33c7",
+      "chars": 10793,
+      "sha": "308144c05d27",
       "sections": [
         "# ═══ v1.part.extrusion ═══"
       ],
@@ -2594,8 +2962,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4152,
-      "sha": "ac29f4744a6a",
+      "chars": 5842,
+      "sha": "eb7cd39080b5",
       "sections": [
         "# ═══ v1.part.fillet ═══"
       ],
@@ -2630,14 +2998,28 @@
       "footers": [],
       "underBudget": true
     },
+    "v1.part.getCurrentProduct": {
+      "found": [
+        "v1.part.getCurrentProduct"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 1198,
+      "sha": "5400ad937ed6",
+      "sections": [
+        "# ═══ v1.part.getCurrentProduct ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
     "v1.part.getExpression": {
       "found": [
         "v1.part.getExpression"
       ],
       "missing": [],
       "deferred": [],
-      "chars": 2542,
-      "sha": "e4c2a80eb01a",
+      "chars": 2969,
+      "sha": "3a23f6b7be24",
       "sections": [
         "# ═══ v1.part.getExpression ═══"
       ],
@@ -2682,6 +3064,20 @@
       "sha": "70c6ee784e29",
       "sections": [
         "# ═══ v1.part.getGeometryPositions ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.part.getMetadata": {
+      "found": [
+        "v1.part.getMetadata"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 2753,
+      "sha": "b33594ec41fd",
+      "sections": [
+        "# ═══ v1.part.getMetadata ═══"
       ],
       "footers": [],
       "underBudget": true
@@ -2748,8 +3144,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 3732,
-      "sha": "f79b02fc91ad",
+      "chars": 3990,
+      "sha": "7bd80398bd7f",
       "sections": [
         "# ═══ v1.part.linearPattern ═══"
       ],
@@ -2766,6 +3162,20 @@
       "sha": "fb34f3a86338",
       "sections": [
         "# ═══ v1.part.linkWithExpression ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.part.loadImportedSolids": {
+      "found": [
+        "v1.part.loadImportedSolids"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 4155,
+      "sha": "87e0b4ab1576",
+      "sections": [
+        "# ═══ v1.part.loadImportedSolids ═══"
       ],
       "footers": [],
       "underBudget": true
@@ -2846,8 +3256,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 5043,
-      "sha": "8d681a1f4d62",
+      "chars": 7000,
+      "sha": "143f2c4cf4a8",
       "sections": [
         "# ═══ v1.part.revolve ═══"
       ],
@@ -3028,8 +3438,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 692,
-      "sha": "77e14b16eb64",
+      "chars": 852,
+      "sha": "4203d4966f62",
       "sections": [
         "# ═══ v1.part.updateChamfer ═══"
       ],
@@ -3126,8 +3536,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4429,
-      "sha": "b4d7b72ab02f",
+      "chars": 5662,
+      "sha": "8238ae3bdf2c",
       "sections": [
         "# ═══ v1.part.updateExtrusion ═══"
       ],
@@ -3140,8 +3550,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 490,
-      "sha": "4bae9a627aea",
+      "chars": 650,
+      "sha": "c0c0e6fa7acf",
       "sections": [
         "# ═══ v1.part.updateFillet ═══"
       ],
@@ -3196,8 +3606,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 3841,
-      "sha": "44df989fde1b",
+      "chars": 5260,
+      "sha": "4cd4f0d58767",
       "sections": [
         "# ═══ v1.part.updateRevolve ═══"
       ],
@@ -3442,6 +3852,20 @@
       "footers": [],
       "underBudget": true
     },
+    "v1.sketch.bezier": {
+      "found": [
+        "v1.sketch.bezier"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 2892,
+      "sha": "821acfdda58d",
+      "sections": [
+        "# ═══ v1.sketch.bezier ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
     "v1.sketch.changeReferenceGeometry": {
       "found": [
         "v1.sketch.changeReferenceGeometry"
@@ -3490,8 +3914,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 9324,
-      "sha": "b224311ced50",
+      "chars": 10245,
+      "sha": "3e0aa3407051",
       "sections": [
         "# ═══ v1.sketch.constraint ═══"
       ],
@@ -3574,8 +3998,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 9230,
-      "sha": "b25e95f3b6e2",
+      "chars": 9363,
+      "sha": "9a7a10cb7216",
       "sections": [
         "# ═══ v1.sketch.dimension ═══"
       ],
@@ -3616,8 +4040,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4913,
-      "sha": "5b8afc381085",
+      "chars": 5706,
+      "sha": "cff639fa3ac1",
       "sections": [
         "# ═══ v1.sketch.geometry ═══"
       ],
@@ -3644,8 +4068,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 2629,
-      "sha": "81555b542d43",
+      "chars": 2797,
+      "sha": "953e08c0dbb2",
       "sections": [
         "# ═══ v1.sketch.getGeometry ═══"
       ],
@@ -3686,8 +4110,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 8089,
-      "sha": "3ee5f75f24df",
+      "chars": 8302,
+      "sha": "3e90a62dd465",
       "sections": [
         "# ═══ v1.sketch.getObjectsLists ═══"
       ],
@@ -3742,10 +4166,24 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 7659,
-      "sha": "98ec1fb887d9",
+      "chars": 7960,
+      "sha": "f2fe475cfdb4",
       "sections": [
         "# ═══ v1.sketch.getTopologyInfo ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
+    "v1.sketch.interpolationSpline": {
+      "found": [
+        "v1.sketch.interpolationSpline"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 4446,
+      "sha": "a6233f0dab33",
+      "sections": [
+        "# ═══ v1.sketch.interpolationSpline ═══"
       ],
       "footers": [],
       "underBudget": true
@@ -3946,6 +4384,20 @@
       "footers": [],
       "underBudget": true
     },
+    "v1.sketch.spline": {
+      "found": [
+        "v1.sketch.spline"
+      ],
+      "missing": [],
+      "deferred": [],
+      "chars": 4329,
+      "sha": "1bbb47116ace",
+      "sections": [
+        "# ═══ v1.sketch.spline ═══"
+      ],
+      "footers": [],
+      "underBudget": true
+    },
     "v1.sketch.splitAllCurves": {
       "found": [
         "v1.sketch.splitAllCurves"
@@ -4092,8 +4544,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4380,
-      "sha": "1b26855bdfb8",
+      "chars": 5480,
+      "sha": "2696abd4395a",
       "sections": [
         "# ═══ v1.sketch.updateGeometry ═══"
       ],
@@ -4524,8 +4976,8 @@
         "recipes/constrained-sketching",
         "recipes/verification"
       ],
-      "chars": 47979,
-      "sha": "3308d2934154",
+      "chars": 48029,
+      "sha": "b0050bcb06c7",
       "sections": [
         "# ═══ response budget reached ═══",
         "# ═══ recipes/assembly-parameters ═══",
@@ -4536,7 +4988,7 @@
         "# ═══ recipes/pattern-then-subtract ═══"
       ],
       "footers": [],
-      "underBudget": true
+      "underBudget": false
     },
     "recipesAndOverviews": {
       "found": [
@@ -4552,6 +5004,7 @@
         "recipes/constrained-sketching",
         "recipes/verification",
         "api/assembly",
+        "api/brep",
         "api/common",
         "api/curve",
         "api/drawing2d",
@@ -4560,8 +5013,8 @@
         "api/sketch",
         "api/solid"
       ],
-      "chars": 48090,
-      "sha": "ec9128c2c0f6",
+      "chars": 48151,
+      "sha": "1e95431fda1a",
       "sections": [
         "# ═══ response budget reached ═══",
         "# ═══ recipes/assembly-parameters ═══",
@@ -4586,17 +5039,20 @@
         "v1.assembly.deleteConstraint",
         "v1.assembly.deleteInstance",
         "v1.assembly.deleteTemplate",
+        "v1.assembly.exportDefinition",
         "v1.assembly.exportNode",
-        "v1.assembly.fastened"
+        "v1.assembly.finishMovingUnderConstraints",
+        "v1.assembly.from",
+        "v1.assembly.getCircularPattern"
       ],
       "missing": [],
       "deferred": [
+        "v1.assembly.fastened",
         "v1.assembly.fastenedOrigin",
-        "v1.assembly.finishMovingUnderConstraints",
-        "v1.assembly.from",
         "v1.assembly.gear",
         "v1.assembly.getAssemblyTemplate",
-        "v1.assembly.getCircularPattern",
+        "v1.assembly.getCurrentInstance",
+        "v1.assembly.getCurrentProduct",
         "v1.assembly.getCylindrical",
         "v1.assembly.getFastened",
         "v1.assembly.getFastenedOrigin",
@@ -4604,14 +5060,11 @@
         "v1.assembly.getGroup",
         "v1.assembly.getInstance",
         "v1.assembly.getLinearPattern",
-        "v1.assembly.getParallel",
-        "v1.assembly.getPartTemplate",
-        "v1.assembly.getPlanar",
-        "v1.assembly.getProduct",
-        "v1.assembly.getRevolute"
+        "v1.assembly.getMetadata",
+        "v1.assembly.getParallel"
       ],
-      "chars": 48431,
-      "sha": "8e576d9d5615",
+      "chars": 48187,
+      "sha": "aedcc49457e8",
       "sections": [
         "# ═══ response budget reached ═══",
         "# ═══ v1.assembly.assemblyTemplate ═══",
@@ -4624,8 +5077,11 @@
         "# ═══ v1.assembly.deleteConstraint ═══",
         "# ═══ v1.assembly.deleteInstance ═══",
         "# ═══ v1.assembly.deleteTemplate ═══",
+        "# ═══ v1.assembly.exportDefinition ═══",
         "# ═══ v1.assembly.exportNode ═══",
-        "# ═══ v1.assembly.fastened ═══"
+        "# ═══ v1.assembly.finishMovingUnderConstraints ═══",
+        "# ═══ v1.assembly.from ═══",
+        "# ═══ v1.assembly.getCircularPattern ═══"
       ],
       "footers": [],
       "underBudget": false
@@ -4638,14 +5094,14 @@
         "api/part#-1"
       ],
       "deferred": [],
-      "chars": 46437,
-      "sha": "74d8c4d80193",
+      "chars": 40437,
+      "sha": "cb226708497c",
       "sections": [
-        "# ═══ api/part (page 1/6) ═══",
+        "# ═══ api/part (page 1/7) ═══",
         "# ═══ not found ═══"
       ],
       "footers": [
-        "[api/part: page 1/6 — continue with \"api/part#2\"]"
+        "[api/part: page 1/7 — continue with \"api/part#2\"]"
       ],
       "underBudget": true
     }

@@ -1,6 +1,6 @@
 {
   "listing": {
-    "all": 264,
+    "all": 292,
     "perDomain": {
       "assembly": [
         "v1.assembly.assemblyTemplate",
@@ -13,6 +13,7 @@
         "v1.assembly.deleteConstraint",
         "v1.assembly.deleteInstance",
         "v1.assembly.deleteTemplate",
+        "v1.assembly.exportDefinition",
         "v1.assembly.exportNode",
         "v1.assembly.fastened",
         "v1.assembly.fastenedOrigin",
@@ -21,6 +22,8 @@
         "v1.assembly.gear",
         "v1.assembly.getAssemblyTemplate",
         "v1.assembly.getCircularPattern",
+        "v1.assembly.getCurrentInstance",
+        "v1.assembly.getCurrentProduct",
         "v1.assembly.getCylindrical",
         "v1.assembly.getFastened",
         "v1.assembly.getFastenedOrigin",
@@ -28,6 +31,7 @@
         "v1.assembly.getGroup",
         "v1.assembly.getInstance",
         "v1.assembly.getLinearPattern",
+        "v1.assembly.getMetadata",
         "v1.assembly.getParallel",
         "v1.assembly.getPartTemplate",
         "v1.assembly.getPlanar",
@@ -37,6 +41,7 @@
         "v1.assembly.getSpherical",
         "v1.assembly.getWorkGeometry",
         "v1.assembly.group",
+        "v1.assembly.importDefinition",
         "v1.assembly.instance",
         "v1.assembly.linearPattern",
         "v1.assembly.loadProduct",
@@ -67,6 +72,22 @@
         "v1.assembly.updateSlider",
         "v1.assembly.updateSpherical"
       ],
+      "brep": [
+        "v1.brep.getAdjacentFaces",
+        "v1.brep.getEdges",
+        "v1.brep.getEdgesOfFace",
+        "v1.brep.getEdgesOfVertex",
+        "v1.brep.getElementInfo",
+        "v1.brep.getElementType",
+        "v1.brep.getFaces",
+        "v1.brep.getFacesOfEdge",
+        "v1.brep.getFacesOfVertex",
+        "v1.brep.getLoopsOfFace",
+        "v1.brep.getTangentContinuation",
+        "v1.brep.getVertices",
+        "v1.brep.getVerticesOfEdge",
+        "v1.brep.getVerticesOfFace"
+      ],
       "common": [
         "v1.common.batch",
         "v1.common.clear",
@@ -76,9 +97,11 @@
         "v1.common.getClassFileVersion",
         "v1.common.getDatabaseSettings",
         "v1.common.getFacetingParameters",
+        "v1.common.getPlan",
         "v1.common.getUserData",
         "v1.common.getUserDataKeys",
         "v1.common.load",
+        "v1.common.migrateReferencing",
         "v1.common.recalc",
         "v1.common.removeUserData",
         "v1.common.requestVisualisation",
@@ -136,6 +159,7 @@
         "v1.part.closeFeature",
         "v1.part.compositeCurve",
         "v1.part.cone",
+        "v1.part.convertToTemplate",
         "v1.part.create",
         "v1.part.createUncommitedObject",
         "v1.part.cylinder",
@@ -148,16 +172,19 @@
         "v1.part.fillet",
         "v1.part.getBrepGeometryByIndex",
         "v1.part.getBrepGeometryIndex",
+        "v1.part.getCurrentProduct",
         "v1.part.getExpression",
         "v1.part.getFeature",
         "v1.part.getGeometryIds",
         "v1.part.getGeometryPositions",
+        "v1.part.getMetadata",
         "v1.part.getSketch",
         "v1.part.getSketchRegion",
         "v1.part.getWorkGeometry",
         "v1.part.importFeature",
         "v1.part.linearPattern",
         "v1.part.linkWithExpression",
+        "v1.part.loadImportedSolids",
         "v1.part.mirror",
         "v1.part.openFeature",
         "v1.part.operationMoveBefore",
@@ -208,6 +235,7 @@
       "sketch": [
         "v1.sketch.arcBy3Points",
         "v1.sketch.arcByCenter",
+        "v1.sketch.bezier",
         "v1.sketch.changeReferenceGeometry",
         "v1.sketch.circle",
         "v1.sketch.circularPattern",
@@ -230,6 +258,7 @@
         "v1.sketch.getPositions",
         "v1.sketch.getSketchRegion",
         "v1.sketch.getTopologyInfo",
+        "v1.sketch.interpolationSpline",
         "v1.sketch.line",
         "v1.sketch.linearPattern",
         "v1.sketch.loadFrom",
@@ -244,6 +273,7 @@
         "v1.sketch.setReferences",
         "v1.sketch.setWorkPlane",
         "v1.sketch.sketchRegion",
+        "v1.sketch.spline",
         "v1.sketch.splitAllCurves",
         "v1.sketch.splitCurve",
         "v1.sketch.splitCurves",
@@ -323,6 +353,13 @@
         "v1.common.batch"
       ]
     },
+    "bezier": {
+      "count": 2,
+      "top": [
+        "v1.sketch.bezier",
+        "v1.curve.bezierCurve"
+      ]
+    },
     "bezierCurve": {
       "count": 1,
       "top": [
@@ -330,14 +367,16 @@
       ]
     },
     "boolean": {
-      "count": 2,
+      "count": 4,
       "top": [
         "v1.part.boolean",
-        "v1.part.updateBoolean"
+        "v1.part.updateBoolean",
+        "v1.part.revolve",
+        "v1.part.extrusion"
       ]
     },
     "box": {
-      "count": 5,
+      "count": 7,
       "top": [
         "v1.part.box",
         "v1.solid.box",
@@ -349,7 +388,7 @@
     "calculateMassProperties": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "centerView": {
       "count": 1,
@@ -374,8 +413,8 @@
     "circle": {
       "count": 5,
       "top": [
-        "v1.sketch.circle",
         "v1.curve.circle",
+        "v1.sketch.circle",
         "v1.sketch.getPoints",
         "v1.sketch.getPositions",
         "v1.part.getGeometryPositions"
@@ -435,7 +474,7 @@
       ]
     },
     "constraint": {
-      "count": 48,
+      "count": 50,
       "top": [
         "v1.assembly.update3DConstraintValue",
         "v1.sketch.constraint",
@@ -445,13 +484,14 @@
       ]
     },
     "convertToTemplate": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.part.convertToTemplate",
         "v1.assembly.convertToTemplate"
       ]
     },
     "copy": {
-      "count": 17,
+      "count": 22,
       "top": [
         "v1.solid.copy",
         "v1.sketch.copyFrom",
@@ -473,13 +513,13 @@
       ]
     },
     "create": {
-      "count": 94,
+      "count": 98,
       "top": [
         "v1.part.create",
         "v1.sketch.create",
         "v1.assembly.create",
-        "v1.assembly.convertToTemplate",
-        "v1.part.createUncommitedObject"
+        "v1.sketch.referenceGeometry",
+        "v1.assembly.convertToTemplate"
       ]
     },
     "createUncommitedObject": {
@@ -569,8 +609,8 @@
     "dimension": {
       "count": 9,
       "top": [
-        "v1.sketch.dimension",
         "v1.drawing2d.dimension",
+        "v1.sketch.dimension",
         "v1.sketch.updateDimensionPosition",
         "v1.sketch.updateDimension",
         "v1.drawing2d.deleteDimension"
@@ -613,6 +653,12 @@
         "v1.drawing2d.exportDXF"
       ]
     },
+    "exportDefinition": {
+      "count": 1,
+      "top": [
+        "v1.assembly.exportDefinition"
+      ]
+    },
     "exportNode": {
       "count": 1,
       "top": [
@@ -626,13 +672,13 @@
       ]
     },
     "expression": {
-      "count": 23,
+      "count": 25,
       "top": [
         "v1.part.expression",
+        "v1.part.deleteExpression",
         "v1.part.renameExpression",
         "v1.part.updateExpression",
-        "v1.part.getExpression",
-        "v1.part.deleteExpression"
+        "v1.part.getExpression"
       ]
     },
     "extrusion": {
@@ -662,7 +708,7 @@
       ]
     },
     "fillet": {
-      "count": 6,
+      "count": 7,
       "top": [
         "v1.solid.fillet",
         "v1.part.fillet",
@@ -680,7 +726,7 @@
     "from": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "gear": {
       "count": 3,
@@ -697,13 +743,19 @@
       ]
     },
     "geometry": {
-      "count": 24,
+      "count": 27,
       "top": [
         "v1.sketch.geometry",
+        "v1.sketch.getGeometry",
         "v1.sketch.moveGeometry",
-        "v1.sketch.changeReferenceGeometry",
-        "v1.sketch.unlinkReferenceGeometry",
-        "v1.sketch.getGeometry"
+        "v1.sketch.referenceGeometry",
+        "v1.sketch.changeReferenceGeometry"
+      ]
+    },
+    "getAdjacentFaces": {
+      "count": 1,
+      "top": [
+        "v1.brep.getAdjacentFaces"
       ]
     },
     "getAppVersion": {
@@ -748,6 +800,19 @@
         "v1.common.getClassFileVersion"
       ]
     },
+    "getCurrentInstance": {
+      "count": 1,
+      "top": [
+        "v1.assembly.getCurrentInstance"
+      ]
+    },
+    "getCurrentProduct": {
+      "count": 2,
+      "top": [
+        "v1.part.getCurrentProduct",
+        "v1.assembly.getCurrentProduct"
+      ]
+    },
     "getCylindrical": {
       "count": 1,
       "top": [
@@ -766,10 +831,63 @@
         "v1.sketch.getDiagnosticsInfo"
       ]
     },
+    "getEdges": {
+      "count": 3,
+      "top": [
+        "v1.brep.getEdges",
+        "v1.brep.getEdgesOfFace",
+        "v1.brep.getEdgesOfVertex"
+      ]
+    },
+    "getEdgesOfFace": {
+      "count": 1,
+      "top": [
+        "v1.brep.getEdgesOfFace"
+      ]
+    },
+    "getEdgesOfVertex": {
+      "count": 1,
+      "top": [
+        "v1.brep.getEdgesOfVertex"
+      ]
+    },
+    "getElementInfo": {
+      "count": 1,
+      "top": [
+        "v1.brep.getElementInfo"
+      ]
+    },
+    "getElementType": {
+      "count": 1,
+      "top": [
+        "v1.brep.getElementType"
+      ]
+    },
     "getExpression": {
       "count": 1,
       "top": [
         "v1.part.getExpression"
+      ]
+    },
+    "getFaces": {
+      "count": 4,
+      "top": [
+        "v1.brep.getFaces",
+        "v1.brep.getFacesOfEdge",
+        "v1.brep.getFacesOfVertex",
+        "v1.common.getFacetingParameters"
+      ]
+    },
+    "getFacesOfEdge": {
+      "count": 1,
+      "top": [
+        "v1.brep.getFacesOfEdge"
+      ]
+    },
+    "getFacesOfVertex": {
+      "count": 1,
+      "top": [
+        "v1.brep.getFacesOfVertex"
       ]
     },
     "getFacetingParameters": {
@@ -847,6 +965,19 @@
         "v1.assembly.getLinearPattern"
       ]
     },
+    "getLoopsOfFace": {
+      "count": 1,
+      "top": [
+        "v1.brep.getLoopsOfFace"
+      ]
+    },
+    "getMetadata": {
+      "count": 2,
+      "top": [
+        "v1.part.getMetadata",
+        "v1.assembly.getMetadata"
+      ]
+    },
     "getObjectInfo": {
       "count": 1,
       "top": [
@@ -869,6 +1000,13 @@
       "count": 1,
       "top": [
         "v1.assembly.getPartTemplate"
+      ]
+    },
+    "getPlan": {
+      "count": 2,
+      "top": [
+        "v1.common.getPlan",
+        "v1.assembly.getPlanar"
       ]
     },
     "getPlanar": {
@@ -928,6 +1066,12 @@
         "v1.assembly.getSpherical"
       ]
     },
+    "getTangentContinuation": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
+      ]
+    },
     "getTopologyInfo": {
       "count": 1,
       "top": [
@@ -947,6 +1091,26 @@
         "v1.common.getUserDataKeys"
       ]
     },
+    "getVertices": {
+      "count": 3,
+      "top": [
+        "v1.brep.getVertices",
+        "v1.brep.getVerticesOfEdge",
+        "v1.brep.getVerticesOfFace"
+      ]
+    },
+    "getVerticesOfEdge": {
+      "count": 1,
+      "top": [
+        "v1.brep.getVerticesOfEdge"
+      ]
+    },
+    "getVerticesOfFace": {
+      "count": 1,
+      "top": [
+        "v1.brep.getVerticesOfFace"
+      ]
+    },
     "getWorkGeometry": {
       "count": 2,
       "top": [
@@ -962,6 +1126,12 @@
         "v1.assembly.updateGroup"
       ]
     },
+    "importDefinition": {
+      "count": 1,
+      "top": [
+        "v1.assembly.importDefinition"
+      ]
+    },
     "importFeature": {
       "count": 2,
       "top": [
@@ -970,19 +1140,25 @@
       ]
     },
     "instance": {
-      "count": 12,
+      "count": 17,
       "top": [
         "v1.assembly.instance",
         "v1.assembly.getInstance",
         "v1.assembly.deleteInstance",
         "v1.assembly.transformInstance",
-        "v1.assembly.setCurrentInstance"
+        "v1.assembly.getCurrentInstance"
       ]
     },
     "interpolationCurve": {
       "count": 1,
       "top": [
         "v1.curve.interpolationCurve"
+      ]
+    },
+    "interpolationSpline": {
+      "count": 1,
+      "top": [
+        "v1.sketch.interpolationSpline"
       ]
     },
     "intersection": {
@@ -1014,13 +1190,13 @@
       ]
     },
     "line": {
-      "count": 18,
+      "count": 20,
       "top": [
         "v1.curve.line",
         "v1.sketch.line",
         "v1.curve.polyline2d",
         "v1.curve.advancedPolyline",
-        "v1.part.linearPattern"
+        "v1.sketch.interpolationSpline"
       ]
     },
     "linearPattern": {
@@ -1040,17 +1216,24 @@
       ]
     },
     "load": {
-      "count": 3,
+      "count": 4,
       "top": [
         "v1.common.load",
+        "v1.assembly.loadProduct",
         "v1.sketch.loadFrom",
-        "v1.assembly.loadProduct"
+        "v1.part.loadImportedSolids"
       ]
     },
     "loadFrom": {
       "count": 1,
       "top": [
         "v1.sketch.loadFrom"
+      ]
+    },
+    "loadImportedSolids": {
+      "count": 1,
+      "top": [
+        "v1.part.loadImportedSolids"
       ]
     },
     "loadProduct": {
@@ -1068,14 +1251,20 @@
         "v1.sketch.splitAllCurves"
       ]
     },
+    "migrateReferencing": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
+      ]
+    },
     "mirror": {
-      "count": 16,
+      "count": 17,
       "top": [
         "v1.part.mirror",
         "v1.sketch.mirrorPattern",
         "v1.solid.mirror",
         "v1.part.updateMirror",
-        "v1.part.linearPattern"
+        "v1.curve.polyline2d"
       ]
     },
     "mirrorPattern": {
@@ -1121,11 +1310,12 @@
       ]
     },
     "parallel": {
-      "count": 3,
+      "count": 4,
       "top": [
         "v1.assembly.parallel",
         "v1.assembly.getParallel",
-        "v1.assembly.updateParallel"
+        "v1.assembly.updateParallel",
+        "v1.curve.polyline2d"
       ]
     },
     "partTemplate": {
@@ -1150,13 +1340,13 @@
       ]
     },
     "point": {
-      "count": 20,
+      "count": 23,
       "top": [
         "v1.sketch.point",
+        "v1.sketch.spline",
         "v1.part.workPoint",
         "v1.sketch.getPoints",
-        "v1.curve.bezierCurve",
-        "v1.curve.arcBy3Points"
+        "v1.sketch.bezier"
       ]
     },
     "polyline2d": {
@@ -1263,13 +1453,13 @@
       ]
     },
     "scale": {
-      "count": 8,
+      "count": 9,
       "top": [
         "v1.solid.scale",
         "v1.curve.scaleShape",
         "v1.curve.transformShape",
-        "v1.part.transformationByCSys",
-        "v1.assembly.transformInstance"
+        "v1.assembly.transformInstanceTo",
+        "v1.part.transformationByCSys"
       ]
     },
     "scaleShape": {
@@ -1356,17 +1546,17 @@
       ]
     },
     "shape": {
-      "count": 13,
+      "count": 14,
       "top": [
         "v1.curve.shape",
-        "v1.curve.scaleShape",
-        "v1.curve.transformShape",
         "v1.curve.translateShape",
-        "v1.curve.cleanShape"
+        "v1.curve.cleanShape",
+        "v1.curve.scaleShape",
+        "v1.curve.rotateShape"
       ]
     },
     "sketch": {
-      "count": 6,
+      "count": 7,
       "top": [
         "v1.part.sketch",
         "v1.part.getSketch",
@@ -1424,6 +1614,13 @@
         "v1.assembly.getSpherical",
         "v1.assembly.updateSpherical",
         "v1.part.getGeometryPositions"
+      ]
+    },
+    "spline": {
+      "count": 2,
+      "top": [
+        "v1.sketch.spline",
+        "v1.sketch.interpolationSpline"
       ]
     },
     "splitAllCurves": {
@@ -1550,13 +1747,13 @@
       ]
     },
     "union": {
-      "count": 12,
+      "count": 14,
       "top": [
         "v1.solid.union",
         "v1.curve.union2d",
         "v1.solid.merge",
         "v1.part.boolean",
-        "v1.part.updateBoolean"
+        "v1.part.revolve"
       ]
     },
     "union2d": {
@@ -1882,27 +2079,27 @@
   },
   "bySynonymKey": {
     "array": {
-      "count": 16,
+      "count": 17,
       "top": [
         "v1.curve.polyline2d",
         "v1.curve.interpolationCurve",
+        "v1.sketch.spline",
         "v1.part.linearPattern",
-        "v1.part.circularPattern",
-        "v1.curve.advancedPolyline"
+        "v1.part.circularPattern"
       ]
     },
     "assembly": {
-      "count": 30,
+      "count": 37,
       "top": [
         "v1.assembly.instance",
         "v1.assembly.getProduct",
         "v1.assembly.setCurrentInstance",
-        "v1.assembly.deleteInstance",
-        "v1.assembly.convertToTemplate"
+        "v1.part.convertToTemplate",
+        "v1.part.getCurrentProduct"
       ]
     },
     "attribute": {
-      "count": 14,
+      "count": 18,
       "top": [
         "v1.common.getUserData",
         "v1.common.setUserData",
@@ -1914,7 +2111,7 @@
     "bore": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "bounds": {
       "count": 1,
@@ -1941,7 +2138,7 @@
       ]
     },
     "constraint": {
-      "count": 48,
+      "count": 50,
       "top": [
         "v1.assembly.update3DConstraintValue",
         "v1.sketch.constraint",
@@ -1951,7 +2148,7 @@
       ]
     },
     "copy": {
-      "count": 17,
+      "count": 22,
       "top": [
         "v1.solid.copy",
         "v1.sketch.copyFrom",
@@ -1971,55 +2168,55 @@
       ]
     },
     "difference": {
-      "count": 6,
+      "count": 8,
       "top": [
         "v1.part.boolean",
         "v1.solid.subtraction",
-        "v1.part.updateBoolean",
-        "v1.solid.slice",
-        "v1.curve.subtraction2d"
+        "v1.part.revolve",
+        "v1.part.extrusion",
+        "v1.part.updateBoolean"
       ]
     },
     "drill": {
-      "count": 7,
+      "count": 9,
       "top": [
-        "v1.part.boolean",
         "v1.solid.subtraction",
+        "v1.part.boolean",
         "v1.part.cylinder",
         "v1.solid.cylinder",
         "v1.part.updateCylinder"
       ]
     },
     "export": {
-      "count": 8,
+      "count": 10,
       "top": [
+        "v1.assembly.exportDefinition",
         "v1.assembly.exportNode",
         "v1.drawing2d.exportDXF",
         "v1.drawing2d.exportSVG",
-        "v1.common.save",
-        "v1.assembly.setCurrentProduct"
+        "v1.assembly.importDefinition"
       ]
     },
     "expression": {
-      "count": 23,
+      "count": 25,
       "top": [
         "v1.part.expression",
+        "v1.part.deleteExpression",
         "v1.part.renameExpression",
         "v1.part.updateExpression",
-        "v1.part.getExpression",
-        "v1.part.deleteExpression"
+        "v1.part.getExpression"
       ]
     },
     "extrude": {
       "count": 3,
       "top": [
-        "v1.solid.extrusion",
         "v1.part.extrusion",
+        "v1.solid.extrusion",
         "v1.part.updateExtrusion"
       ]
     },
     "fillet": {
-      "count": 6,
+      "count": 7,
       "top": [
         "v1.solid.fillet",
         "v1.part.fillet",
@@ -2036,38 +2233,38 @@
       ]
     },
     "hole": {
-      "count": 9,
+      "count": 11,
       "top": [
+        "v1.part.extrusion",
         "v1.solid.subtraction",
         "v1.part.boolean",
-        "v1.part.cylinder",
-        "v1.solid.cylinder",
-        "v1.part.updateCylinder"
+        "v1.part.revolve",
+        "v1.part.cylinder"
       ]
     },
     "hollow": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "import": {
-      "count": 5,
+      "count": 8,
       "top": [
+        "v1.part.loadImportedSolids",
         "v1.part.importFeature",
         "v1.part.updateImportFeature",
-        "v1.assembly.loadProduct",
-        "v1.common.load",
-        "v1.sketch.loadFrom"
+        "v1.assembly.exportDefinition",
+        "v1.assembly.importDefinition"
       ]
     },
     "intersect": {
-      "count": 7,
+      "count": 9,
       "top": [
         "v1.solid.intersection",
         "v1.curve.intersection2d",
         "v1.part.boolean",
-        "v1.part.updateBoolean",
-        "v1.sketch.splitCurve"
+        "v1.part.revolve",
+        "v1.part.extrusion"
       ]
     },
     "join": {
@@ -2081,7 +2278,7 @@
       ]
     },
     "joint": {
-      "count": 48,
+      "count": 50,
       "top": [
         "v1.assembly.update3DConstraintValue",
         "v1.assembly.spherical",
@@ -2091,7 +2288,7 @@
       ]
     },
     "label": {
-      "count": 14,
+      "count": 18,
       "top": [
         "v1.common.getUserData",
         "v1.common.setUserData",
@@ -2101,12 +2298,13 @@
       ]
     },
     "loft": {
-      "count": 0,
-      "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
+      ]
     },
     "mate": {
-      "count": 48,
+      "count": 50,
       "top": [
         "v1.assembly.getFastened",
         "v1.assembly.parallel",
@@ -2116,39 +2314,40 @@
       ]
     },
     "measure": {
-      "count": 4,
+      "count": 7,
       "top": [
+        "v1.part.getMetadata",
         "v1.part.calculateMassProperties",
         "v1.assembly.calculateMassProperties",
-        "v1.curve.advancedPolyline",
-        "v1.drawing2d.getBoundaryBoxFromView"
+        "v1.assembly.getMetadata",
+        "v1.curve.advancedPolyline"
       ]
     },
     "metadata": {
-      "count": 14,
+      "count": 18,
       "top": [
+        "v1.part.getMetadata",
+        "v1.assembly.getMetadata",
         "v1.common.getUserData",
         "v1.common.setUserData",
-        "v1.common.clearUserData",
-        "v1.common.removeUserData",
-        "v1.common.getUserDataKeys"
+        "v1.common.clearUserData"
       ]
     },
     "mirror": {
-      "count": 16,
+      "count": 17,
       "top": [
         "v1.part.mirror",
         "v1.sketch.mirrorPattern",
         "v1.solid.mirror",
         "v1.part.updateMirror",
-        "v1.part.linearPattern"
+        "v1.curve.polyline2d"
       ]
     },
     "move": {
-      "count": 27,
+      "count": 30,
       "top": [
-        "v1.part.operationMoveBefore",
         "v1.sketch.moveGeometry",
+        "v1.part.operationMoveBefore",
         "v1.common.removeUserData",
         "v1.part.openFeature",
         "v1.assembly.moveUnderConstraints"
@@ -2158,14 +2357,14 @@
       "count": 84,
       "top": [
         "v1.part.expression",
+        "v1.part.unlinkExpression",
         "v1.part.getExpression",
         "v1.part.deleteExpression",
-        "v1.part.renameExpression",
-        "v1.part.unlinkExpression"
+        "v1.part.renameExpression"
       ]
     },
     "parametric": {
-      "count": 24,
+      "count": 26,
       "top": [
         "v1.part.expression",
         "v1.part.cone",
@@ -2175,13 +2374,13 @@
       ]
     },
     "pattern": {
-      "count": 16,
+      "count": 17,
       "top": [
         "v1.part.linearPattern",
         "v1.part.circularPattern",
         "v1.assembly.linearPattern",
-        "v1.sketch.circularPattern",
-        "v1.assembly.circularPattern"
+        "v1.assembly.circularPattern",
+        "v1.sketch.linearPattern"
       ]
     },
     "revolve": {
@@ -2193,33 +2392,33 @@
       ]
     },
     "rotate": {
-      "count": 8,
+      "count": 9,
       "top": [
         "v1.curve.rotateShape",
         "v1.curve.transformShape",
         "v1.solid.rotation",
-        "v1.part.transformationByCSys",
-        "v1.assembly.transformInstance"
+        "v1.curve.polyline2d",
+        "v1.assembly.transformInstanceTo"
       ]
     },
     "round": {
-      "count": 6,
+      "count": 7,
       "top": [
         "v1.solid.fillet",
+        "v1.curve.polyline2d",
         "v1.part.fillet",
         "v1.sketch.fillet",
-        "v1.sketch.undoFillet",
         "v1.part.updateFillet"
       ]
     },
     "scale": {
-      "count": 8,
+      "count": 9,
       "top": [
         "v1.solid.scale",
         "v1.curve.scaleShape",
         "v1.curve.transformShape",
-        "v1.part.transformationByCSys",
-        "v1.assembly.transformInstance"
+        "v1.assembly.transformInstanceTo",
+        "v1.part.transformationByCSys"
       ]
     },
     "section": {
@@ -2242,7 +2441,7 @@
     "shell": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "slice": {
       "count": 14,
@@ -2260,12 +2459,12 @@
         "v1.sketch.splitCurve",
         "v1.sketch.preTrim",
         "v1.sketch.splitCurves",
-        "v1.sketch.postTrim",
-        "v1.sketch.splitAllCurves"
+        "v1.solid.section",
+        "v1.sketch.postTrim"
       ]
     },
     "step": {
-      "count": 10,
+      "count": 12,
       "top": [
         "v1.common.save",
         "v1.common.load",
@@ -2275,7 +2474,7 @@
       ]
     },
     "stl": {
-      "count": 6,
+      "count": 8,
       "top": [
         "v1.common.save",
         "v1.common.load",
@@ -2285,7 +2484,7 @@
       ]
     },
     "stp": {
-      "count": 10,
+      "count": 12,
       "top": [
         "v1.common.save",
         "v1.assembly.exportNode",
@@ -2295,22 +2494,23 @@
       ]
     },
     "subtract": {
-      "count": 8,
+      "count": 10,
       "top": [
         "v1.solid.subtraction",
         "v1.part.boolean",
         "v1.curve.subtraction2d",
-        "v1.part.updateBoolean",
-        "v1.common.removeUserData"
+        "v1.part.revolve",
+        "v1.part.extrusion"
       ]
     },
     "sweep": {
-      "count": 0,
-      "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
+      ]
     },
     "tag": {
-      "count": 14,
+      "count": 18,
       "top": [
         "v1.common.getUserData",
         "v1.common.setUserData",
@@ -2320,17 +2520,17 @@
       ]
     },
     "union": {
-      "count": 12,
+      "count": 14,
       "top": [
         "v1.solid.union",
         "v1.curve.union2d",
         "v1.solid.merge",
         "v1.part.boolean",
-        "v1.part.updateBoolean"
+        "v1.part.revolve"
       ]
     },
     "variable": {
-      "count": 22,
+      "count": 24,
       "top": [
         "v1.part.expression",
         "v1.part.getExpression",
@@ -2349,10 +2549,11 @@
       ]
     },
     "about": {
-      "count": 2,
+      "count": 5,
       "top": [
         "v1.sketch.getObjectInfo",
-        "v1.sketch.getDiagnosticsInfo"
+        "v1.sketch.getDiagnosticsInfo",
+        "v1.assembly.calculateMassProperties"
       ]
     },
     "above": {
@@ -2367,6 +2568,18 @@
         "v1.curve.advancedPolyline"
       ]
     },
+    "act": {
+      "count": 1,
+      "top": [
+        "v1.common.getPlan"
+      ]
+    },
+    "activated": {
+      "count": 1,
+      "top": [
+        "v1.assembly.getCurrentInstance"
+      ]
+    },
     "actual": {
       "count": 1,
       "top": [
@@ -2377,23 +2590,30 @@
       "count": 4,
       "top": [
         "v1.assembly.partTemplate",
-        "v1.sketch.generateAutoConstraints",
-        "v1.assembly.assemblyTemplate"
+        "v1.assembly.assemblyTemplate",
+        "v1.sketch.generateAutoConstraints"
+      ]
+    },
+    "addresses": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
       ]
     },
     "adds": {
       "count": 4,
       "top": [
         "v1.assembly.partTemplate",
-        "v1.sketch.generateAutoConstraints",
-        "v1.assembly.assemblyTemplate"
+        "v1.assembly.assemblyTemplate",
+        "v1.sketch.generateAutoConstraints"
       ]
     },
     "adjacent": {
-      "count": 2,
+      "count": 4,
       "top": [
+        "v1.brep.getAdjacentFaces",
         "v1.part.getGeometryPositions",
-        "v1.curve.advancedPolyline"
+        "v1.brep.getTangentContinuation"
       ]
     },
     "advanced": {
@@ -2403,17 +2623,24 @@
       ]
     },
     "after": {
-      "count": 3,
+      "count": 4,
       "top": [
         "v1.sketch.postTrim",
         "v1.drawing2d.dimension",
         "v1.drawing2d.centerView"
       ]
     },
+    "afterwards": {
+      "count": 1,
+      "top": [
+        "v1.part.loadImportedSolids"
+      ]
+    },
     "again": {
-      "count": 2,
+      "count": 4,
       "top": [
         "v1.sketch.undoFillet",
+        "v1.assembly.exportDefinition",
         "v1.curve.cleanShape"
       ]
     },
@@ -2424,11 +2651,11 @@
       ]
     },
     "all": {
-      "count": 18,
+      "count": 22,
       "top": [
         "v1.common.clear",
-        "v1.common.clearUserData",
-        "v1.common.getUserDataKeys"
+        "v1.solid.deleteSolid",
+        "v1.common.clearUserData"
       ]
     },
     "allows": {
@@ -2451,17 +2678,23 @@
       ]
     },
     "also": {
-      "count": 5,
+      "count": 6,
       "top": [
         "v1.assembly.instance",
         "v1.assembly.setCurrentInstance",
-        "v1.curve.advancedPolyline"
+        "v1.common.getPlan"
+      ]
+    },
+    "always": {
+      "count": 1,
+      "top": [
+        "v1.sketch.spline"
       ]
     },
     "and": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "angle": {
       "count": 4,
@@ -2494,14 +2727,15 @@
     "api": {
       "count": 2,
       "top": [
-        "v1.common.batch",
-        "v1.part.entityInjection"
+        "v1.part.entityInjection",
+        "v1.common.batch"
       ]
     },
     "app": {
-      "count": 1,
+      "count": 2,
       "top": [
-        "v1.common.getAppVersion"
+        "v1.common.getAppVersion",
+        "v1.common.getPlan"
       ]
     },
     "appear": {
@@ -2533,31 +2767,39 @@
       ]
     },
     "applied": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.common.getPlan",
         "v1.curve.advancedPolyline"
+      ]
+    },
+    "apps": {
+      "count": 2,
+      "top": [
+        "v1.common.getAppVersion",
+        "v1.common.getPlan"
       ]
     },
     "arc": {
       "count": 15,
       "top": [
-        "v1.curve.ellipticArc",
         "v1.sketch.arcByCenter",
-        "v1.sketch.arcBy3Points"
+        "v1.sketch.arcBy3Points",
+        "v1.curve.arcByCenter"
       ]
     },
     "arcs": {
       "count": 15,
       "top": [
-        "v1.curve.ellipticArc",
         "v1.sketch.arcByCenter",
-        "v1.sketch.arcBy3Points"
+        "v1.sketch.arcBy3Points",
+        "v1.curve.arcByCenter"
       ]
     },
     "are": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "arrange": {
       "count": 3,
@@ -2568,23 +2810,29 @@
       ]
     },
     "array": {
-      "count": 16,
+      "count": 17,
       "top": [
         "v1.curve.polyline2d",
         "v1.curve.interpolationCurve",
-        "v1.part.linearPattern"
+        "v1.sketch.spline"
+      ]
+    },
+    "ask": {
+      "count": 1,
+      "top": [
+        "v1.common.getPlan"
       ]
     },
     "assemblies": {
-      "count": 3,
+      "count": 5,
       "top": [
+        "v1.part.convertToTemplate",
         "v1.common.save",
-        "v1.part.calculateMassProperties",
-        "v1.common.load"
+        "v1.part.getCurrentProduct"
       ]
     },
     "assembly": {
-      "count": 30,
+      "count": 37,
       "top": [
         "v1.assembly.instance",
         "v1.assembly.getProduct",
@@ -2600,9 +2848,9 @@
     "attention": {
       "count": 3,
       "top": [
+        "v1.drawing2d.updateDimensionPosition",
         "v1.part.createUncommitedObject",
-        "v1.assembly.createUncommitedObject",
-        "v1.drawing2d.updateDimensionPosition"
+        "v1.assembly.createUncommitedObject"
       ]
     },
     "auto": {
@@ -2641,11 +2889,11 @@
       ]
     },
     "back": {
-      "count": 5,
+      "count": 6,
       "top": [
-        "v1.part.closeFeature",
         "v1.sketch.postTrim",
-        "v1.sketch.splitCurvesMergeBack"
+        "v1.part.closeFeature",
+        "v1.common.migrateReferencing"
       ]
     },
     "backwards": {
@@ -2662,10 +2910,24 @@
         "v1.part.openFeature"
       ]
     },
+    "based": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
+    },
     "batch": {
       "count": 1,
       "top": [
         "v1.common.batch"
+      ]
+    },
+    "because": {
+      "count": 3,
+      "top": [
+        "v1.common.migrateReferencing",
+        "v1.part.calculateMassProperties",
+        "v1.assembly.calculateMassProperties"
       ]
     },
     "been": {
@@ -2715,21 +2977,24 @@
       ]
     },
     "bezier": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.sketch.bezier",
         "v1.curve.bezierCurve"
       ]
     },
     "boolean": {
-      "count": 2,
+      "count": 4,
       "top": [
         "v1.part.boolean",
-        "v1.part.updateBoolean"
+        "v1.part.updateBoolean",
+        "v1.part.revolve"
       ]
     },
     "both": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.brep.getTangentContinuation",
         "v1.curve.advancedPolyline"
       ]
     },
@@ -2740,8 +3005,15 @@
         "v1.drawing2d.getBoundaryBoxFromView"
       ]
     },
+    "bounding": {
+      "count": 2,
+      "top": [
+        "v1.part.getMetadata",
+        "v1.assembly.getMetadata"
+      ]
+    },
     "box": {
-      "count": 5,
+      "count": 7,
       "top": [
         "v1.part.box",
         "v1.solid.box",
@@ -2749,7 +3021,15 @@
       ]
     },
     "brep": {
-      "count": 6,
+      "count": 7,
+      "top": [
+        "v1.part.getBrepGeometryIndex",
+        "v1.part.getBrepGeometryByIndex",
+        "v1.sketch.referenceGeometry"
+      ]
+    },
+    "breps": {
+      "count": 7,
       "top": [
         "v1.part.getBrepGeometryIndex",
         "v1.part.getBrepGeometryByIndex",
@@ -2761,6 +3041,12 @@
       "top": [
         "v1.assembly.assemblyTemplate",
         "v1.assembly.partTemplate"
+      ]
+    },
+    "builds": {
+      "count": 1,
+      "top": [
+        "v1.assembly.exportDefinition"
       ]
     },
     "bulge": {
@@ -2791,10 +3077,11 @@
       ]
     },
     "cad": {
-      "count": 2,
+      "count": 6,
       "top": [
         "v1.common.load",
-        "v1.common.requestVisualisation"
+        "v1.common.requestVisualisation",
+        "v1.assembly.getMetadata"
       ]
     },
     "calculate": {
@@ -2806,9 +3093,11 @@
       ]
     },
     "calculated": {
-      "count": 1,
+      "count": 4,
       "top": [
-        "v1.curve.advancedPolyline"
+        "v1.assembly.getMetadata",
+        "v1.curve.advancedPolyline",
+        "v1.part.calculateMassProperties"
       ]
     },
     "calculates": {
@@ -2830,9 +3119,9 @@
     "call": {
       "count": 4,
       "top": [
-        "v1.common.batch",
         "v1.common.setObjectName",
-        "v1.common.setObjectCoordSystem"
+        "v1.common.setObjectCoordSystem",
+        "v1.common.batch"
       ]
     },
     "called": {
@@ -2844,22 +3133,23 @@
     "calls": {
       "count": 4,
       "top": [
-        "v1.common.batch",
         "v1.common.setObjectName",
-        "v1.common.setObjectCoordSystem"
+        "v1.common.setObjectCoordSystem",
+        "v1.common.batch"
       ]
     },
     "can": {
-      "count": 15,
+      "count": 20,
       "top": [
         "v1.curve.advancedPolyline",
         "v1.solid.fillet",
-        "v1.assembly.partTemplate"
+        "v1.common.save"
       ]
     },
     "cannot": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.common.batch",
         "v1.curve.advancedPolyline"
       ]
     },
@@ -2884,7 +3174,7 @@
       ]
     },
     "center": {
-      "count": 6,
+      "count": 8,
       "top": [
         "v1.sketch.arcByCenter",
         "v1.curve.arcByCenter",
@@ -2892,11 +3182,17 @@
       ]
     },
     "centers": {
-      "count": 6,
+      "count": 8,
       "top": [
         "v1.sketch.arcByCenter",
         "v1.curve.arcByCenter",
         "v1.drawing2d.centerView"
+      ]
+    },
+    "chain": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
       ]
     },
     "chamfer": {
@@ -2926,16 +3222,16 @@
     "circle": {
       "count": 5,
       "top": [
-        "v1.sketch.circle",
         "v1.curve.circle",
+        "v1.sketch.circle",
         "v1.sketch.getPoints"
       ]
     },
     "circles": {
       "count": 5,
       "top": [
-        "v1.sketch.circle",
         "v1.curve.circle",
+        "v1.sketch.circle",
         "v1.sketch.getPoints"
       ]
     },
@@ -2948,10 +3244,11 @@
       ]
     },
     "class": {
-      "count": 2,
+      "count": 6,
       "top": [
         "v1.common.getClassFileVersion",
-        "v1.common.load"
+        "v1.common.load",
+        "v1.assembly.getMetadata"
       ]
     },
     "classcad": {
@@ -2994,6 +3291,12 @@
         "v1.common.load"
       ]
     },
+    "clockwise": {
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
+      ]
+    },
     "close": {
       "count": 2,
       "top": [
@@ -3008,9 +3311,10 @@
       ]
     },
     "cog": {
-      "count": 2,
+      "count": 4,
       "top": [
         "v1.part.calculateMassProperties",
+        "v1.part.getMetadata",
         "v1.assembly.calculateMassProperties"
       ]
     },
@@ -3088,6 +3392,12 @@
         "v1.common.load"
       ]
     },
+    "consists": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
+    },
     "constrained": {
       "count": 3,
       "top": [
@@ -3097,7 +3407,7 @@
       ]
     },
     "constraint": {
-      "count": 48,
+      "count": 50,
       "top": [
         "v1.assembly.update3DConstraintValue",
         "v1.sketch.constraint",
@@ -3105,39 +3415,75 @@
       ]
     },
     "constraints": {
-      "count": 48,
+      "count": 50,
       "top": [
         "v1.assembly.update3DConstraintValue",
         "v1.sketch.constraint",
         "v1.assembly.deleteConstraint"
       ]
     },
+    "consumers": {
+      "count": 2,
+      "top": [
+        "v1.assembly.getMetadata",
+        "v1.part.getMetadata"
+      ]
+    },
     "container": {
       "count": 11,
       "top": [
+        "v1.curve.shape",
         "v1.assembly.getPartTemplate",
-        "v1.assembly.getAssemblyTemplate",
-        "v1.curve.shape"
+        "v1.assembly.getAssemblyTemplate"
       ]
     },
     "containers": {
       "count": 11,
       "top": [
+        "v1.curve.shape",
         "v1.assembly.getPartTemplate",
-        "v1.assembly.getAssemblyTemplate",
-        "v1.curve.shape"
+        "v1.assembly.getAssemblyTemplate"
+      ]
+    },
+    "continuation": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
+      ]
+    },
+    "continuous": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
+      ]
+    },
+    "control": {
+      "count": 2,
+      "top": [
+        "v1.sketch.bezier",
+        "v1.sketch.spline"
+      ]
+    },
+    "conversion": {
+      "count": 1,
+      "top": [
+        "v1.part.convertToTemplate"
       ]
     },
     "convert": {
-      "count": 1,
+      "count": 3,
       "top": [
-        "v1.assembly.convertToTemplate"
+        "v1.assembly.convertToTemplate",
+        "v1.part.convertToTemplate",
+        "v1.common.migrateReferencing"
       ]
     },
     "converts": {
-      "count": 1,
+      "count": 3,
       "top": [
-        "v1.assembly.convertToTemplate"
+        "v1.assembly.convertToTemplate",
+        "v1.part.convertToTemplate",
+        "v1.common.migrateReferencing"
       ]
     },
     "coord": {
@@ -3147,7 +3493,7 @@
       ]
     },
     "coordinate": {
-      "count": 13,
+      "count": 16,
       "top": [
         "v1.solid.scale",
         "v1.part.workCSys",
@@ -3155,7 +3501,7 @@
       ]
     },
     "coordinates": {
-      "count": 13,
+      "count": 16,
       "top": [
         "v1.solid.scale",
         "v1.part.workCSys",
@@ -3177,7 +3523,7 @@
       ]
     },
     "copy": {
-      "count": 17,
+      "count": 22,
       "top": [
         "v1.solid.copy",
         "v1.sketch.copyFrom",
@@ -3190,10 +3536,17 @@
         "v1.sketch.splitCurve"
       ]
     },
-    "count": {
+    "could": {
       "count": 1,
       "top": [
-        "v1.sketch.linearPattern"
+        "v1.common.migrateReferencing"
+      ]
+    },
+    "count": {
+      "count": 2,
+      "top": [
+        "v1.sketch.linearPattern",
+        "v1.sketch.spline"
       ]
     },
     "counterclockwise": {
@@ -3204,7 +3557,7 @@
       ]
     },
     "create": {
-      "count": 94,
+      "count": 98,
       "top": [
         "v1.part.create",
         "v1.sketch.create",
@@ -3220,7 +3573,7 @@
       ]
     },
     "creates": {
-      "count": 94,
+      "count": 98,
       "top": [
         "v1.part.create",
         "v1.sketch.create",
@@ -3239,19 +3592,25 @@
       "top": [
         "v1.part.transformationByCSys",
         "v1.part.workCSys",
-        "v1.part.updateWorkCSys"
+        "v1.part.updateTransformationByCSys"
+      ]
+    },
+    "cubic": {
+      "count": 1,
+      "top": [
+        "v1.sketch.spline"
       ]
     },
     "current": {
-      "count": 11,
+      "count": 14,
       "top": [
+        "v1.part.getCurrentProduct",
         "v1.assembly.setCurrentProduct",
-        "v1.assembly.setCurrentInstance",
-        "v1.common.clear"
+        "v1.assembly.getCurrentInstance"
       ]
     },
     "curve": {
-      "count": 14,
+      "count": 15,
       "top": [
         "v1.sketch.preTrim",
         "v1.sketch.splitCurve",
@@ -3259,7 +3618,7 @@
       ]
     },
     "curves": {
-      "count": 14,
+      "count": 15,
       "top": [
         "v1.sketch.preTrim",
         "v1.sketch.splitCurve",
@@ -3304,7 +3663,7 @@
       ]
     },
     "data": {
-      "count": 14,
+      "count": 18,
       "top": [
         "v1.common.getDatabaseSettings",
         "v1.common.setUserData",
@@ -3327,13 +3686,13 @@
     "default": {
       "count": 41,
       "top": [
-        "v1.part.box",
-        "v1.part.cone",
-        "v1.part.slice"
+        "v1.part.slice",
+        "v1.assembly.circularPattern",
+        "v1.part.box"
       ]
     },
     "defined": {
-      "count": 12,
+      "count": 11,
       "top": [
         "v1.drawing2d.view",
         "v1.solid.mirror",
@@ -3341,33 +3700,34 @@
       ]
     },
     "definition": {
-      "count": 3,
+      "count": 5,
       "top": [
-        "v1.assembly.from",
-        "v1.curve.advancedPolyline",
-        "v1.curve.polyline2d"
+        "v1.assembly.exportDefinition",
+        "v1.assembly.importDefinition",
+        "v1.curve.advancedPolyline"
       ]
     },
     "definitions": {
-      "count": 3,
+      "count": 5,
       "top": [
-        "v1.assembly.from",
-        "v1.curve.advancedPolyline",
-        "v1.curve.polyline2d"
+        "v1.assembly.exportDefinition",
+        "v1.assembly.importDefinition",
+        "v1.curve.advancedPolyline"
       ]
     },
     "degree": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.sketch.spline",
         "v1.curve.bezierCurve"
       ]
     },
     "delete": {
       "count": 12,
       "top": [
-        "v1.part.deleteFeature",
         "v1.sketch.deleteObject",
-        "v1.sketch.deleteSketch"
+        "v1.part.deleteExpression",
+        "v1.curve.deleteShape"
       ]
     },
     "deleted": {
@@ -3380,9 +3740,9 @@
     "deletes": {
       "count": 12,
       "top": [
-        "v1.part.deleteFeature",
         "v1.sketch.deleteObject",
-        "v1.sketch.deleteSketch"
+        "v1.part.deleteExpression",
+        "v1.curve.deleteShape"
       ]
     },
     "deletion": {
@@ -3392,12 +3752,28 @@
         "v1.part.updateEntityDeletion"
       ]
     },
-    "depending": {
+    "densities": {
       "count": 4,
       "top": [
+        "v1.assembly.calculateMassProperties",
+        "v1.part.calculateMassProperties",
+        "v1.part.getMetadata"
+      ]
+    },
+    "density": {
+      "count": 4,
+      "top": [
+        "v1.assembly.calculateMassProperties",
+        "v1.part.calculateMassProperties",
+        "v1.part.getMetadata"
+      ]
+    },
+    "depending": {
+      "count": 5,
+      "top": [
+        "v1.part.getExpression",
         "v1.drawing2d.centerView",
-        "v1.assembly.getInstance",
-        "v1.part.calculateMassProperties"
+        "v1.assembly.getInstance"
       ]
     },
     "depends": {
@@ -3407,8 +3783,9 @@
       ]
     },
     "detailed": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.brep.getElementInfo",
         "v1.sketch.getObjectInfo"
       ]
     },
@@ -3418,8 +3795,14 @@
         "v1.sketch.getDiagnosticsInfo"
       ]
     },
+    "did": {
+      "count": 1,
+      "top": [
+        "v1.common.getPlan"
+      ]
+    },
     "different": {
-      "count": 5,
+      "count": 9,
       "top": [
         "v1.part.expression",
         "v1.part.deleteExpression",
@@ -3435,8 +3818,8 @@
     "dimension": {
       "count": 9,
       "top": [
-        "v1.sketch.dimension",
         "v1.drawing2d.dimension",
+        "v1.sketch.dimension",
         "v1.sketch.updateDimensionPosition"
       ]
     },
@@ -3451,23 +3834,25 @@
     "dimensions": {
       "count": 9,
       "top": [
-        "v1.sketch.dimension",
         "v1.drawing2d.dimension",
+        "v1.sketch.dimension",
         "v1.sketch.updateDimensionPosition"
       ]
     },
-    "directed": {
-      "count": 1,
+    "direction": {
+      "count": 4,
       "top": [
+        "v1.part.operationMoveBefore",
+        "v1.brep.getTangentContinuation",
         "v1.curve.polyline2d"
       ]
     },
-    "direction": {
-      "count": 3,
+    "directions": {
+      "count": 4,
       "top": [
         "v1.part.operationMoveBefore",
-        "v1.curve.polyline2d",
-        "v1.curve.advancedPolyline"
+        "v1.brep.getTangentContinuation",
+        "v1.curve.polyline2d"
       ]
     },
     "directly": {
@@ -3475,6 +3860,12 @@
       "top": [
         "v1.part.sketch",
         "v1.sketch.create"
+      ]
+    },
+    "disk": {
+      "count": 1,
+      "top": [
+        "v1.part.convertToTemplate"
       ]
     },
     "distance": {
@@ -3498,18 +3889,30 @@
         "v1.assembly.exportNode"
       ]
     },
+    "done": {
+      "count": 1,
+      "top": [
+        "v1.part.convertToTemplate"
+      ]
+    },
     "dont": {
       "count": 1,
       "top": [
         "v1.solid.offset"
       ]
     },
+    "downgrading": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
+      ]
+    },
     "drawing": {
       "count": 5,
       "top": [
         "v1.common.clear",
-        "v1.common.recalc",
-        "v1.common.load"
+        "v1.common.load",
+        "v1.part.create"
       ]
     },
     "dxf": {
@@ -3527,7 +3930,7 @@
       ]
     },
     "each": {
-      "count": 5,
+      "count": 6,
       "top": [
         "v1.drawing2d.getBoundaryBoxFromView",
         "v1.drawing2d.placeView",
@@ -3535,25 +3938,26 @@
       ]
     },
     "ecxml": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.assembly.importDefinition",
         "v1.assembly.from"
       ]
     },
     "edge": {
-      "count": 4,
+      "count": 10,
       "top": [
-        "v1.solid.fillet",
-        "v1.part.getGeometryPositions",
-        "v1.solid.offset"
+        "v1.brep.getTangentContinuation",
+        "v1.brep.getEdges",
+        "v1.solid.fillet"
       ]
     },
     "edges": {
-      "count": 4,
+      "count": 10,
       "top": [
-        "v1.solid.fillet",
-        "v1.part.getGeometryPositions",
-        "v1.solid.offset"
+        "v1.brep.getTangentContinuation",
+        "v1.brep.getEdges",
+        "v1.solid.fillet"
       ]
     },
     "editable": {
@@ -3562,20 +3966,32 @@
         "v1.sketch.postTrim"
       ]
     },
-    "element": {
-      "count": 5,
+    "edited": {
+      "count": 1,
       "top": [
-        "v1.sketch.referenceGeometry",
-        "v1.part.getBrepGeometryIndex",
-        "v1.part.getBrepGeometryByIndex"
+        "v1.part.loadImportedSolids"
+      ]
+    },
+    "either": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
+    },
+    "element": {
+      "count": 8,
+      "top": [
+        "v1.brep.getElementInfo",
+        "v1.brep.getElementType",
+        "v1.sketch.referenceGeometry"
       ]
     },
     "elements": {
-      "count": 5,
+      "count": 8,
       "top": [
-        "v1.sketch.referenceGeometry",
-        "v1.part.getBrepGeometryIndex",
-        "v1.part.getBrepGeometryByIndex"
+        "v1.brep.getElementInfo",
+        "v1.brep.getElementType",
+        "v1.sketch.referenceGeometry"
       ]
     },
     "ellipse": {
@@ -3590,12 +4006,24 @@
         "v1.curve.ellipticArc"
       ]
     },
+    "else": {
+      "count": 1,
+      "top": [
+        "v1.part.loadImportedSolids"
+      ]
+    },
+    "embedded": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
+    },
     "empty": {
       "count": 4,
       "top": [
-        "v1.assembly.getPartTemplate",
         "v1.part.createUncommitedObject",
-        "v1.assembly.getAssemblyTemplate"
+        "v1.assembly.createUncommitedObject",
+        "v1.assembly.getPartTemplate"
       ]
     },
     "end": {
@@ -3606,8 +4034,14 @@
         "v1.sketch.arcByCenter"
       ]
     },
+    "engine": {
+      "count": 1,
+      "top": [
+        "v1.common.getPlan"
+      ]
+    },
     "entities": {
-      "count": 10,
+      "count": 12,
       "top": [
         "v1.part.entityDeletion",
         "v1.part.entityInjection",
@@ -3615,7 +4049,7 @@
       ]
     },
     "entity": {
-      "count": 10,
+      "count": 12,
       "top": [
         "v1.part.entityDeletion",
         "v1.part.entityInjection",
@@ -3634,6 +4068,24 @@
       "top": [
         "v1.common.clearUserData",
         "v1.common.removeUserData"
+      ]
+    },
+    "equal": {
+      "count": 1,
+      "top": [
+        "v1.sketch.spline"
+      ]
+    },
+    "equals": {
+      "count": 1,
+      "top": [
+        "v1.sketch.spline"
+      ]
+    },
+    "error": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
       ]
     },
     "evaluate": {
@@ -3655,26 +4107,34 @@
       ]
     },
     "exactly": {
-      "count": 1,
+      "count": 3,
       "top": [
-        "v1.part.getBrepGeometryByIndex"
+        "v1.part.getBrepGeometryByIndex",
+        "v1.sketch.spline",
+        "v1.common.batch"
       ]
     },
     "examples": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
+    },
+    "executed": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
     },
     "exist": {
       "count": 4,
       "top": [
         "v1.common.setObjectName",
-        "v1.common.getUserData",
-        "v1.common.setObjectCoordSystem"
+        "v1.common.setObjectCoordSystem",
+        "v1.sketch.unlinkReferenceGeometry"
       ]
     },
     "existing": {
-      "count": 42,
+      "count": 43,
       "top": [
         "v1.assembly.updateGear",
         "v1.assembly.updateGroup",
@@ -3685,8 +4145,8 @@
       "count": 4,
       "top": [
         "v1.common.setObjectName",
-        "v1.common.getUserData",
-        "v1.common.setObjectCoordSystem"
+        "v1.common.setObjectCoordSystem",
+        "v1.sketch.unlinkReferenceGeometry"
       ]
     },
     "expanded": {
@@ -3696,11 +4156,11 @@
       ]
     },
     "export": {
-      "count": 8,
+      "count": 10,
       "top": [
+        "v1.assembly.exportDefinition",
         "v1.assembly.exportNode",
-        "v1.drawing2d.exportDXF",
-        "v1.drawing2d.exportSVG"
+        "v1.drawing2d.exportDXF"
       ]
     },
     "exported": {
@@ -3717,27 +4177,33 @@
       ]
     },
     "exports": {
-      "count": 3,
+      "count": 5,
       "top": [
-        "v1.assembly.exportNode",
+        "v1.assembly.exportDefinition",
         "v1.drawing2d.exportDXF",
         "v1.drawing2d.exportSVG"
       ]
     },
     "expression": {
-      "count": 23,
+      "count": 25,
       "top": [
         "v1.part.expression",
-        "v1.part.renameExpression",
-        "v1.part.updateExpression"
+        "v1.part.deleteExpression",
+        "v1.part.renameExpression"
       ]
     },
     "expressions": {
-      "count": 8,
+      "count": 9,
       "top": [
         "v1.part.expression",
         "v1.part.getExpression",
         "v1.part.deleteExpression"
+      ]
+    },
+    "extend": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
       ]
     },
     "extruding": {
@@ -3755,19 +4221,19 @@
       ]
     },
     "face": {
-      "count": 8,
+      "count": 15,
       "top": [
-        "v1.part.sketch",
-        "v1.part.getGeometryPositions",
-        "v1.sketch.create"
+        "v1.brep.getAdjacentFaces",
+        "v1.brep.getFaces",
+        "v1.brep.getEdgesOfFace"
       ]
     },
     "faces": {
-      "count": 8,
+      "count": 15,
       "top": [
-        "v1.part.sketch",
-        "v1.part.getGeometryPositions",
-        "v1.sketch.create"
+        "v1.brep.getAdjacentFaces",
+        "v1.brep.getFaces",
+        "v1.brep.getEdgesOfFace"
       ]
     },
     "faceting": {
@@ -3800,19 +4266,25 @@
       ]
     },
     "feature": {
-      "count": 64,
+      "count": 65,
       "top": [
-        "v1.part.openFeature",
-        "v1.part.operationMoveBefore",
-        "v1.part.updateImportFeature"
+        "v1.solid.useSolid",
+        "v1.part.getFeature",
+        "v1.part.openFeature"
       ]
     },
     "features": {
-      "count": 64,
+      "count": 65,
       "top": [
-        "v1.part.openFeature",
-        "v1.part.operationMoveBefore",
-        "v1.part.updateImportFeature"
+        "v1.solid.useSolid",
+        "v1.part.getFeature",
+        "v1.part.openFeature"
+      ]
+    },
+    "fetch": {
+      "count": 1,
+      "top": [
+        "v1.common.getPlan"
       ]
     },
     "file": {
@@ -3830,7 +4302,7 @@
       ]
     },
     "fillet": {
-      "count": 6,
+      "count": 7,
       "top": [
         "v1.solid.fillet",
         "v1.part.fillet",
@@ -3864,21 +4336,29 @@
     "first": {
       "count": 5,
       "top": [
+        "v1.part.transformationByCSys",
         "v1.part.updateTransformationByCSys",
-        "v1.solid.rotation",
-        "v1.part.transformationByCSys"
+        "v1.sketch.preTrim"
+      ]
+    },
+    "fit": {
+      "count": 2,
+      "top": [
+        "v1.sketch.interpolationSpline",
+        "v1.part.getGeometryIds"
       ]
     },
     "fits": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.sketch.interpolationSpline",
         "v1.part.getGeometryIds"
       ]
     },
     "for": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "formats": {
       "count": 4,
@@ -3900,6 +4380,13 @@
         "v1.curve.advancedPolyline"
       ]
     },
+    "forward": {
+      "count": 2,
+      "top": [
+        "v1.part.operationMoveBefore",
+        "v1.common.migrateReferencing"
+      ]
+    },
     "forwarded": {
       "count": 1,
       "top": [
@@ -3907,9 +4394,10 @@
       ]
     },
     "forwards": {
-      "count": 1,
+      "count": 2,
       "top": [
-        "v1.part.operationMoveBefore"
+        "v1.part.operationMoveBefore",
+        "v1.common.migrateReferencing"
       ]
     },
     "fragile": {
@@ -3921,7 +4409,13 @@
     "from": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
+    },
+    "fully": {
+      "count": 1,
+      "top": [
+        "v1.part.convertToTemplate"
+      ]
     },
     "function": {
       "count": 2,
@@ -3965,28 +4459,44 @@
         "v1.sketch.generateAutoConstraints"
       ]
     },
+    "geometric": {
+      "count": 5,
+      "top": [
+        "v1.brep.getElementInfo",
+        "v1.part.getMetadata",
+        "v1.assembly.getMetadata"
+      ]
+    },
     "geometries": {
-      "count": 24,
+      "count": 27,
       "top": [
         "v1.sketch.geometry",
-        "v1.sketch.moveGeometry",
-        "v1.sketch.changeReferenceGeometry"
+        "v1.sketch.getGeometry",
+        "v1.sketch.moveGeometry"
       ]
     },
     "geometry": {
-      "count": 24,
+      "count": 27,
       "top": [
         "v1.sketch.geometry",
-        "v1.sketch.moveGeometry",
-        "v1.sketch.changeReferenceGeometry"
+        "v1.sketch.getGeometry",
+        "v1.sketch.moveGeometry"
       ]
     },
     "get": {
-      "count": 42,
+      "count": 64,
       "top": [
-        "v1.sketch.getPoints",
-        "v1.sketch.getPositions",
-        "v1.sketch.getTopologyInfo"
+        "v1.brep.getEdges",
+        "v1.brep.getFaces",
+        "v1.part.getSketch"
+      ]
+    },
+    "gets": {
+      "count": 64,
+      "top": [
+        "v1.brep.getEdges",
+        "v1.brep.getFaces",
+        "v1.part.getSketch"
       ]
     },
     "ghost": {
@@ -3997,11 +4507,17 @@
       ]
     },
     "given": {
-      "count": 65,
+      "count": 68,
       "top": [
         "v1.solid.section",
         "v1.part.getSketch",
         "v1.part.getFeature"
+      ]
+    },
+    "gives": {
+      "count": 1,
+      "top": [
+        "v1.part.loadImportedSolids"
       ]
     },
     "global": {
@@ -4011,11 +4527,18 @@
         "v1.common.setFacetingParameters"
       ]
     },
-    "gravity": {
-      "count": 2,
+    "graphics": {
+      "count": 1,
       "top": [
+        "v1.part.loadImportedSolids"
+      ]
+    },
+    "gravity": {
+      "count": 4,
+      "top": [
+        "v1.part.calculateMassProperties",
         "v1.assembly.calculateMassProperties",
-        "v1.part.calculateMassProperties"
+        "v1.assembly.getMetadata"
       ]
     },
     "group": {
@@ -4034,18 +4557,19 @@
       ]
     },
     "has": {
-      "count": 2,
+      "count": 7,
       "top": [
-        "v1.curve.polyline2d",
-        "v1.assembly.exportNode"
+        "v1.part.loadImportedSolids",
+        "v1.assembly.exportNode",
+        "v1.curve.polyline2d"
       ]
     },
     "have": {
-      "count": 4,
+      "count": 11,
       "top": [
+        "v1.sketch.spline",
         "v1.drawing2d.updateDimensionPosition",
-        "v1.part.operationMoveToEnd",
-        "v1.part.operationMoveBefore"
+        "v1.part.operationMoveToEnd"
       ]
     },
     "here": {
@@ -4080,12 +4604,18 @@
         "v1.part.getGeometryPositions"
       ]
     },
+    "identity": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
+      ]
+    },
     "ids": {
-      "count": 6,
+      "count": 8,
       "top": [
         "v1.sketch.trim",
         "v1.sketch.preTrim",
-        "v1.part.getGeometryIds"
+        "v1.sketch.getPoints"
       ]
     },
     "ignored": {
@@ -4096,11 +4626,11 @@
       ]
     },
     "import": {
-      "count": 5,
+      "count": 8,
       "top": [
+        "v1.part.loadImportedSolids",
         "v1.part.importFeature",
-        "v1.part.updateImportFeature",
-        "v1.assembly.loadProduct"
+        "v1.part.updateImportFeature"
       ]
     },
     "important": {
@@ -4111,9 +4641,18 @@
       ]
     },
     "imported": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.part.loadImportedSolids",
         "v1.common.load"
+      ]
+    },
+    "incident": {
+      "count": 6,
+      "top": [
+        "v1.brep.getEdgesOfFace",
+        "v1.brep.getFacesOfEdge",
+        "v1.brep.getEdgesOfVertex"
       ]
     },
     "included": {
@@ -4122,11 +4661,18 @@
         "v1.curve.polyline2d"
       ]
     },
+    "includes": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
+      ]
+    },
     "index": {
-      "count": 2,
+      "count": 3,
       "top": [
         "v1.part.getBrepGeometryByIndex",
-        "v1.part.getBrepGeometryIndex"
+        "v1.part.getBrepGeometryIndex",
+        "v1.common.batch"
       ]
     },
     "indexed": {
@@ -4142,8 +4688,16 @@
         "v1.part.getBrepGeometryByIndex"
       ]
     },
+    "inertia": {
+      "count": 4,
+      "top": [
+        "v1.part.calculateMassProperties",
+        "v1.part.getMetadata",
+        "v1.assembly.calculateMassProperties"
+      ]
+    },
     "info": {
-      "count": 3,
+      "count": 4,
       "top": [
         "v1.sketch.getObjectInfo",
         "v1.sketch.getTopologyInfo",
@@ -4151,8 +4705,9 @@
       ]
     },
     "information": {
-      "count": 2,
+      "count": 3,
       "top": [
+        "v1.brep.getElementInfo",
         "v1.common.save",
         "v1.common.load"
       ]
@@ -4184,6 +4739,12 @@
         "v1.solid.useSolid"
       ]
     },
+    "inner": {
+      "count": 1,
+      "top": [
+        "v1.brep.getLoopsOfFace"
+      ]
+    },
     "input": {
       "count": 2,
       "top": [
@@ -4192,7 +4753,7 @@
       ]
     },
     "instance": {
-      "count": 12,
+      "count": 17,
       "top": [
         "v1.assembly.instance",
         "v1.assembly.getInstance",
@@ -4200,7 +4761,7 @@
       ]
     },
     "instances": {
-      "count": 12,
+      "count": 17,
       "top": [
         "v1.assembly.instance",
         "v1.assembly.getInstance",
@@ -4211,6 +4772,34 @@
       "count": 1,
       "top": [
         "v1.assembly.exportNode"
+      ]
+    },
+    "instead": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
+      ]
+    },
+    "integral": {
+      "count": 3,
+      "top": [
+        "v1.part.getMetadata",
+        "v1.part.calculateMassProperties",
+        "v1.assembly.calculateMassProperties"
+      ]
+    },
+    "integrated": {
+      "count": 1,
+      "top": [
+        "v1.part.getMetadata"
+      ]
+    },
+    "intended": {
+      "count": 3,
+      "top": [
+        "v1.common.migrateReferencing",
+        "v1.assembly.getMetadata",
+        "v1.part.getMetadata"
       ]
     },
     "intention": {
@@ -4233,9 +4822,10 @@
       ]
     },
     "interpolation": {
-      "count": 1,
+      "count": 2,
       "top": [
-        "v1.curve.interpolationCurve"
+        "v1.curve.interpolationCurve",
+        "v1.sketch.interpolationSpline"
       ]
     },
     "intersection": {
@@ -4263,50 +4853,118 @@
     "into": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
+    },
+    "inverse": {
+      "count": 2,
+      "top": [
+        "v1.assembly.importDefinition",
+        "v1.assembly.exportDefinition"
+      ]
+    },
+    "inward": {
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
+      ]
     },
     "its": {
-      "count": 9,
+      "count": 14,
       "top": [
-        "v1.part.getBrepGeometryIndex",
-        "v1.common.recalc",
-        "v1.sketch.fillet"
+        "v1.common.batch",
+        "v1.part.loadImportedSolids",
+        "v1.part.getBrepGeometryIndex"
       ]
     },
     "itself": {
+      "count": 3,
+      "top": [
+        "v1.brep.getTangentContinuation",
+        "v1.curve.cleanShape",
+        "v1.common.batch"
+      ]
+    },
+    "ixx": {
+      "count": 3,
+      "top": [
+        "v1.part.getMetadata",
+        "v1.part.calculateMassProperties",
+        "v1.assembly.calculateMassProperties"
+      ]
+    },
+    "ixy": {
+      "count": 3,
+      "top": [
+        "v1.part.getMetadata",
+        "v1.part.calculateMassProperties",
+        "v1.assembly.calculateMassProperties"
+      ]
+    },
+    "job": {
       "count": 1,
       "top": [
-        "v1.curve.cleanShape"
+        "v1.common.batch"
       ]
     },
     "json": {
-      "count": 1,
+      "count": 3,
       "top": [
+        "v1.assembly.exportDefinition",
+        "v1.assembly.importDefinition",
         "v1.assembly.from"
       ]
     },
     "keep": {
-      "count": 36,
+      "count": 37,
       "top": [
         "v1.part.updateRevolve",
         "v1.part.updateRotation",
         "v1.part.updateExtrusion"
       ]
     },
-    "key": {
-      "count": 4,
+    "keeps": {
+      "count": 37,
       "top": [
+        "v1.part.updateRevolve",
+        "v1.part.updateRotation",
+        "v1.part.updateExtrusion"
+      ]
+    },
+    "kernel": {
+      "count": 2,
+      "top": [
+        "v1.part.loadImportedSolids",
+        "v1.part.getMetadata"
+      ]
+    },
+    "key": {
+      "count": 5,
+      "top": [
+        "v1.common.getPlan",
         "v1.common.getUserData",
-        "v1.common.removeUserData",
-        "v1.common.getUserDataKeys"
+        "v1.common.removeUserData"
       ]
     },
     "keys": {
-      "count": 4,
+      "count": 5,
       "top": [
+        "v1.common.getPlan",
         "v1.common.getUserData",
-        "v1.common.removeUserData",
-        "v1.common.getUserDataKeys"
+        "v1.common.removeUserData"
+      ]
+    },
+    "knots": {
+      "count": 1,
+      "top": [
+        "v1.sketch.spline"
+      ]
+    },
+    "known": {
+      "count": 3,
+      "top": [
+        "v1.assembly.getMetadata",
+        "v1.part.calculateMassProperties",
+        "v1.assembly.calculateMassProperties"
       ]
     },
     "last": {
@@ -4328,8 +4986,10 @@
       ]
     },
     "least": {
-      "count": 1,
+      "count": 4,
       "top": [
+        "v1.sketch.bezier",
+        "v1.sketch.interpolationSpline",
         "v1.sketch.linearPattern"
       ]
     },
@@ -4341,9 +5001,11 @@
       ]
     },
     "length": {
-      "count": 1,
+      "count": 5,
       "top": [
-        "v1.curve.advancedPolyline"
+        "v1.sketch.spline",
+        "v1.curve.advancedPolyline",
+        "v1.part.getMetadata"
       ]
     },
     "level": {
@@ -4352,12 +5014,32 @@
         "v1.assembly.create"
       ]
     },
+    "lie": {
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
+      ]
+    },
+    "lies": {
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
+      ]
+    },
     "like": {
       "count": 4,
       "top": [
         "v1.part.getGeometryIds",
-        "v1.part.importFeature",
-        "v1.part.entityInjection"
+        "v1.part.entityInjection",
+        "v1.part.importFeature"
+      ]
+    },
+    "limit": {
+      "count": 3,
+      "top": [
+        "v1.sketch.bezier",
+        "v1.sketch.interpolationSpline",
+        "v1.sketch.spline"
       ]
     },
     "limited": {
@@ -4367,7 +5049,7 @@
       ]
     },
     "line": {
-      "count": 18,
+      "count": 20,
       "top": [
         "v1.curve.line",
         "v1.sketch.line",
@@ -4383,7 +5065,7 @@
       ]
     },
     "lines": {
-      "count": 18,
+      "count": 20,
       "top": [
         "v1.curve.line",
         "v1.sketch.line",
@@ -4394,16 +5076,16 @@
       "count": 4,
       "top": [
         "v1.part.unlinkExpression",
-        "v1.sketch.unlinkReferenceGeometry",
-        "v1.part.linkWithExpression"
+        "v1.part.linkWithExpression",
+        "v1.sketch.changeReferenceGeometry"
       ]
     },
     "links": {
       "count": 4,
       "top": [
         "v1.part.unlinkExpression",
-        "v1.sketch.unlinkReferenceGeometry",
-        "v1.part.linkWithExpression"
+        "v1.part.linkWithExpression",
+        "v1.sketch.changeReferenceGeometry"
       ]
     },
     "lists": {
@@ -4412,27 +5094,34 @@
         "v1.sketch.getObjectsLists"
       ]
     },
-    "load": {
-      "count": 3,
+    "literal": {
+      "count": 1,
       "top": [
-        "v1.common.load",
-        "v1.sketch.loadFrom",
-        "v1.assembly.loadProduct"
+        "v1.common.batch"
       ]
     },
-    "loaded": {
-      "count": 2,
+    "load": {
+      "count": 4,
       "top": [
         "v1.common.load",
+        "v1.assembly.loadProduct",
         "v1.sketch.loadFrom"
       ]
     },
+    "loaded": {
+      "count": 4,
+      "top": [
+        "v1.part.loadImportedSolids",
+        "v1.sketch.loadFrom",
+        "v1.common.load"
+      ]
+    },
     "loads": {
-      "count": 3,
+      "count": 4,
       "top": [
         "v1.common.load",
-        "v1.sketch.loadFrom",
-        "v1.assembly.loadProduct"
+        "v1.assembly.loadProduct",
+        "v1.sketch.loadFrom"
       ]
     },
     "local": {
@@ -4442,23 +5131,34 @@
         "v1.assembly.calculateMassProperties"
       ]
     },
-    "looking": {
-      "count": 2,
+    "longer": {
+      "count": 1,
       "top": [
-        "v1.assembly.getInstance",
-        "v1.curve.polyline2d"
+        "v1.common.batch"
+      ]
+    },
+    "looking": {
+      "count": 1,
+      "top": [
+        "v1.assembly.getInstance"
+      ]
+    },
+    "loop": {
+      "count": 1,
+      "top": [
+        "v1.brep.getLoopsOfFace"
+      ]
+    },
+    "loops": {
+      "count": 1,
+      "top": [
+        "v1.brep.getLoopsOfFace"
       ]
     },
     "lost": {
       "count": 1,
       "top": [
         "v1.common.save"
-      ]
-    },
-    "lying": {
-      "count": 1,
-      "top": [
-        "v1.curve.polyline2d"
       ]
     },
     "made": {
@@ -4497,8 +5197,35 @@
       ]
     },
     "mass": {
-      "count": 2,
+      "count": 4,
       "top": [
+        "v1.part.getMetadata",
+        "v1.part.calculateMassProperties",
+        "v1.assembly.calculateMassProperties"
+      ]
+    },
+    "match": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
+      ]
+    },
+    "matched": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
+      ]
+    },
+    "matching": {
+      "count": 1,
+      "top": [
+        "v1.part.loadImportedSolids"
+      ]
+    },
+    "materials": {
+      "count": 4,
+      "top": [
+        "v1.assembly.getMetadata",
         "v1.part.calculateMassProperties",
         "v1.assembly.calculateMassProperties"
       ]
@@ -4530,17 +5257,40 @@
         "v1.drawing2d.getBoundaryBoxFromView"
       ]
     },
-    "means": {
-      "count": 2,
+    "may": {
+      "count": 3,
+      "top": [
+        "v1.common.getPlan",
+        "v1.common.migrateReferencing",
+        "v1.common.batch"
+      ]
+    },
+    "mean": {
+      "count": 3,
       "top": [
         "v1.curve.cleanShape",
-        "v1.assembly.transformInstance"
+        "v1.assembly.transformInstance",
+        "v1.common.migrateReferencing"
+      ]
+    },
+    "means": {
+      "count": 3,
+      "top": [
+        "v1.curve.cleanShape",
+        "v1.assembly.transformInstance",
+        "v1.common.migrateReferencing"
       ]
     },
     "measured": {
       "count": 1,
       "top": [
         "v1.curve.advancedPolyline"
+      ]
+    },
+    "memory": {
+      "count": 1,
+      "top": [
+        "v1.part.convertToTemplate"
       ]
     },
     "merge": {
@@ -4559,12 +5309,20 @@
         "v1.sketch.splitCurvesMergeBack"
       ]
     },
+    "metadata": {
+      "count": 18,
+      "top": [
+        "v1.part.getMetadata",
+        "v1.assembly.getMetadata",
+        "v1.common.getUserData"
+      ]
+    },
     "method": {
       "count": 5,
       "top": [
         "v1.drawing2d.getBoundaryBoxFromView",
-        "v1.part.createUncommitedObject",
-        "v1.assembly.createUncommitedObject"
+        "v1.drawing2d.centerView",
+        "v1.part.createUncommitedObject"
       ]
     },
     "mid": {
@@ -4586,6 +5344,12 @@
         "v1.part.getGeometryPositions"
       ]
     },
+    "migrate": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
+      ]
+    },
     "min": {
       "count": 1,
       "top": [
@@ -4593,7 +5357,7 @@
       ]
     },
     "mirror": {
-      "count": 16,
+      "count": 17,
       "top": [
         "v1.part.mirror",
         "v1.sketch.mirrorPattern",
@@ -4601,7 +5365,7 @@
       ]
     },
     "mirrors": {
-      "count": 4,
+      "count": 5,
       "top": [
         "v1.solid.mirror",
         "v1.part.mirror",
@@ -4621,18 +5385,27 @@
       ]
     },
     "model": {
-      "count": 6,
+      "count": 7,
       "top": [
+        "v1.common.migrateReferencing",
         "v1.common.save",
-        "v1.drawing2d.exportDXF",
-        "v1.drawing2d.exportSVG"
+        "v1.drawing2d.exportDXF"
+      ]
+    },
+    "moments": {
+      "count": 4,
+      "top": [
+        "v1.part.getMetadata",
+        "v1.part.calculateMassProperties",
+        "v1.assembly.calculateMassProperties"
       ]
     },
     "more": {
-      "count": 2,
+      "count": 4,
       "top": [
         "v1.part.setAppearance",
-        "v1.common.setAppearance"
+        "v1.common.setAppearance",
+        "v1.brep.getTangentContinuation"
       ]
     },
     "most": {
@@ -4642,15 +5415,21 @@
       ]
     },
     "move": {
-      "count": 27,
+      "count": 30,
       "top": [
-        "v1.part.operationMoveBefore",
         "v1.sketch.moveGeometry",
+        "v1.part.operationMoveBefore",
         "v1.common.removeUserData"
       ]
     },
+    "moved": {
+      "count": 1,
+      "top": [
+        "v1.part.getMetadata"
+      ]
+    },
     "moves": {
-      "count": 8,
+      "count": 9,
       "top": [
         "v1.sketch.moveGeometry",
         "v1.common.removeUserData",
@@ -4665,19 +5444,27 @@
       ]
     },
     "multiple": {
-      "count": 21,
+      "count": 24,
       "top": [
         "v1.curve.line",
         "v1.sketch.line",
         "v1.curve.circle"
       ]
     },
-    "must": {
-      "count": 5,
+    "multiply": {
+      "count": 3,
       "top": [
-        "v1.curve.transformShape",
-        "v1.assembly.transformInstance",
-        "v1.common.load"
+        "v1.part.getMetadata",
+        "v1.part.calculateMassProperties",
+        "v1.assembly.calculateMassProperties"
+      ]
+    },
+    "must": {
+      "count": 6,
+      "top": [
+        "v1.sketch.spline",
+        "v1.common.load",
+        "v1.curve.transformShape"
       ]
     },
     "mutliple": {
@@ -4694,31 +5481,62 @@
       ]
     },
     "name": {
-      "count": 23,
+      "count": 29,
       "top": [
         "v1.part.renameExpression",
         "v1.common.setObjectName",
         "v1.assembly.getPartTemplate"
       ]
     },
-    "needs": {
+    "names": {
+      "count": 29,
+      "top": [
+        "v1.part.renameExpression",
+        "v1.common.setObjectName",
+        "v1.assembly.getPartTemplate"
+      ]
+    },
+    "native": {
       "count": 1,
       "top": [
-        "v1.drawing2d.updateDimensionPosition"
+        "v1.common.getPlan"
+      ]
+    },
+    "need": {
+      "count": 5,
+      "top": [
+        "v1.drawing2d.updateDimensionPosition",
+        "v1.assembly.getMetadata",
+        "v1.part.getMetadata"
+      ]
+    },
+    "needs": {
+      "count": 5,
+      "top": [
+        "v1.drawing2d.updateDimensionPosition",
+        "v1.assembly.getMetadata",
+        "v1.part.getMetadata"
       ]
     },
     "negative": {
-      "count": 1,
+      "count": 2,
       "top": [
-        "v1.solid.slice"
+        "v1.solid.slice",
+        "v1.curve.polyline2d"
       ]
     },
     "new": {
-      "count": 25,
+      "count": 26,
       "top": [
         "v1.assembly.convertToTemplate",
         "v1.part.create",
         "v1.part.sketch"
+      ]
+    },
+    "newer": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
       ]
     },
     "next": {
@@ -4728,17 +5546,23 @@
       ]
     },
     "node": {
+      "count": 2,
+      "top": [
+        "v1.assembly.exportNode",
+        "v1.assembly.getCurrentInstance"
+      ]
+    },
+    "none": {
       "count": 1,
       "top": [
-        "v1.assembly.exportNode"
+        "v1.part.getCurrentProduct"
       ]
     },
     "normal": {
-      "count": 3,
+      "count": 2,
       "top": [
         "v1.solid.slice",
-        "v1.sketch.postTrim",
-        "v1.curve.polyline2d"
+        "v1.sketch.postTrim"
       ]
     },
     "normalized": {
@@ -4748,7 +5572,7 @@
       ]
     },
     "not": {
-      "count": 85,
+      "count": 91,
       "top": [
         "v1.solid.merge",
         "v1.part.rotation",
@@ -4763,7 +5587,7 @@
       ]
     },
     "number": {
-      "count": 3,
+      "count": 5,
       "top": [
         "v1.curve.bezierCurve",
         "v1.sketch.linearPattern",
@@ -4778,7 +5602,7 @@
       ]
     },
     "object": {
-      "count": 24,
+      "count": 25,
       "top": [
         "v1.common.setObjectName",
         "v1.common.setObjectCoordSystem",
@@ -4786,18 +5610,31 @@
       ]
     },
     "objects": {
-      "count": 24,
+      "count": 25,
       "top": [
         "v1.common.setObjectName",
         "v1.common.setObjectCoordSystem",
         "v1.common.transformObjectWithMatrix"
       ]
     },
-    "ofb": {
-      "count": 2,
+    "occurrences": {
+      "count": 1,
       "top": [
+        "v1.assembly.getMetadata"
+      ]
+    },
+    "ofb": {
+      "count": 3,
+      "top": [
+        "v1.sketch.loadFrom",
         "v1.common.save",
-        "v1.sketch.loadFrom"
+        "v1.part.loadImportedSolids"
+      ]
+    },
+    "offline": {
+      "count": 1,
+      "top": [
+        "v1.common.getPlan"
       ]
     },
     "offset": {
@@ -4813,19 +5650,19 @@
       ]
     },
     "one": {
-      "count": 24,
+      "count": 32,
       "top": [
         "v1.curve.line",
-        "v1.sketch.line",
-        "v1.curve.circle"
+        "v1.curve.arcBy3Points",
+        "v1.sketch.line"
       ]
     },
     "only": {
-      "count": 5,
+      "count": 10,
       "top": [
-        "v1.common.save",
         "v1.solid.offset",
-        "v1.sketch.preTrim"
+        "v1.sketch.preTrim",
+        "v1.part.createUncommitedObject"
       ]
     },
     "open": {
@@ -4835,33 +5672,27 @@
       ]
     },
     "operation": {
-      "count": 3,
+      "count": 5,
       "top": [
         "v1.part.operationMoveBefore",
         "v1.part.operationMoveToEnd",
-        "v1.sketch.postTrim"
-      ]
-    },
-    "opposite": {
-      "count": 1,
-      "top": [
-        "v1.curve.polyline2d"
+        "v1.part.revolve"
       ]
     },
     "optional": {
       "count": 72,
       "top": [
-        "v1.part.box",
-        "v1.part.cone",
-        "v1.part.slice"
+        "v1.assembly.gear",
+        "v1.part.workCSys",
+        "v1.part.box"
       ]
     },
     "optionally": {
-      "count": 3,
+      "count": 5,
       "top": [
-        "v1.part.sketch",
-        "v1.sketch.create",
-        "v1.curve.advancedPolyline"
+        "v1.part.revolve",
+        "v1.part.extrusion",
+        "v1.part.sketch"
       ]
     },
     "order": {
@@ -4872,8 +5703,14 @@
         "v1.sketch.linearPattern"
       ]
     },
+    "ordered": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
+      ]
+    },
     "origin": {
-      "count": 5,
+      "count": 6,
       "top": [
         "v1.assembly.fastenedOrigin",
         "v1.assembly.getFastenedOrigin",
@@ -4894,11 +5731,29 @@
       ]
     },
     "other": {
-      "count": 7,
+      "count": 8,
       "top": [
         "v1.assembly.deleteInstance",
         "v1.solid.useSolid",
-        "v1.part.importFeature"
+        "v1.common.save"
+      ]
+    },
+    "outer": {
+      "count": 1,
+      "top": [
+        "v1.brep.getLoopsOfFace"
+      ]
+    },
+    "outline": {
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
+      ]
+    },
+    "outward": {
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
       ]
     },
     "over": {
@@ -4909,6 +5764,13 @@
         "v1.assembly.calculateMassProperties"
       ]
     },
+    "overview": {
+      "count": 2,
+      "top": [
+        "v1.part.getMetadata",
+        "v1.assembly.getMetadata"
+      ]
+    },
     "owner": {
       "count": 2,
       "top": [
@@ -4917,7 +5779,7 @@
       ]
     },
     "parallel": {
-      "count": 3,
+      "count": 4,
       "top": [
         "v1.assembly.parallel",
         "v1.assembly.getParallel",
@@ -4928,8 +5790,8 @@
       "count": 84,
       "top": [
         "v1.part.expression",
-        "v1.part.getExpression",
-        "v1.part.deleteExpression"
+        "v1.part.unlinkExpression",
+        "v1.part.getExpression"
       ]
     },
     "parameterization": {
@@ -4946,7 +5808,7 @@
       ]
     },
     "parameters": {
-      "count": 78,
+      "count": 77,
       "top": [
         "v1.part.box",
         "v1.part.cone",
@@ -4960,7 +5822,7 @@
       ]
     },
     "part": {
-      "count": 15,
+      "count": 17,
       "top": [
         "v1.assembly.partTemplate",
         "v1.assembly.getPartTemplate",
@@ -4968,7 +5830,7 @@
       ]
     },
     "parts": {
-      "count": 15,
+      "count": 17,
       "top": [
         "v1.assembly.partTemplate",
         "v1.assembly.getPartTemplate",
@@ -4988,7 +5850,7 @@
       ]
     },
     "pattern": {
-      "count": 16,
+      "count": 17,
       "top": [
         "v1.part.linearPattern",
         "v1.part.circularPattern",
@@ -4998,15 +5860,44 @@
     "patterns": {
       "count": 13,
       "top": [
-        "v1.part.circularPattern",
         "v1.assembly.linearPattern",
-        "v1.sketch.circularPattern"
+        "v1.assembly.circularPattern",
+        "v1.part.linearPattern"
+      ]
+    },
+    "pdm": {
+      "count": 4,
+      "top": [
+        "v1.assembly.getMetadata",
+        "v1.part.getMetadata",
+        "v1.part.calculateMassProperties"
+      ]
+    },
+    "per": {
+      "count": 4,
+      "top": [
+        "v1.common.migrateReferencing",
+        "v1.assembly.calculateMassProperties",
+        "v1.part.getMetadata"
       ]
     },
     "performed": {
       "count": 1,
       "top": [
         "v1.solid.rotation"
+      ]
+    },
+    "performs": {
+      "count": 2,
+      "top": [
+        "v1.part.revolve",
+        "v1.part.extrusion"
+      ]
+    },
+    "picked": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
       ]
     },
     "place": {
@@ -5038,6 +5929,14 @@
         "v1.drawing2d.centerView"
       ]
     },
+    "plan": {
+      "count": 7,
+      "top": [
+        "v1.common.getPlan",
+        "v1.part.workPlane",
+        "v1.assembly.planar"
+      ]
+    },
     "planar": {
       "count": 3,
       "top": [
@@ -5047,6 +5946,14 @@
       ]
     },
     "plane": {
+      "count": 17,
+      "top": [
+        "v1.part.sketch",
+        "v1.sketch.create",
+        "v1.part.workPlane"
+      ]
+    },
+    "planes": {
       "count": 17,
       "top": [
         "v1.part.sketch",
@@ -5067,19 +5974,19 @@
       ]
     },
     "point": {
-      "count": 20,
+      "count": 23,
       "top": [
         "v1.sketch.point",
-        "v1.part.workPoint",
-        "v1.sketch.getPoints"
+        "v1.sketch.spline",
+        "v1.part.workPoint"
       ]
     },
     "points": {
-      "count": 20,
+      "count": 23,
       "top": [
         "v1.sketch.point",
-        "v1.part.workPoint",
-        "v1.sketch.getPoints"
+        "v1.sketch.spline",
+        "v1.part.workPoint"
       ]
     },
     "poly": {
@@ -5105,19 +6012,19 @@
       ]
     },
     "position": {
-      "count": 12,
+      "count": 14,
       "top": [
         "v1.sketch.getPositions",
-        "v1.sketch.updateDimensionPosition",
-        "v1.drawing2d.updateDimensionPosition"
+        "v1.drawing2d.updateDimensionPosition",
+        "v1.part.getGeometryPositions"
       ]
     },
     "positions": {
-      "count": 12,
+      "count": 14,
       "top": [
         "v1.sketch.getPositions",
-        "v1.sketch.updateDimensionPosition",
-        "v1.drawing2d.updateDimensionPosition"
+        "v1.drawing2d.updateDimensionPosition",
+        "v1.part.getGeometryPositions"
       ]
     },
     "positive": {
@@ -5134,18 +6041,18 @@
         "v1.sketch.preTrim"
       ]
     },
-    "poyline": {
-      "count": 1,
-      "top": [
-        "v1.curve.polyline2d"
-      ]
-    },
     "pre": {
       "count": 4,
       "top": [
         "v1.sketch.trim",
         "v1.sketch.preTrim",
         "v1.sketch.postTrim"
+      ]
+    },
+    "preceding": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
       ]
     },
     "prefer": {
@@ -5173,8 +6080,9 @@
       ]
     },
     "previously": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.assembly.getCurrentInstance",
         "v1.drawing2d.view"
       ]
     },
@@ -5185,19 +6093,19 @@
       ]
     },
     "product": {
-      "count": 15,
+      "count": 19,
       "top": [
         "v1.assembly.setCurrentProduct",
-        "v1.assembly.getProduct",
-        "v1.assembly.loadProduct"
+        "v1.assembly.loadProduct",
+        "v1.assembly.getCurrentProduct"
       ]
     },
     "products": {
-      "count": 15,
+      "count": 19,
       "top": [
         "v1.assembly.setCurrentProduct",
-        "v1.assembly.getProduct",
-        "v1.assembly.loadProduct"
+        "v1.assembly.loadProduct",
+        "v1.assembly.getCurrentProduct"
       ]
     },
     "projected": {
@@ -5215,8 +6123,17 @@
       ]
     },
     "properties": {
-      "count": 2,
+      "count": 5,
       "top": [
+        "v1.part.getMetadata",
+        "v1.part.calculateMassProperties",
+        "v1.assembly.calculateMassProperties"
+      ]
+    },
+    "property": {
+      "count": 5,
+      "top": [
+        "v1.part.getMetadata",
         "v1.part.calculateMassProperties",
         "v1.assembly.calculateMassProperties"
       ]
@@ -5226,7 +6143,21 @@
       "top": [
         "v1.solid.deleteSolid",
         "v1.solid.scale",
-        "v1.curve.cleanShape"
+        "v1.curve.rotateShape"
+      ]
+    },
+    "purely": {
+      "count": 4,
+      "top": [
+        "v1.part.getMetadata",
+        "v1.assembly.getMetadata",
+        "v1.part.calculateMassProperties"
+      ]
+    },
+    "quadratic": {
+      "count": 1,
+      "top": [
+        "v1.sketch.spline"
       ]
     },
     "quite": {
@@ -5252,6 +6183,24 @@
       "count": 1,
       "top": [
         "v1.common.load"
+      ]
+    },
+    "reason": {
+      "count": 1,
+      "top": [
+        "v1.assembly.getMetadata"
+      ]
+    },
+    "rebuild": {
+      "count": 1,
+      "top": [
+        "v1.part.loadImportedSolids"
+      ]
+    },
+    "rebuilt": {
+      "count": 1,
+      "top": [
+        "v1.part.loadImportedSolids"
       ]
     },
     "recalc": {
@@ -5292,6 +6241,12 @@
         "v1.sketch.linearPattern"
       ]
     },
+    "recursively": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
+    },
     "redundancy": {
       "count": 1,
       "top": [
@@ -5299,19 +6254,38 @@
       ]
     },
     "reference": {
-      "count": 16,
+      "count": 18,
       "top": [
         "v1.sketch.setReferences",
-        "v1.sketch.changeReferenceGeometry",
-        "v1.sketch.referenceGeometry"
+        "v1.sketch.referenceGeometry",
+        "v1.sketch.changeReferenceGeometry"
+      ]
+    },
+    "referenced": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
       ]
     },
     "references": {
-      "count": 16,
+      "count": 18,
       "top": [
         "v1.sketch.setReferences",
-        "v1.sketch.changeReferenceGeometry",
-        "v1.sketch.referenceGeometry"
+        "v1.sketch.referenceGeometry",
+        "v1.sketch.changeReferenceGeometry"
+      ]
+    },
+    "referencing": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
+      ]
+    },
+    "refused": {
+      "count": 2,
+      "top": [
+        "v1.common.migrateReferencing",
+        "v1.part.loadImportedSolids"
       ]
     },
     "region": {
@@ -5347,9 +6321,11 @@
       ]
     },
     "relative": {
-      "count": 1,
+      "count": 4,
       "top": [
-        "v1.curve.advancedPolyline"
+        "v1.curve.advancedPolyline",
+        "v1.part.getMetadata",
+        "v1.part.calculateMassProperties"
       ]
     },
     "relatively": {
@@ -5387,9 +6363,10 @@
       ]
     },
     "removed": {
-      "count": 1,
+      "count": 2,
       "top": [
-        "v1.solid.slice"
+        "v1.solid.slice",
+        "v1.part.loadImportedSolids"
       ]
     },
     "removes": {
@@ -5417,6 +6394,36 @@
         "v1.part.renameExpression"
       ]
     },
+    "repaired": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
+      ]
+    },
+    "replaced": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
+    },
+    "reported": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
+      ]
+    },
+    "reports": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
+    },
+    "representation": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
+    },
     "request": {
       "count": 1,
       "top": [
@@ -5435,26 +6442,39 @@
         "v1.sketch.splitCurve"
       ]
     },
-    "result": {
+    "resolved": {
       "count": 1,
       "top": [
+        "v1.common.batch"
+      ]
+    },
+    "result": {
+      "count": 2,
+      "top": [
+        "v1.common.batch",
         "v1.sketch.trim"
       ]
     },
     "returned": {
-      "count": 4,
+      "count": 7,
       "top": [
-        "v1.common.getUserData",
         "v1.assembly.getPartTemplate",
-        "v1.assembly.getAssemblyTemplate"
+        "v1.assembly.getAssemblyTemplate",
+        "v1.solid.useSolid"
       ]
     },
     "returns": {
-      "count": 38,
+      "count": 57,
       "top": [
-        "v1.drawing2d.view",
-        "v1.part.getSketch",
-        "v1.part.getFeature"
+        "v1.brep.getEdges",
+        "v1.brep.getFaces",
+        "v1.drawing2d.view"
+      ]
+    },
+    "reuse": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
       ]
     },
     "revolute": {
@@ -5480,9 +6500,10 @@
       ]
     },
     "right": {
-      "count": 1,
+      "count": 2,
       "top": [
-        "v1.part.operationMoveBefore"
+        "v1.part.operationMoveBefore",
+        "v1.curve.polyline2d"
       ]
     },
     "rigid": {
@@ -5510,7 +6531,7 @@
       ]
     },
     "root": {
-      "count": 9,
+      "count": 10,
       "top": [
         "v1.assembly.convertToTemplate",
         "v1.assembly.create",
@@ -5518,7 +6539,7 @@
       ]
     },
     "rotate": {
-      "count": 8,
+      "count": 9,
       "top": [
         "v1.curve.rotateShape",
         "v1.curve.transformShape",
@@ -5526,10 +6547,11 @@
       ]
     },
     "rotates": {
-      "count": 2,
+      "count": 3,
       "top": [
         "v1.curve.rotateShape",
-        "v1.solid.rotation"
+        "v1.solid.rotation",
+        "v1.curve.polyline2d"
       ]
     },
     "rotation": {
@@ -5540,6 +6562,12 @@
         "v1.part.updateRotation"
       ]
     },
+    "rounds": {
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
+      ]
+    },
     "runs": {
       "count": 1,
       "top": [
@@ -5547,11 +6575,11 @@
       ]
     },
     "same": {
-      "count": 5,
+      "count": 11,
       "top": [
+        "v1.part.loadImportedSolids",
         "v1.sketch.changeReferenceGeometry",
-        "v1.solid.offset",
-        "v1.assembly.transformInstance"
+        "v1.assembly.exportDefinition"
       ]
     },
     "save": {
@@ -5561,8 +6589,14 @@
         "v1.assembly.setCurrentProduct"
       ]
     },
+    "says": {
+      "count": 1,
+      "top": [
+        "v1.common.getPlan"
+      ]
+    },
     "scale": {
-      "count": 8,
+      "count": 9,
       "top": [
         "v1.solid.scale",
         "v1.curve.scaleShape",
@@ -5584,9 +6618,16 @@
       ]
     },
     "scg": {
+      "count": 2,
+      "top": [
+        "v1.part.loadImportedSolids",
+        "v1.common.save"
+      ]
+    },
+    "searched": {
       "count": 1,
       "top": [
-        "v1.common.save"
+        "v1.common.batch"
       ]
     },
     "second": {
@@ -5617,6 +6658,12 @@
         "v1.part.box",
         "v1.part.cone",
         "v1.part.slice"
+      ]
+    },
+    "seen": {
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
       ]
     },
     "segment": {
@@ -5673,19 +6720,19 @@
       ]
     },
     "set": {
-      "count": 90,
+      "count": 92,
       "top": [
         "v1.sketch.rigidSet",
         "v1.assembly.setIdent",
-        "v1.common.setUserData"
+        "v1.common.setAppearance"
       ]
     },
     "sets": {
-      "count": 90,
+      "count": 92,
       "top": [
         "v1.sketch.rigidSet",
         "v1.assembly.setIdent",
-        "v1.common.setUserData"
+        "v1.common.setAppearance"
       ]
     },
     "settings": {
@@ -5696,19 +6743,19 @@
       ]
     },
     "shape": {
-      "count": 13,
+      "count": 14,
       "top": [
         "v1.curve.shape",
-        "v1.curve.scaleShape",
-        "v1.curve.transformShape"
+        "v1.curve.translateShape",
+        "v1.curve.cleanShape"
       ]
     },
     "shapes": {
-      "count": 13,
+      "count": 14,
       "top": [
         "v1.curve.shape",
-        "v1.curve.scaleShape",
-        "v1.curve.transformShape"
+        "v1.curve.translateShape",
+        "v1.curve.cleanShape"
       ]
     },
     "sheet": {
@@ -5733,7 +6780,7 @@
       ]
     },
     "single": {
-      "count": 7,
+      "count": 8,
       "top": [
         "v1.sketch.mirrorPattern",
         "v1.sketch.circularPattern",
@@ -5741,7 +6788,7 @@
       ]
     },
     "sketch": {
-      "count": 6,
+      "count": 7,
       "top": [
         "v1.part.sketch",
         "v1.part.getSketch",
@@ -5756,7 +6803,7 @@
       ]
     },
     "sketches": {
-      "count": 6,
+      "count": 7,
       "top": [
         "v1.part.sketch",
         "v1.part.getSketch",
@@ -5780,25 +6827,44 @@
       ]
     },
     "smooth": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.brep.getTangentContinuation",
         "v1.curve.advancedPolyline"
       ]
     },
     "solid": {
-      "count": 7,
+      "count": 13,
       "top": [
         "v1.part.entityInjection",
-        "v1.part.calculateMassProperties",
-        "v1.part.setAppearance"
+        "v1.part.loadImportedSolids",
+        "v1.part.calculateMassProperties"
       ]
     },
     "solids": {
-      "count": 7,
+      "count": 13,
       "top": [
         "v1.part.entityInjection",
-        "v1.part.calculateMassProperties",
-        "v1.part.setAppearance"
+        "v1.part.loadImportedSolids",
+        "v1.part.calculateMassProperties"
+      ]
+    },
+    "something": {
+      "count": 1,
+      "top": [
+        "v1.common.migrateReferencing"
+      ]
+    },
+    "soon": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
+      ]
+    },
+    "source": {
+      "count": 1,
+      "top": [
+        "v1.part.loadImportedSolids"
       ]
     },
     "specific": {
@@ -5806,11 +6872,11 @@
       "top": [
         "v1.sketch.getPoints",
         "v1.sketch.getPositions",
-        "v1.common.setAppearance"
+        "v1.part.setAppearance"
       ]
     },
     "specified": {
-      "count": 17,
+      "count": 18,
       "top": [
         "v1.assembly.getGear",
         "v1.assembly.getGroup",
@@ -5831,6 +6897,20 @@
         "v1.assembly.spherical",
         "v1.assembly.getSpherical",
         "v1.assembly.updateSpherical"
+      ]
+    },
+    "spline": {
+      "count": 2,
+      "top": [
+        "v1.sketch.spline",
+        "v1.sketch.interpolationSpline"
+      ]
+    },
+    "splines": {
+      "count": 2,
+      "top": [
+        "v1.sketch.spline",
+        "v1.sketch.interpolationSpline"
       ]
     },
     "split": {
@@ -5855,12 +6935,24 @@
         "v1.sketch.splitCurvesMergeBack"
       ]
     },
+    "standalone": {
+      "count": 1,
+      "top": [
+        "v1.part.convertToTemplate"
+      ]
+    },
     "start": {
       "count": 6,
       "top": [
         "v1.curve.arcByCenter",
         "v1.curve.arcBy3Points",
         "v1.sketch.arcByCenter"
+      ]
+    },
+    "startup": {
+      "count": 1,
+      "top": [
+        "v1.common.getPlan"
       ]
     },
     "state": {
@@ -5870,8 +6962,24 @@
         "v1.sketch.postTrim"
       ]
     },
+    "stay": {
+      "count": 3,
+      "top": [
+        "v1.part.loadImportedSolids",
+        "v1.brep.getTangentContinuation",
+        "v1.common.batch"
+      ]
+    },
+    "stays": {
+      "count": 3,
+      "top": [
+        "v1.part.loadImportedSolids",
+        "v1.brep.getTangentContinuation",
+        "v1.common.batch"
+      ]
+    },
     "step": {
-      "count": 10,
+      "count": 12,
       "top": [
         "v1.common.save",
         "v1.common.load",
@@ -5885,11 +6993,24 @@
       ]
     },
     "stl": {
-      "count": 6,
+      "count": 8,
       "top": [
         "v1.common.save",
         "v1.common.load",
         "v1.assembly.exportNode"
+      ]
+    },
+    "stops": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
+      ]
+    },
+    "stored": {
+      "count": 2,
+      "top": [
+        "v1.common.migrateReferencing",
+        "v1.part.loadImportedSolids"
       ]
     },
     "stores": {
@@ -5899,7 +7020,7 @@
       ]
     },
     "stp": {
-      "count": 10,
+      "count": 12,
       "top": [
         "v1.common.save",
         "v1.assembly.exportNode",
@@ -5913,7 +7034,7 @@
       ]
     },
     "string": {
-      "count": 5,
+      "count": 6,
       "top": [
         "v1.assembly.setIdent",
         "v1.common.save",
@@ -5921,11 +7042,11 @@
       ]
     },
     "structure": {
-      "count": 3,
+      "count": 4,
       "top": [
         "v1.common.save",
-        "v1.part.calculateMassProperties",
-        "v1.assembly.calculateMassProperties"
+        "v1.assembly.exportDefinition",
+        "v1.part.calculateMassProperties"
       ]
     },
     "subassembly": {
@@ -5952,6 +7073,13 @@
       "count": 1,
       "top": [
         "v1.curve.subtraction2d"
+      ]
+    },
+    "such": {
+      "count": 2,
+      "top": [
+        "v1.part.calculateMassProperties",
+        "v1.assembly.calculateMassProperties"
       ]
     },
     "suitable": {
@@ -6000,6 +7128,12 @@
         "v1.drawing2d.isSVGAvailable"
       ]
     },
+    "sweeps": {
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
+      ]
+    },
     "symmetric": {
       "count": 1,
       "top": [
@@ -6010,8 +7144,8 @@
       "count": 7,
       "top": [
         "v1.common.setObjectCoordSystem",
-        "v1.part.workCSys",
-        "v1.part.updateWorkCSys"
+        "v1.part.updateWorkCSys",
+        "v1.part.workCSys"
       ]
     },
     "tan": {
@@ -6021,20 +7155,28 @@
       ]
     },
     "tangent": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.brep.getTangentContinuation",
         "v1.curve.advancedPolyline"
       ]
     },
+    "tangentially": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
+      ]
+    },
     "target": {
-      "count": 2,
+      "count": 4,
       "top": [
         "v1.common.setAppearance",
-        "v1.part.setAppearance"
+        "v1.part.revolve",
+        "v1.part.extrusion"
       ]
     },
     "template": {
-      "count": 12,
+      "count": 13,
       "top": [
         "v1.assembly.deleteTemplate",
         "v1.assembly.getPartTemplate",
@@ -6042,11 +7184,31 @@
       ]
     },
     "templates": {
-      "count": 12,
+      "count": 13,
       "top": [
         "v1.assembly.deleteTemplate",
         "v1.assembly.getPartTemplate",
         "v1.assembly.assemblyTemplate"
+      ]
+    },
+    "temporarily": {
+      "count": 1,
+      "top": [
+        "v1.part.loadImportedSolids"
+      ]
+    },
+    "temporary": {
+      "count": 1,
+      "top": [
+        "v1.part.loadImportedSolids"
+      ]
+    },
+    "tensor": {
+      "count": 4,
+      "top": [
+        "v1.part.calculateMassProperties",
+        "v1.assembly.calculateMassProperties",
+        "v1.part.getMetadata"
       ]
     },
     "tessellate": {
@@ -6063,28 +7225,29 @@
       ]
     },
     "than": {
-      "count": 3,
+      "count": 5,
       "top": [
         "v1.part.setAppearance",
         "v1.common.setAppearance",
-        "v1.common.load"
+        "v1.brep.getTangentContinuation"
       ]
     },
     "that": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "the": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "their": {
-      "count": 2,
+      "count": 5,
       "top": [
+        "v1.assembly.exportDefinition",
         "v1.sketch.preTrim",
-        "v1.sketch.splitAllCurves"
+        "v1.common.migrateReferencing"
       ]
     },
     "them": {
@@ -6095,6 +7258,12 @@
         "v1.assembly.instance"
       ]
     },
+    "themselves": {
+      "count": 1,
+      "top": [
+        "v1.common.getPlan"
+      ]
+    },
     "then": {
       "count": 1,
       "top": [
@@ -6102,9 +7271,11 @@
       ]
     },
     "there": {
-      "count": 1,
+      "count": 4,
       "top": [
-        "v1.part.getBrepGeometryByIndex"
+        "v1.part.getBrepGeometryByIndex",
+        "v1.sketch.spline",
+        "v1.common.migrateReferencing"
       ]
     },
     "these": {
@@ -6114,8 +7285,10 @@
       ]
     },
     "they": {
-      "count": 1,
+      "count": 3,
       "top": [
+        "v1.common.getPlan",
+        "v1.part.loadImportedSolids",
         "v1.sketch.trimCurves"
       ]
     },
@@ -6128,18 +7301,20 @@
     "this": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "those": {
-      "count": 1,
+      "count": 3,
       "top": [
-        "v1.sketch.preTrim"
+        "v1.sketch.preTrim",
+        "v1.common.migrateReferencing",
+        "v1.part.getMetadata"
       ]
     },
     "through": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "together": {
       "count": 1,
@@ -6155,9 +7330,10 @@
       ]
     },
     "topology": {
-      "count": 2,
+      "count": 3,
       "top": [
         "v1.sketch.getTopologyInfo",
+        "v1.brep.getElementType",
         "v1.solid.offset"
       ]
     },
@@ -6168,11 +7344,11 @@
       ]
     },
     "transform": {
-      "count": 6,
+      "count": 7,
       "top": [
-        "v1.curve.transformShape",
         "v1.assembly.transformInstance",
-        "v1.assembly.transformInstanceTo"
+        "v1.assembly.transformInstanceTo",
+        "v1.curve.transformShape"
       ]
     },
     "transformation": {
@@ -6196,11 +7372,11 @@
       ]
     },
     "transforms": {
-      "count": 6,
+      "count": 7,
       "top": [
-        "v1.curve.transformShape",
         "v1.assembly.transformInstance",
-        "v1.assembly.transformInstanceTo"
+        "v1.assembly.transformInstanceTo",
+        "v1.curve.transformShape"
       ]
     },
     "transition": {
@@ -6231,11 +7407,18 @@
         "v1.part.updateTranslation"
       ]
     },
+    "travel": {
+      "count": 1,
+      "top": [
+        "v1.curve.polyline2d"
+      ]
+    },
     "tree": {
-      "count": 2,
+      "count": 3,
       "top": [
         "v1.assembly.exportNode",
-        "v1.assembly.instance"
+        "v1.assembly.instance",
+        "v1.assembly.getMetadata"
       ]
     },
     "trim": {
@@ -6280,14 +7463,22 @@
     "two": {
       "count": 6,
       "top": [
-        "v1.curve.union2d",
         "v1.sketch.fillet",
-        "v1.curve.subtraction2d"
+        "v1.curve.union2d",
+        "v1.sketch.rectangle"
       ]
     },
     "type": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.brep.getElementType",
+        "v1.drawing2d.view"
+      ]
+    },
+    "types": {
+      "count": 2,
+      "top": [
+        "v1.brep.getElementType",
         "v1.drawing2d.view"
       ]
     },
@@ -6319,7 +7510,7 @@
       ]
     },
     "union": {
-      "count": 12,
+      "count": 14,
       "top": [
         "v1.solid.union",
         "v1.curve.union2d",
@@ -6332,10 +7523,24 @@
         "v1.curve.union2d"
       ]
     },
+    "unique": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
+      ]
+    },
     "uniquely": {
       "count": 1,
       "top": [
         "v1.part.getGeometryPositions"
+      ]
+    },
+    "unit": {
+      "count": 3,
+      "top": [
+        "v1.assembly.calculateMassProperties",
+        "v1.part.getMetadata",
+        "v1.part.calculateMassProperties"
       ]
     },
     "unlink": {
@@ -6404,7 +7609,7 @@
       ]
     },
     "used": {
-      "count": 45,
+      "count": 46,
       "top": [
         "v1.part.workAxis",
         "v1.part.workPlane",
@@ -6418,7 +7623,7 @@
       ]
     },
     "user": {
-      "count": 5,
+      "count": 7,
       "top": [
         "v1.common.setUserData",
         "v1.common.clearUserData",
@@ -6432,7 +7637,7 @@
       ]
     },
     "value": {
-      "count": 76,
+      "count": 75,
       "top": [
         "v1.part.box",
         "v1.part.cone",
@@ -6440,7 +7645,7 @@
       ]
     },
     "values": {
-      "count": 76,
+      "count": 75,
       "top": [
         "v1.part.box",
         "v1.part.cone",
@@ -6456,22 +7661,27 @@
       ]
     },
     "version": {
-      "count": 2,
+      "count": 3,
       "top": [
         "v1.common.getAppVersion",
-        "v1.common.getClassFileVersion"
+        "v1.common.getClassFileVersion",
+        "v1.common.migrateReferencing"
       ]
     },
     "vertex": {
-      "count": 1,
+      "count": 4,
       "top": [
+        "v1.brep.getEdgesOfVertex",
+        "v1.brep.getFacesOfVertex",
         "v1.part.getGeometryPositions"
       ]
     },
     "vertices": {
-      "count": 1,
+      "count": 6,
       "top": [
-        "v1.part.getGeometryPositions"
+        "v1.brep.getVertices",
+        "v1.brep.getVerticesOfEdge",
+        "v1.brep.getVerticesOfFace"
       ]
     },
     "very": {
@@ -6480,6 +7690,11 @@
         "v1.part.createUncommitedObject",
         "v1.assembly.createUncommitedObject"
       ]
+    },
+    "via": {
+      "count": 0,
+      "top": [],
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "view": {
       "count": 9,
@@ -6519,11 +7734,30 @@
         "v1.common.load"
       ]
     },
+    "void": {
+      "count": 1,
+      "top": [
+        "v1.part.getCurrentProduct"
+      ]
+    },
     "volume": {
-      "count": 2,
+      "count": 4,
       "top": [
         "v1.part.calculateMassProperties",
-        "v1.assembly.calculateMassProperties"
+        "v1.assembly.calculateMassProperties",
+        "v1.part.getMetadata"
+      ]
+    },
+    "walk": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
+    },
+    "walking": {
+      "count": 1,
+      "top": [
+        "v1.brep.getTangentContinuation"
       ]
     },
     "want": {
@@ -6533,15 +7767,39 @@
       ]
     },
     "was": {
-      "count": 1,
+      "count": 3,
       "top": [
+        "v1.common.migrateReferencing",
+        "v1.part.loadImportedSolids",
+        "v1.curve.advancedPolyline"
+      ]
+    },
+    "way": {
+      "count": 2,
+      "top": [
+        "v1.common.migrateReferencing",
         "v1.curve.advancedPolyline"
       ]
     },
     "ways": {
+      "count": 2,
+      "top": [
+        "v1.common.migrateReferencing",
+        "v1.curve.advancedPolyline"
+      ]
+    },
+    "weighted": {
+      "count": 4,
+      "top": [
+        "v1.part.calculateMassProperties",
+        "v1.part.getMetadata",
+        "v1.assembly.getMetadata"
+      ]
+    },
+    "weights": {
       "count": 1,
       "top": [
-        "v1.curve.advancedPolyline"
+        "v1.sketch.spline"
       ]
     },
     "well": {
@@ -6557,10 +7815,16 @@
         "v1.assembly.calculateMassProperties"
       ]
     },
-    "when": {
+    "what": {
       "count": 2,
       "top": [
-        "v1.curve.polyline2d",
+        "v1.common.getPlan",
+        "v1.assembly.exportDefinition"
+      ]
+    },
+    "when": {
+      "count": 1,
+      "top": [
         "v1.curve.advancedPolyline"
       ]
     },
@@ -6571,21 +7835,22 @@
       ]
     },
     "where": {
-      "count": 9,
+      "count": 13,
       "top": [
         "v1.sketch.splitCurve",
         "v1.solid.scale",
-        "v1.solid.offset"
+        "v1.curve.rotateShape"
       ]
     },
     "whether": {
-      "count": 1,
+      "count": 2,
       "top": [
+        "v1.part.getExpression",
         "v1.assembly.getInstance"
       ]
     },
     "which": {
-      "count": 9,
+      "count": 13,
       "top": [
         "v1.part.setAppearance",
         "v1.common.setAppearance",
@@ -6600,6 +7865,12 @@
         "v1.assembly.calculateMassProperties"
       ]
     },
+    "whose": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
+    },
     "will": {
       "count": 90,
       "top": [
@@ -6611,7 +7882,7 @@
     "with": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "within": {
       "count": 3,
@@ -6621,12 +7892,26 @@
         "v1.solid.useSolid"
       ]
     },
+    "without": {
+      "count": 3,
+      "top": [
+        "v1.part.convertToTemplate",
+        "v1.part.getMetadata",
+        "v1.assembly.getMetadata"
+      ]
+    },
     "work": {
       "count": 17,
       "top": [
         "v1.part.workAxis",
         "v1.part.workCSys",
         "v1.part.workPlane"
+      ]
+    },
+    "worker": {
+      "count": 1,
+      "top": [
+        "v1.common.getPlan"
       ]
     },
     "workflow": {
@@ -6653,12 +7938,32 @@
         "v1.assembly.getWorkGeometry"
       ]
     },
+    "writes": {
+      "count": 1,
+      "top": [
+        "v1.assembly.exportDefinition"
+      ]
+    },
+    "writing": {
+      "count": 2,
+      "top": [
+        "v1.part.convertToTemplate",
+        "v1.common.batch"
+      ]
+    },
     "written": {
-      "count": 4,
+      "count": 5,
       "top": [
         "v1.drawing2d.exportDXF",
         "v1.drawing2d.exportSVG",
         "v1.common.save"
+      ]
+    },
+    "xml": {
+      "count": 2,
+      "top": [
+        "v1.assembly.importDefinition",
+        "v1.assembly.from"
       ]
     },
     "yet": {
@@ -6675,17 +7980,23 @@
         "v1.solid.useSolid",
         "v1.sketch.splitCurve"
       ]
+    },
+    "zero": {
+      "count": 1,
+      "top": [
+        "v1.common.batch"
+      ]
     }
   },
   "byDomainAndWord": {
     "assembly:create": {
-      "count": 19,
+      "count": 20,
       "top": [
         "v1.assembly.create",
         "v1.assembly.convertToTemplate",
         "v1.assembly.createUncommitedObject",
-        "v1.assembly.from",
-        "v1.assembly.gear"
+        "v1.assembly.partTemplate",
+        "v1.assembly.assemblyTemplate"
       ]
     },
     "assembly:update": {
@@ -6701,30 +8012,31 @@
     "assembly:delete": {
       "count": 3,
       "top": [
+        "v1.assembly.deleteInstance",
         "v1.assembly.deleteTemplate",
-        "v1.assembly.deleteConstraint",
-        "v1.assembly.deleteInstance"
+        "v1.assembly.deleteConstraint"
       ]
     },
     "assembly:get": {
-      "count": 17,
+      "count": 21,
       "top": [
+        "v1.assembly.getProduct",
+        "v1.assembly.getPartTemplate",
         "v1.assembly.getGear",
         "v1.assembly.getGroup",
-        "v1.assembly.getPlanar",
-        "v1.assembly.getSlider",
-        "v1.assembly.getProduct"
+        "v1.assembly.getPlanar"
       ]
     },
     "assembly:box": {
-      "count": 0,
-      "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "count": 1,
+      "top": [
+        "v1.assembly.getMetadata"
+      ]
     },
     "assembly:fillet": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "assembly:pattern": {
       "count": 6,
@@ -6736,10 +8048,50 @@
         "v1.assembly.updateLinearPattern"
       ]
     },
+    "brep:create": {
+      "count": 0,
+      "top": [],
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
+    },
+    "brep:update": {
+      "count": 0,
+      "top": [],
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
+    },
+    "brep:delete": {
+      "count": 0,
+      "top": [],
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
+    },
+    "brep:get": {
+      "count": 14,
+      "top": [
+        "v1.brep.getEdges",
+        "v1.brep.getFaces",
+        "v1.brep.getVertices",
+        "v1.brep.getEdgesOfFace",
+        "v1.brep.getAdjacentFaces"
+      ]
+    },
+    "brep:box": {
+      "count": 0,
+      "top": [],
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
+    },
+    "brep:fillet": {
+      "count": 0,
+      "top": [],
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
+    },
+    "brep:pattern": {
+      "count": 0,
+      "top": [],
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
+    },
     "common:create": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "common:update": {
       "count": 1,
@@ -6754,29 +8106,29 @@
       ]
     },
     "common:get": {
-      "count": 6,
+      "count": 7,
       "top": [
+        "v1.common.getPlan",
         "v1.common.getUserData",
         "v1.common.getAppVersion",
         "v1.common.getUserDataKeys",
-        "v1.common.getDatabaseSettings",
-        "v1.common.getFacetingParameters"
+        "v1.common.getClassFileVersion"
       ]
     },
     "common:box": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "common:fillet": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "common:pattern": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "curve:create": {
       "count": 15,
@@ -6785,13 +8137,13 @@
         "v1.curve.shape",
         "v1.curve.circle",
         "v1.curve.ellipse",
-        "v1.curve.arcByCenter"
+        "v1.curve.union2d"
       ]
     },
     "curve:update": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "curve:delete": {
       "count": 1,
@@ -6802,17 +8154,18 @@
     "curve:get": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "curve:box": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "curve:fillet": {
-      "count": 1,
+      "count": 2,
       "top": [
-        "v1.curve.advancedPolyline"
+        "v1.curve.advancedPolyline",
+        "v1.curve.polyline2d"
       ]
     },
     "curve:pattern": {
@@ -6858,12 +8211,12 @@
     "drawing2d:fillet": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "drawing2d:pattern": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "part:create": {
       "count": 30,
@@ -6888,25 +8241,26 @@
     "part:delete": {
       "count": 2,
       "top": [
-        "v1.part.deleteFeature",
-        "v1.part.deleteExpression"
+        "v1.part.deleteExpression",
+        "v1.part.deleteFeature"
       ]
     },
     "part:get": {
-      "count": 9,
+      "count": 12,
       "top": [
         "v1.part.getSketch",
+        "v1.part.getMetadata",
         "v1.part.getFeature",
         "v1.part.getExpression",
-        "v1.part.getBrepGeometryIndex",
-        "v1.part.getGeometryPositions"
+        "v1.part.getGeometryIds"
       ]
     },
     "part:box": {
-      "count": 2,
+      "count": 3,
       "top": [
         "v1.part.box",
-        "v1.part.updateBox"
+        "v1.part.updateBox",
+        "v1.part.getMetadata"
       ]
     },
     "part:fillet": {
@@ -6926,13 +8280,13 @@
       ]
     },
     "sketch:create": {
-      "count": 15,
+      "count": 18,
       "top": [
         "v1.sketch.create",
+        "v1.sketch.referenceGeometry",
         "v1.sketch.line",
         "v1.sketch.point",
-        "v1.sketch.circle",
-        "v1.sketch.geometry"
+        "v1.sketch.bezier"
       ]
     },
     "sketch:update": {
@@ -6956,16 +8310,16 @@
       "count": 9,
       "top": [
         "v1.sketch.getPoints",
-        "v1.sketch.getPositions",
-        "v1.sketch.getTopologyInfo",
         "v1.sketch.getGeometry",
-        "v1.sketch.getObjectInfo"
+        "v1.sketch.getPositions",
+        "v1.sketch.getObjectInfo",
+        "v1.sketch.getGlobalState"
       ]
     },
     "sketch:box": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "sketch:fillet": {
       "count": 2,
@@ -6975,11 +8329,12 @@
       ]
     },
     "sketch:pattern": {
-      "count": 3,
+      "count": 4,
       "top": [
-        "v1.sketch.circularPattern",
         "v1.sketch.linearPattern",
-        "v1.sketch.mirrorPattern"
+        "v1.sketch.mirrorPattern",
+        "v1.sketch.circularPattern",
+        "v1.sketch.spline"
       ]
     },
     "solid:create": {
@@ -6987,15 +8342,15 @@
       "top": [
         "v1.solid.box",
         "v1.solid.cone",
-        "v1.solid.union",
-        "v1.solid.sphere",
-        "v1.solid.revolve"
+        "v1.solid.copy",
+        "v1.solid.merge",
+        "v1.solid.union"
       ]
     },
     "solid:update": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "solid:delete": {
       "count": 1,
@@ -7006,7 +8361,7 @@
     "solid:get": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "solid:box": {
       "count": 1,
@@ -7023,25 +8378,25 @@
     "solid:pattern": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     }
   },
   "tasks": {
     "shared parameters assembly": {
-      "count": 57,
+      "count": 63,
       "top": [
         "v1.assembly.instance",
         "v1.assembly.setCurrentInstance",
         "v1.assembly.deleteInstance",
-        "v1.assembly.setCurrentProduct",
         "v1.assembly.loadProduct",
         "v1.assembly.partTemplate",
-        "v1.assembly.deleteTemplate",
+        "v1.part.convertToTemplate",
+        "v1.part.getCurrentProduct",
         "v1.assembly.assemblyTemplate"
       ]
     },
     "global dimension drives several parts": {
-      "count": 77,
+      "count": 79,
       "top": [
         "v1.sketch.dimension",
         "v1.drawing2d.dimension",
@@ -7049,12 +8404,12 @@
         "v1.part.linkWithExpression",
         "v1.part.box",
         "v1.part.cone",
-        "v1.part.cylinder",
-        "v1.part.updateBox"
+        "v1.common.batch",
+        "v1.part.cylinder"
       ]
     },
     "constrained sketch from a drawing": {
-      "count": 14,
+      "count": 15,
       "top": [
         "v1.part.sketch",
         "v1.common.load",
@@ -7077,20 +8432,20 @@
       ]
     },
     "reproduce a reference image": {
-      "count": 16,
+      "count": 18,
       "top": [
+        "v1.common.batch",
         "v1.sketch.setReferences",
         "v1.sketch.referenceGeometry",
         "v1.sketch.changeReferenceGeometry",
         "v1.sketch.unlinkReferenceGeometry",
         "v1.assembly.getGear",
         "v1.assembly.getGroup",
-        "v1.assembly.getPlanar",
-        "v1.assembly.getSlider"
+        "v1.assembly.getPlanar"
       ]
     },
     "pattern holes around an axis": {
-      "count": 21,
+      "count": 22,
       "top": [
         "v1.part.circularPattern",
         "v1.assembly.circularPattern",
@@ -7105,27 +8460,28 @@
     "bolt circle": {
       "count": 5,
       "top": [
-        "v1.curve.circle",
         "v1.sketch.circle",
+        "v1.curve.circle",
         "v1.sketch.getPoints",
         "v1.sketch.getPositions",
         "v1.part.getGeometryPositions"
       ]
     },
     "verify volume and bounding box": {
-      "count": 7,
+      "count": 9,
       "top": [
+        "v1.part.getMetadata",
+        "v1.assembly.getMetadata",
         "v1.part.box",
         "v1.solid.box",
         "v1.drawing2d.centerView",
         "v1.drawing2d.getBoundaryBoxFromView",
-        "v1.part.calculateMassProperties",
         "v1.part.updateBox",
-        "v1.assembly.calculateMassProperties"
+        "v1.part.calculateMassProperties"
       ]
     },
     "parametric part with expressions": {
-      "count": 72,
+      "count": 75,
       "top": [
         "v1.part.expression",
         "v1.part.getExpression",
@@ -7138,20 +8494,20 @@
       ]
     },
     "one-shot solid without history": {
-      "count": 29,
+      "count": 40,
       "top": [
+        "v1.part.getMetadata",
         "v1.solid.offset",
+        "v1.assembly.getMetadata",
+        "v1.part.convertToTemplate",
         "v1.part.setAppearance",
         "v1.common.setAppearance",
-        "v1.sketch.dimension",
-        "v1.sketch.constraint",
-        "v1.part.getBrepGeometryByIndex",
-        "v1.curve.line",
-        "v1.part.entityInjection"
+        "v1.part.loadImportedSolids",
+        "v1.part.calculateMassProperties"
       ]
     },
     "entity injection direct modeling": {
-      "count": 10,
+      "count": 12,
       "top": [
         "v1.part.entityInjection",
         "v1.solid.useSolid",
@@ -7160,11 +8516,11 @@
         "v1.common.requestVisualisation",
         "v1.part.openFeature",
         "v1.part.closeFeature",
-        "v1.part.operationMoveToEnd"
+        "v1.part.loadImportedSolids"
       ]
     },
     "trim sketch curves": {
-      "count": 21,
+      "count": 23,
       "top": [
         "v1.sketch.trim",
         "v1.sketch.preTrim",
@@ -7177,33 +8533,33 @@
       ]
     },
     "fillet edges": {
-      "count": 8,
+      "count": 15,
       "top": [
         "v1.solid.fillet",
         "v1.part.fillet",
         "v1.sketch.fillet",
         "v1.curve.advancedPolyline",
-        "v1.part.getGeometryPositions",
         "v1.sketch.undoFillet",
         "v1.part.updateFillet",
-        "v1.solid.offset"
+        "v1.part.getGeometryPositions",
+        "v1.brep.getEdges"
       ]
     },
     "assembly constraints": {
-      "count": 78,
+      "count": 86,
       "top": [
         "v1.assembly.update3DConstraintValue",
         "v1.assembly.getProduct",
         "v1.assembly.deleteTemplate",
         "v1.assembly.assemblyTemplate",
-        "v1.assembly.group",
         "v1.sketch.constraint",
-        "v1.assembly.linearPattern",
-        "v1.assembly.circularPattern"
+        "v1.assembly.group",
+        "v1.assembly.spherical",
+        "v1.assembly.linearPattern"
       ]
     },
     "kinematic joint": {
-      "count": 48,
+      "count": 50,
       "top": [
         "v1.assembly.update3DConstraintValue",
         "v1.assembly.spherical",
@@ -7216,26 +8572,27 @@
       ]
     },
     "template vs instance": {
-      "count": 17,
+      "count": 23,
       "top": [
         "v1.assembly.instance",
         "v1.assembly.setCurrentInstance",
         "v1.assembly.deleteInstance",
-        "v1.assembly.deleteTemplate",
         "v1.assembly.getProduct",
         "v1.assembly.getInstance",
+        "v1.assembly.deleteTemplate",
         "v1.assembly.exportNode",
         "v1.assembly.convertToTemplate"
       ]
     },
     "save and load files": {
-      "count": 7,
+      "count": 8,
       "top": [
         "v1.common.load",
         "v1.common.save",
         "v1.sketch.loadFrom",
         "v1.assembly.loadProduct",
         "v1.assembly.setCurrentProduct",
+        "v1.part.loadImportedSolids",
         "v1.assembly.exportNode",
         "v1.common.getClassFileVersion"
       ]
@@ -7248,20 +8605,20 @@
       ]
     },
     "user data on objects": {
-      "count": 35,
+      "count": 40,
       "top": [
         "v1.common.setUserData",
         "v1.common.clearUserData",
         "v1.common.getUserDataKeys",
         "v1.common.removeUserData",
         "v1.common.getUserData",
-        "v1.assembly.createUncommitedObject",
-        "v1.part.createUncommitedObject",
-        "v1.common.getDatabaseSettings"
+        "v1.assembly.exportDefinition",
+        "v1.part.loadImportedSolids",
+        "v1.assembly.createUncommitedObject"
       ]
     },
     "expression syntax": {
-      "count": 23,
+      "count": 25,
       "top": [
         "v1.part.expression",
         "v1.common.evaluateExpression",
@@ -7276,7 +8633,7 @@
     "sprocket": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "gear teeth": {
       "count": 3,
@@ -7287,20 +8644,20 @@
       ]
     },
     "handedness mirror": {
-      "count": 16,
+      "count": 17,
       "top": [
         "v1.part.mirror",
         "v1.solid.mirror",
         "v1.sketch.mirrorPattern",
         "v1.part.updateMirror",
+        "v1.curve.polyline2d",
         "v1.part.linearPattern",
         "v1.part.circularPattern",
-        "v1.sketch.linearPattern",
-        "v1.assembly.linearPattern"
+        "v1.sketch.linearPattern"
       ]
     },
     "rollback feature order": {
-      "count": 67,
+      "count": 68,
       "top": [
         "v1.part.closeFeature",
         "v1.part.operationMoveBefore",
@@ -7309,11 +8666,11 @@
         "v1.sketch.linearPattern",
         "v1.sketch.mirrorPattern",
         "v1.sketch.circularPattern",
-        "v1.part.updateImportFeature"
+        "v1.solid.useSolid"
       ]
     },
     "split a solid": {
-      "count": 21,
+      "count": 27,
       "top": [
         "v1.solid.section",
         "v1.solid.slice",
@@ -7322,46 +8679,46 @@
         "v1.sketch.splitCurve",
         "v1.sketch.preTrim",
         "v1.solid.intersection",
-        "v1.sketch.splitCurves"
+        "v1.part.revolve"
       ]
     },
     "clean up a messy assembly": {
-      "count": 32,
+      "count": 39,
       "top": [
         "v1.assembly.getWorkGeometry",
         "v1.assembly.instance",
         "v1.assembly.getProduct",
         "v1.assembly.setCurrentInstance",
         "v1.assembly.deleteInstance",
-        "v1.assembly.setCurrentProduct",
         "v1.curve.cleanShape",
-        "v1.assembly.exportNode"
+        "v1.assembly.exportNode",
+        "v1.assembly.getInstance"
       ]
     },
     "reuse templates instead of duplicate parts": {
-      "count": 21,
+      "count": 25,
       "top": [
         "v1.assembly.partTemplate",
         "v1.assembly.getPartTemplate",
         "v1.assembly.exportNode",
+        "v1.part.convertToTemplate",
         "v1.assembly.deleteTemplate",
+        "v1.common.batch",
         "v1.assembly.assemblyTemplate",
-        "v1.assembly.instance",
-        "v1.assembly.transformInstance",
-        "v1.assembly.calculateMassProperties"
+        "v1.assembly.instance"
       ]
     },
     "vendor part from a step file": {
-      "count": 25,
+      "count": 29,
       "top": [
         "v1.common.load",
         "v1.assembly.exportNode",
         "v1.common.save",
         "v1.part.importFeature",
+        "v1.assembly.exportDefinition",
         "v1.assembly.loadProduct",
         "v1.assembly.setCurrentProduct",
-        "v1.sketch.loadFrom",
-        "v1.common.getClassFileVersion"
+        "v1.sketch.loadFrom"
       ]
     }
   },
@@ -7377,42 +8734,43 @@
         "product instance",
         "workplane"
       ],
-      "count": 109,
+      "count": 118,
       "groups": [
         {
           "search": "shared parameters assembly",
-          "count": 57,
+          "count": 63,
           "methods": [
             "v1.assembly.instance",
             "v1.assembly.setCurrentInstance",
             "v1.assembly.deleteInstance",
-            "v1.assembly.setCurrentProduct",
-            "v1.assembly.loadProduct"
+            "v1.assembly.loadProduct",
+            "v1.assembly.partTemplate"
           ],
           "note": "No method covers all of these words — likely a workflow, not a single method: see `recipes/assembly-parameters`."
         },
         {
           "search": "expression",
-          "count": 23,
+          "count": 25,
           "methods": [
             "v1.part.expression",
+            "v1.part.deleteExpression",
             "v1.part.renameExpression",
             "v1.part.updateExpression",
-            "v1.part.getExpression",
-            "v1.part.deleteExpression"
+            "v1.part.getExpression"
           ],
-          "note": "showing 5 of 23"
+          "note": "showing 5 of 25"
         },
         {
           "search": "box",
-          "count": 5,
+          "count": 7,
           "methods": [
             "v1.part.box",
             "v1.solid.box",
             "v1.part.updateBox",
             "v1.drawing2d.centerView",
             "v1.drawing2d.getBoundaryBoxFromView"
-          ]
+          ],
+          "note": "showing 5 of 7"
         },
         {
           "search": "cylinder",
@@ -7425,7 +8783,7 @@
         },
         {
           "search": "fastened constraint",
-          "count": 48,
+          "count": 50,
           "methods": [
             "v1.assembly.fastened",
             "v1.assembly.getFastened",
@@ -7433,27 +8791,30 @@
             "v1.assembly.getFastenedOrigin",
             "v1.assembly.fastenedOrigin"
           ],
-          "note": "showing 5 of 48"
+          "note": "showing 5 of 50"
         },
         {
           "search": "mass properties",
-          "count": 2,
+          "count": 5,
           "methods": [
+            "v1.part.getMetadata",
             "v1.part.calculateMassProperties",
-            "v1.assembly.calculateMassProperties"
+            "v1.assembly.calculateMassProperties",
+            "v1.assembly.getMetadata",
+            "v1.common.batch"
           ]
         },
         {
           "search": "product instance",
-          "count": 24,
+          "count": 31,
           "methods": [
             "v1.assembly.instance",
             "v1.assembly.getProduct",
             "v1.assembly.setCurrentInstance",
-            "v1.assembly.setCurrentProduct",
-            "v1.assembly.deleteInstance"
+            "v1.assembly.getCurrentProduct",
+            "v1.assembly.setCurrentProduct"
           ],
-          "note": "showing 5 of 24"
+          "note": "showing 5 of 31"
         },
         {
           "search": "workplane",
@@ -7477,11 +8838,11 @@
         "dimension",
         "extrusion"
       ],
-      "count": 77,
+      "count": 82,
       "groups": [
         {
           "search": "sketch",
-          "count": 6,
+          "count": 7,
           "methods": [
             "v1.part.sketch",
             "v1.part.getSketch",
@@ -7489,26 +8850,26 @@
             "v1.part.deleteFeature",
             "v1.part.linkWithExpression"
           ],
-          "note": "showing 5 of 6"
+          "note": "showing 5 of 7"
         },
         {
           "search": "line",
-          "count": 18,
+          "count": 20,
           "methods": [
             "v1.curve.line",
             "v1.sketch.line",
             "v1.curve.polyline2d",
             "v1.curve.advancedPolyline",
-            "v1.part.linearPattern"
+            "v1.sketch.interpolationSpline"
           ],
-          "note": "showing 5 of 18"
+          "note": "showing 5 of 20"
         },
         {
           "search": "circle",
           "count": 5,
           "methods": [
-            "v1.sketch.circle",
             "v1.curve.circle",
+            "v1.sketch.circle",
             "v1.sketch.getPoints",
             "v1.sketch.getPositions",
             "v1.part.getGeometryPositions"
@@ -7516,7 +8877,7 @@
         },
         {
           "search": "constraint",
-          "count": 48,
+          "count": 50,
           "methods": [
             "v1.assembly.update3DConstraintValue",
             "v1.sketch.constraint",
@@ -7524,14 +8885,14 @@
             "v1.assembly.fastened",
             "v1.assembly.updateFastened"
           ],
-          "note": "showing 5 of 48"
+          "note": "showing 5 of 50"
         },
         {
           "search": "dimension",
           "count": 9,
           "methods": [
-            "v1.sketch.dimension",
             "v1.drawing2d.dimension",
+            "v1.sketch.dimension",
             "v1.sketch.updateDimensionPosition",
             "v1.sketch.updateDimension",
             "v1.drawing2d.deleteDimension"
@@ -7556,35 +8917,35 @@
         "fillet",
         "chamfer"
       ],
-      "count": 32,
+      "count": 35,
       "groups": [
         {
           "search": "hole",
-          "count": 9,
+          "count": 11,
           "methods": [
+            "v1.part.extrusion",
             "v1.solid.subtraction",
             "v1.part.boolean",
-            "v1.part.cylinder",
-            "v1.solid.cylinder",
-            "v1.part.updateCylinder"
+            "v1.part.revolve",
+            "v1.part.cylinder"
           ],
           "note": "No method covers all of these words — likely a workflow, not a single method: see `recipes/pattern-then-subtract`."
         },
         {
           "search": "pattern",
-          "count": 16,
+          "count": 17,
           "methods": [
             "v1.part.linearPattern",
             "v1.part.circularPattern",
             "v1.assembly.linearPattern",
-            "v1.sketch.circularPattern",
-            "v1.assembly.circularPattern"
+            "v1.assembly.circularPattern",
+            "v1.sketch.linearPattern"
           ],
-          "note": "showing 5 of 16"
+          "note": "showing 5 of 17"
         },
         {
           "search": "fillet",
-          "count": 6,
+          "count": 7,
           "methods": [
             "v1.solid.fillet",
             "v1.part.fillet",
@@ -7592,7 +8953,7 @@
             "v1.sketch.undoFillet",
             "v1.part.updateFillet"
           ],
-          "note": "showing 5 of 6"
+          "note": "showing 5 of 7"
         },
         {
           "search": "chamfer",
@@ -7610,11 +8971,11 @@
         "assembly instance",
         "product instance"
       ],
-      "count": 30,
+      "count": 37,
       "groups": [
         {
           "search": "assembly instance",
-          "count": 30,
+          "count": 37,
           "methods": [
             "v1.assembly.instance",
             "v1.assembly.getProduct",
@@ -7622,19 +8983,19 @@
             "v1.assembly.deleteInstance",
             "v1.assembly.getInstance"
           ],
-          "note": "showing 5 of 30"
+          "note": "showing 5 of 37"
         },
         {
           "search": "product instance",
-          "count": 24,
+          "count": 31,
           "methods": [
             "v1.assembly.instance",
             "v1.assembly.getProduct",
             "v1.assembly.setCurrentInstance",
-            "v1.assembly.setCurrentProduct",
-            "v1.assembly.deleteInstance"
+            "v1.assembly.getCurrentProduct",
+            "v1.assembly.setCurrentProduct"
           ],
-          "note": "showing 5 of 24"
+          "note": "showing 5 of 31"
         }
       ]
     },
@@ -7644,11 +9005,11 @@
         "gear",
         "move under constraints"
       ],
-      "count": 75,
+      "count": 79,
       "groups": [
         {
           "search": "revolute joint",
-          "count": 48,
+          "count": 50,
           "methods": [
             "v1.assembly.revolute",
             "v1.assembly.update3DConstraintValue",
@@ -7669,7 +9030,7 @@
         },
         {
           "search": "move under constraints",
-          "count": 73,
+          "count": 77,
           "methods": [
             "v1.assembly.moveUnderConstraints",
             "v1.assembly.startMovingUnderConstraints",
@@ -7677,7 +9038,7 @@
             "v1.sketch.constraint",
             "v1.assembly.planar"
           ],
-          "note": "showing 5 of 73"
+          "note": "showing 5 of 77"
         }
       ]
     },
@@ -7688,11 +9049,11 @@
         "union",
         "intersection"
       ],
-      "count": 32,
+      "count": 38,
       "groups": [
         {
           "search": "split solid",
-          "count": 21,
+          "count": 27,
           "methods": [
             "v1.solid.section",
             "v1.solid.slice",
@@ -7704,25 +9065,27 @@
         },
         {
           "search": "boolean subtraction",
-          "count": 4,
+          "count": 6,
           "methods": [
-            "v1.solid.subtraction",
             "v1.part.boolean",
+            "v1.solid.subtraction",
             "v1.part.updateBoolean",
-            "v1.curve.subtraction2d"
-          ]
+            "v1.part.revolve",
+            "v1.part.extrusion"
+          ],
+          "note": "showing 5 of 6"
         },
         {
           "search": "union",
-          "count": 12,
+          "count": 14,
           "methods": [
             "v1.solid.union",
             "v1.curve.union2d",
             "v1.solid.merge",
             "v1.part.boolean",
-            "v1.part.updateBoolean"
+            "v1.part.revolve"
           ],
-          "note": "showing 5 of 12"
+          "note": "showing 5 of 14"
         },
         {
           "search": "intersection",
@@ -7743,7 +9106,7 @@
         "load",
         "export step"
       ],
-      "count": 14,
+      "count": 17,
       "groups": [
         {
           "search": "save",
@@ -7755,22 +9118,23 @@
         },
         {
           "search": "load",
-          "count": 3,
+          "count": 4,
           "methods": [
             "v1.common.load",
+            "v1.assembly.loadProduct",
             "v1.sketch.loadFrom",
-            "v1.assembly.loadProduct"
+            "v1.part.loadImportedSolids"
           ]
         },
         {
           "search": "export step",
-          "count": 12,
+          "count": 14,
           "methods": [
             "v1.common.save",
             "v1.assembly.exportNode",
+            "v1.assembly.exportDefinition",
             "v1.common.load",
-            "v1.part.importFeature",
-            "v1.drawing2d.exportDXF"
+            "v1.part.importFeature"
           ],
           "note": "No method covers all of these words — likely a workflow, not a single method: see `common/format-comparison`."
         }
@@ -7783,7 +9147,7 @@
         "work point",
         "work plane"
       ],
-      "count": 42,
+      "count": 45,
       "groups": [
         {
           "search": "work csys",
@@ -7811,15 +9175,15 @@
         },
         {
           "search": "work point",
-          "count": 35,
+          "count": 38,
           "methods": [
             "v1.part.workPoint",
             "v1.part.updateWorkPoint",
             "v1.sketch.point",
             "v1.part.workCSys",
-            "v1.part.workAxis"
+            "v1.part.getWorkGeometry"
           ],
-          "note": "showing 5 of 35"
+          "note": "showing 5 of 38"
         },
         {
           "search": "work plane",
@@ -7840,31 +9204,31 @@
         "part box",
         "solid box"
       ],
-      "count": 25,
+      "count": 31,
       "groups": [
         {
           "search": "part box",
-          "count": 20,
+          "count": 23,
           "methods": [
             "v1.part.box",
             "v1.part.updateBox",
             "v1.solid.box",
-            "v1.assembly.exportNode",
-            "v1.drawing2d.centerView"
+            "v1.part.getMetadata",
+            "v1.assembly.getMetadata"
           ],
-          "note": "showing 5 of 20"
+          "note": "showing 5 of 23"
         },
         {
           "search": "solid box",
-          "count": 12,
+          "count": 18,
           "methods": [
             "v1.solid.box",
             "v1.part.box",
-            "v1.part.updateBox",
-            "v1.drawing2d.centerView",
-            "v1.drawing2d.getBoundaryBoxFromView"
+            "v1.part.getMetadata",
+            "v1.assembly.getMetadata",
+            "v1.common.batch"
           ],
-          "note": "showing 5 of 12"
+          "note": "showing 5 of 18"
         }
       ]
     },
@@ -7873,7 +9237,7 @@
         "zzzznope",
         "box"
       ],
-      "count": 5,
+      "count": 7,
       "groups": [
         {
           "search": "zzzznope",
@@ -7883,14 +9247,15 @@
         },
         {
           "search": "box",
-          "count": 5,
+          "count": 7,
           "methods": [
             "v1.part.box",
             "v1.solid.box",
             "v1.part.updateBox",
             "v1.drawing2d.centerView",
             "v1.drawing2d.getBoundaryBoxFromView"
-          ]
+          ],
+          "note": "showing 5 of 7"
         }
       ]
     },
@@ -7936,11 +9301,11 @@
       "note": "Ranked by relevance (BM25 over name + summary, CAD synonyms expanded). Use describeMethod for exact params."
     },
     "withSummariesGrouped": {
-      "count": 30,
+      "count": 37,
       "groups": [
         {
           "search": "assembly instance",
-          "count": 30,
+          "count": 37,
           "methods": [
             {
               "method": "v1.assembly.instance",
@@ -7955,11 +9320,11 @@
               "summary": "Sets the given instance or root assembly as the current."
             }
           ],
-          "note": "showing 3 of 30"
+          "note": "showing 3 of 37"
         },
         {
           "search": "product instance",
-          "count": 24,
+          "count": 31,
           "methods": [
             {
               "method": "v1.assembly.instance",
@@ -7974,27 +9339,30 @@
               "seeAbove": "assembly instance"
             }
           ],
-          "note": "showing 3 of 24"
+          "note": "showing 3 of 31"
         }
       ],
       "note": "One group per search entry, each ranked on its own (BM25 over name + summary, CAD synonyms expanded), top 3 per group. `seeAbove` = already listed under that entry. Use describeMethod for exact params."
     },
     "defaultLimitString": {
-      "count": 94,
+      "count": 98,
       "top": [
         "v1.part.create",
         "v1.sketch.create",
         "v1.assembly.create",
+        "v1.sketch.referenceGeometry",
         "v1.assembly.convertToTemplate",
         "v1.part.createUncommitedObject",
         "v1.assembly.createUncommitedObject",
         "v1.solid.box",
         "v1.curve.line",
         "v1.solid.cone",
+        "v1.solid.copy",
         "v1.curve.shape",
         "v1.part.fillet",
         "v1.part.mirror",
         "v1.sketch.line",
+        "v1.solid.merge",
         "v1.solid.union",
         "v1.curve.circle",
         "v1.part.boolean",
@@ -8002,30 +9370,27 @@
         "v1.sketch.point",
         "v1.solid.sphere",
         "v1.curve.ellipse",
-        "v1.part.rotation",
-        "v1.sketch.circle",
-        "v1.solid.revolve",
-        "v1.solid.cylinder",
-        "v1.part.expression"
+        "v1.curve.union2d",
+        "v1.part.rotation"
       ]
     },
     "defaultLimitArray": {
-      "count": 139,
+      "count": 143,
       "groups": [
         {
           "search": "create",
-          "count": 94,
+          "count": 98,
           "methods": [
             "v1.part.create",
             "v1.sketch.create",
             "v1.assembly.create",
+            "v1.sketch.referenceGeometry",
             "v1.assembly.convertToTemplate",
             "v1.part.createUncommitedObject",
             "v1.assembly.createUncommitedObject",
-            "v1.solid.box",
-            "v1.curve.line"
+            "v1.solid.box"
           ],
-          "note": "showing 8 of 94"
+          "note": "showing 8 of 98"
         },
         {
           "search": "update",
@@ -8045,46 +9410,48 @@
       ]
     },
     "limit1": {
-      "count": 5,
+      "count": 7,
       "top": [
         "v1.part.box"
       ]
     },
-    "limit300": 15,
+    "limit300": 17,
     "singleEntryArray": {
-      "count": 5,
+      "count": 7,
       "top": [
         "v1.part.box",
         "v1.solid.box",
         "v1.part.updateBox",
         "v1.drawing2d.centerView",
-        "v1.drawing2d.getBoundaryBoxFromView"
+        "v1.drawing2d.getBoundaryBoxFromView",
+        "v1.part.getMetadata",
+        "v1.assembly.getMetadata"
       ]
     },
-    "emptyString": 264,
-    "emptyArray": 264,
+    "emptyString": 292,
+    "emptyArray": 292,
     "noHit": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "stopwordsOnly": {
       "count": 0,
       "top": [],
-      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, common, curve, drawing2d, part, sketch, solid)."
+      "note": "No method matched (synonyms tried). Do NOT assume the operation doesn't exist — browse a domain instead (domains: assembly, brep, common, curve, drawing2d, part, sketch, solid)."
     },
     "caseInsensitive": {
-      "count": 8,
+      "count": 15,
       "top": [
         "v1.solid.fillet",
         "v1.part.fillet",
         "v1.sketch.fillet",
         "v1.curve.advancedPolyline",
-        "v1.part.getGeometryPositions"
+        "v1.sketch.undoFillet"
       ]
     },
     "plural": {
-      "count": 5,
+      "count": 7,
       "top": [
         "v1.part.box",
         "v1.solid.box",

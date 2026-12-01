@@ -66,7 +66,7 @@ await api.v1.part.box({ id: partId, length: '@expr.L', width: '@expr.W', height:
 - **CRITICAL:** `updateExpression` takes a `toUpdate` array: `{ id, toUpdate: [{ name: 'size', value: 120 }] }`. The direct `{ id, name, value }` form is silently ignored (result=1, no error, value unchanged).
 - Values can be numbers or formula strings (`value: 'x * 3 + 5'`).
 - One call updates everything — expression values, derived expressions (cascade: `base` → `doubled = base * 2`), all features sharing the expression, WCS offsets with `@expr.` in string arrays, and geometry. No `common.recalc()` needed.
-- `getExpression` returns `{ expression: "<formula>", value: <number|null> }`; `expression` is `""` for plain numbers, `value` is `null` for non-existent names (not an error). See `references/part/getExpression.md`.
+- `getExpression` returns `{ name, expression: "<formula>", value: <number> }`; `expression` is `""` for plain numbers. A non-existent name returns `null` (not an error); without `name` it returns all expressions as an array. See `references/part/getExpression.md`.
 
 ## Working Example
 

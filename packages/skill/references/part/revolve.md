@@ -14,7 +14,7 @@ Parametric revolve feature: rotates a closed 2D sketch profile around an axis (c
 - `references` — **required** (despite bracket notation in docs). Region IDs or contour element IDs — both work identically. Closed profile
 - `axisIds` — **required**. Single line `[workAxisId | sketchLineId | brepEdgeId]`, or two points `[p1, p2]` (work points, sketch points, brep vertices)
 - `startAngle` — radians (default 0); `endAngle` — radians (default 2*PI). Numbers, formulas, or expressions: `Math.PI / 2`, `'C:PI/2'`, `'@expr.ANG'`
-- `inverted` — **integer** `0` (default, CCW) or `1` (CW). NOT JS `true`/`false`, NOT `'TRUE'`/`'FALSE'`
+- `inverted` — `0` / `false` (default, CCW) or `1` / `true` (CW); numbers and JS booleans both work. NOT the strings `'TRUE'`/`'FALSE'`
 - `name` — default "Revolve"
 
 ## Angle Behavior
@@ -28,6 +28,22 @@ Parametric revolve feature: rotates a closed 2D sketch profile around an axis (c
 | PI | PI/2 | `start > end` valid — sweeps backward from 180° to 90° |
 | PI/2 | PI/2 | Full revolution (equal angles = 360° wrap) |
 | 0 | 0 | Full revolution (equal angles = 360° wrap) |
+
+## Boolean in one step (`boolean`)
+
+`boolean: { targets, type }` makes the revolve cut into, add to or intersect existing bodies — a pocket, a hole, a boss or a groove without a separate `part.boolean`:
+
+```js
+// a ring groove turned into a block
+const cutId = (await api.v1.part.revolve({ id: partId, references: [profileRegionId], axisIds: [axisId], boolean: { targets: [plateId] } })).result
+```
+
+- `type` — `'SUBTRACTION'` (**the default** when `boolean` is given), `'UNION'`, `'INTERSECTION'`, `'NONE'` (a plain revolve, as without `boolean`).
+- `targets` — feature ids, or `[{ id, indices: [0] }]` for single solids of a multi-solid feature. Required for every type except `NONE`: `boolean: {}` → `The parameter "targets" must be provided in the api call!`; `targets: []` → `A target is needed for the boolean type SUBTRACTION. Give at least one target, or set the type to NONE for a plain revolve.`
+- The result is exact: block 40³ with a ring (rectangle 20×10 at radius 5…15 about the X axis) through its corner: `SUBTRACTION` 60858.41 = 64000 − 1000π, `INTERSECTION` 3141.59, `UNION` 73423.87.
+- The feature is a class of its own — `CC_RevolvedCut`, `CC_RevolvedAdd`, `CC_RevolvedIntersect` (default names `RevolvedCut` …) — and the call returns its id.
+- **The targets are consumed**, as by `part.boolean`: the next feature must target the id this call returned. Reusing the old target id fails with 1014 `Entity "Box" is not available. It has already been consumed/used in another operation.`
+- A tool that misses its target is not an error (maxLevel 31, body unchanged) — check the volume.
 
 ## Return Value
 

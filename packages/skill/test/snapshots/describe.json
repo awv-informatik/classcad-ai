@@ -25,8 +25,8 @@
     },
     "v1.assembly.calculateMassProperties": {
       "full": {
-        "chars": 4519,
-        "sha": "3b1f8226f9d0",
+        "chars": 5714,
+        "sha": "c5d6b58f10d7",
         "headings": [
           "# v1.assembly.calculateMassProperties",
           "# Detailed notes",
@@ -220,10 +220,31 @@
       "withoutV1": "method v1.assembly.deleteTemplate",
       "lowerCase": "method v1.assembly.deleteTemplate"
     },
+    "v1.assembly.exportDefinition": {
+      "full": {
+        "chars": 4541,
+        "sha": "5bc8b3112914",
+        "headings": [
+          "# v1.assembly.exportDefinition",
+          "# Detailed notes",
+          "# assembly.exportDefinition",
+          "## Key Parameters",
+          "## Return Value",
+          "## Round trip",
+          "## SCG parts (`partFormat: 'SCG'`)",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`id`, `mode`, `dir`, `baseUrl`, `partFormat`",
+      "hasNotes": true,
+      "withoutV1": "method v1.assembly.exportDefinition",
+      "lowerCase": "method v1.assembly.exportDefinition"
+    },
     "v1.assembly.exportNode": {
       "full": {
-        "chars": 3591,
-        "sha": "b2f1ff4ef0cb",
+        "chars": 3603,
+        "sha": "d60566287f5b",
         "headings": [
           "# v1.assembly.exportNode",
           "# Detailed notes",
@@ -306,25 +327,12 @@
     },
     "v1.assembly.from": {
       "full": {
-        "chars": 9672,
-        "sha": "cbd543a16b04",
+        "chars": 677,
+        "sha": "3a816db5ae47",
         "headings": [
           "# v1.assembly.from",
           "# Detailed notes",
-          "# assembly.from",
-          "## Schema versions",
-          "## Top-level fields",
-          "## Template",
-          "## Instance",
-          "## Constraint",
-          "### Mate",
-          "## Return Value",
-          "## Gotchas",
-          "## Common Errors",
-          "## When to use",
-          "## Working Example (v1)",
-          "### Sub-assembly",
-          "## Related"
+          "# assembly.from"
         ]
       },
       "paramsNotedByName": "`url`, `file`, `data`, `format`",
@@ -390,6 +398,43 @@
       "hasNotes": false,
       "withoutV1": "method v1.assembly.getCircularPattern",
       "lowerCase": "method v1.assembly.getCircularPattern"
+    },
+    "v1.assembly.getCurrentInstance": {
+      "full": {
+        "chars": 1170,
+        "sha": "5013db654033",
+        "headings": [
+          "# v1.assembly.getCurrentInstance",
+          "# Detailed notes",
+          "# assembly.getCurrentInstance",
+          "## Return Value",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "",
+      "hasNotes": true,
+      "withoutV1": "method v1.assembly.getCurrentInstance",
+      "lowerCase": "method v1.assembly.getCurrentInstance"
+    },
+    "v1.assembly.getCurrentProduct": {
+      "full": {
+        "chars": 1527,
+        "sha": "9108ad6d25a3",
+        "headings": [
+          "# v1.assembly.getCurrentProduct",
+          "# Detailed notes",
+          "# assembly.getCurrentProduct",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "",
+      "hasNotes": true,
+      "withoutV1": "method v1.assembly.getCurrentProduct",
+      "lowerCase": "method v1.assembly.getCurrentProduct"
     },
     "v1.assembly.getCylindrical": {
       "full": {
@@ -505,6 +550,25 @@
       "hasNotes": false,
       "withoutV1": "method v1.assembly.getLinearPattern",
       "lowerCase": "method v1.assembly.getLinearPattern"
+    },
+    "v1.assembly.getMetadata": {
+      "full": {
+        "chars": 3191,
+        "sha": "8168ca73fb5f",
+        "headings": [
+          "# v1.assembly.getMetadata",
+          "# Detailed notes",
+          "# assembly.getMetadata",
+          "## Key Parameters",
+          "## Return Value",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`id`",
+      "hasNotes": true,
+      "withoutV1": "method v1.assembly.getMetadata",
+      "lowerCase": "method v1.assembly.getMetadata"
     },
     "v1.assembly.getParallel": {
       "full": {
@@ -656,6 +720,35 @@
       "withoutV1": "method v1.assembly.group",
       "lowerCase": "method v1.assembly.group"
     },
+    "v1.assembly.importDefinition": {
+      "full": {
+        "chars": 11161,
+        "sha": "3f7f397ab388",
+        "headings": [
+          "# v1.assembly.importDefinition",
+          "# Detailed notes",
+          "# assembly.importDefinition",
+          "## Parameters",
+          "## Schema versions",
+          "## Top-level fields",
+          "## Template",
+          "## Instance",
+          "## Constraint",
+          "### Mate",
+          "## Return Value",
+          "## Gotchas",
+          "## Common Errors",
+          "## When to use",
+          "## Working Example (v1)",
+          "### Sub-assembly",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`url`, `file`, `data`, `format`, `asTemplate`, `name`",
+      "hasNotes": true,
+      "withoutV1": "method v1.assembly.importDefinition",
+      "lowerCase": "method v1.assembly.importDefinition"
+    },
     "v1.assembly.instance": {
       "full": {
         "chars": 4330,
@@ -702,8 +795,8 @@
     },
     "v1.assembly.loadProduct": {
       "full": {
-        "chars": 4106,
-        "sha": "e9a359e249e6",
+        "chars": 4275,
+        "sha": "51f0371f1032",
         "headings": [
           "# v1.assembly.loadProduct",
           "# Detailed notes",
@@ -1175,15 +1268,296 @@
       "withoutV1": "method v1.assembly.updateSpherical",
       "lowerCase": "method v1.assembly.updateSpherical"
     },
+    "v1.brep.getAdjacentFaces": {
+      "full": {
+        "chars": 1168,
+        "sha": "b7bc8305b7ca",
+        "headings": [
+          "# v1.brep.getAdjacentFaces",
+          "# Detailed notes",
+          "# brep.getAdjacentFaces",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getAdjacentFaces",
+      "lowerCase": "method v1.brep.getAdjacentFaces"
+    },
+    "v1.brep.getEdges": {
+      "full": {
+        "chars": 1249,
+        "sha": "5edd30040b99",
+        "headings": [
+          "# v1.brep.getEdges",
+          "# Detailed notes",
+          "# brep.getEdges",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getEdges",
+      "lowerCase": "method v1.brep.getEdges"
+    },
+    "v1.brep.getEdgesOfFace": {
+      "full": {
+        "chars": 1055,
+        "sha": "51945cee8fd8",
+        "headings": [
+          "# v1.brep.getEdgesOfFace",
+          "# Detailed notes",
+          "# brep.getEdgesOfFace",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getEdgesOfFace",
+      "lowerCase": "method v1.brep.getEdgesOfFace"
+    },
+    "v1.brep.getEdgesOfVertex": {
+      "full": {
+        "chars": 1087,
+        "sha": "c68e50764247",
+        "headings": [
+          "# v1.brep.getEdgesOfVertex",
+          "# Detailed notes",
+          "# brep.getEdgesOfVertex",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getEdgesOfVertex",
+      "lowerCase": "method v1.brep.getEdgesOfVertex"
+    },
+    "v1.brep.getElementInfo": {
+      "full": {
+        "chars": 1125,
+        "sha": "72041ba4e56c",
+        "headings": [
+          "# v1.brep.getElementInfo",
+          "# Detailed notes",
+          "# brep.getElementInfo",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getElementInfo",
+      "lowerCase": "method v1.brep.getElementInfo"
+    },
+    "v1.brep.getElementType": {
+      "full": {
+        "chars": 1213,
+        "sha": "c919a2444da3",
+        "headings": [
+          "# v1.brep.getElementType",
+          "# Detailed notes",
+          "# brep.getElementType",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getElementType",
+      "lowerCase": "method v1.brep.getElementType"
+    },
+    "v1.brep.getFaces": {
+      "full": {
+        "chars": 1210,
+        "sha": "9782ce61dd37",
+        "headings": [
+          "# v1.brep.getFaces",
+          "# Detailed notes",
+          "# brep.getFaces",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getFaces",
+      "lowerCase": "method v1.brep.getFaces"
+    },
+    "v1.brep.getFacesOfEdge": {
+      "full": {
+        "chars": 1008,
+        "sha": "970605264b1e",
+        "headings": [
+          "# v1.brep.getFacesOfEdge",
+          "# Detailed notes",
+          "# brep.getFacesOfEdge",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getFacesOfEdge",
+      "lowerCase": "method v1.brep.getFacesOfEdge"
+    },
+    "v1.brep.getFacesOfVertex": {
+      "full": {
+        "chars": 965,
+        "sha": "18a1c31fb354",
+        "headings": [
+          "# v1.brep.getFacesOfVertex",
+          "# Detailed notes",
+          "# brep.getFacesOfVertex",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getFacesOfVertex",
+      "lowerCase": "method v1.brep.getFacesOfVertex"
+    },
+    "v1.brep.getLoopsOfFace": {
+      "full": {
+        "chars": 1387,
+        "sha": "7d4202d9d790",
+        "headings": [
+          "# v1.brep.getLoopsOfFace",
+          "# Detailed notes",
+          "# brep.getLoopsOfFace",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getLoopsOfFace",
+      "lowerCase": "method v1.brep.getLoopsOfFace"
+    },
+    "v1.brep.getTangentContinuation": {
+      "full": {
+        "chars": 2175,
+        "sha": "53fd407b9520",
+        "headings": [
+          "# v1.brep.getTangentContinuation",
+          "# Detailed notes",
+          "# brep.getTangentContinuation",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `angleTolerance`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getTangentContinuation",
+      "lowerCase": "method v1.brep.getTangentContinuation"
+    },
+    "v1.brep.getVertices": {
+      "full": {
+        "chars": 1055,
+        "sha": "ba89e0545482",
+        "headings": [
+          "# v1.brep.getVertices",
+          "# Detailed notes",
+          "# brep.getVertices",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getVertices",
+      "lowerCase": "method v1.brep.getVertices"
+    },
+    "v1.brep.getVerticesOfEdge": {
+      "full": {
+        "chars": 925,
+        "sha": "fece3f6971a5",
+        "headings": [
+          "# v1.brep.getVerticesOfEdge",
+          "# Detailed notes",
+          "# brep.getVerticesOfEdge",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getVerticesOfEdge",
+      "lowerCase": "method v1.brep.getVerticesOfEdge"
+    },
+    "v1.brep.getVerticesOfFace": {
+      "full": {
+        "chars": 991,
+        "sha": "1512b563dcb7",
+        "headings": [
+          "# v1.brep.getVerticesOfFace",
+          "# Detailed notes",
+          "# brep.getVerticesOfFace",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`ids`, `getInfo`",
+      "hasNotes": true,
+      "withoutV1": "method v1.brep.getVerticesOfFace",
+      "lowerCase": "method v1.brep.getVerticesOfFace"
+    },
     "v1.common.batch": {
       "full": {
-        "chars": 2376,
-        "sha": "1af1910539f7",
+        "chars": 5079,
+        "sha": "64deacf6f087",
         "headings": [
           "# v1.common.batch",
           "# Detailed notes",
           "# common.batch",
           "## Key Parameters",
+          "## References to earlier results",
           "## Return Value",
           "## Gotchas",
           "## Common Errors",
@@ -1191,7 +1565,7 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`jobs`, `jobs[].api`, `jobs[].param`",
+      "paramsNotedByName": "`jobs`, `jobs[].api`, `jobs[].param`, `jobs[].resultName`, `stopOnError`",
       "hasNotes": true,
       "withoutV1": "method v1.common.batch",
       "lowerCase": "method v1.common.batch"
@@ -1301,8 +1675,8 @@
     },
     "v1.common.getDatabaseSettings": {
       "full": {
-        "chars": 3818,
-        "sha": "9736c2c80bf8",
+        "chars": 4299,
+        "sha": "e92b6634800e",
         "headings": [
           "# v1.common.getDatabaseSettings",
           "# Detailed notes",
@@ -1339,6 +1713,24 @@
       "hasNotes": true,
       "withoutV1": "method v1.common.getFacetingParameters",
       "lowerCase": "method v1.common.getFacetingParameters"
+    },
+    "v1.common.getPlan": {
+      "full": {
+        "chars": 1240,
+        "sha": "f0fb9651d961",
+        "headings": [
+          "# v1.common.getPlan",
+          "# Detailed notes",
+          "# common.getPlan",
+          "## Return Value",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "",
+      "hasNotes": true,
+      "withoutV1": "method v1.common.getPlan",
+      "lowerCase": "method v1.common.getPlan"
     },
     "v1.common.getUserData": {
       "full": {
@@ -1384,8 +1776,8 @@
     },
     "v1.common.load": {
       "full": {
-        "chars": 4759,
-        "sha": "e59f4ea19337",
+        "chars": 5422,
+        "sha": "cdd6c1c78714",
         "headings": [
           "# v1.common.load",
           "# Detailed notes",
@@ -1404,6 +1796,26 @@
       "hasNotes": true,
       "withoutV1": "method v1.common.load",
       "lowerCase": "method v1.common.load"
+    },
+    "v1.common.migrateReferencing": {
+      "full": {
+        "chars": 2805,
+        "sha": "308f826c2a43",
+        "headings": [
+          "# v1.common.migrateReferencing",
+          "# Detailed notes",
+          "# common.migrateReferencing",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`version`",
+      "hasNotes": true,
+      "withoutV1": "method v1.common.migrateReferencing",
+      "lowerCase": "method v1.common.migrateReferencing"
     },
     "v1.common.recalc": {
       "full": {
@@ -1476,8 +1888,8 @@
     },
     "v1.common.save": {
       "full": {
-        "chars": 6740,
-        "sha": "7ec09f9b4726",
+        "chars": 7419,
+        "sha": "b05b95cff8b6",
         "headings": [
           "# v1.common.save",
           "# Detailed notes",
@@ -1521,8 +1933,8 @@
     },
     "v1.common.setDatabaseSettings": {
       "full": {
-        "chars": 5126,
-        "sha": "2cff3839c2d4",
+        "chars": 5488,
+        "sha": "4a4f08606346",
         "headings": [
           "# v1.common.setDatabaseSettings",
           "# Detailed notes",
@@ -1538,7 +1950,7 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`isGraphicEnabled`, `isCCGraphicEnabled`, `isInvisibleGraphicEnabled`, `isSketchGraphicEnabled`, `facetingParamsMode`, `chordHeightTol`, `angleTol`, `doCurveTessellation`",
+      "paramsNotedByName": "`isGraphicEnabled`, `isCCGraphicEnabled`, `isInvisibleGraphicEnabled`, `isSketchGraphicEnabled`, `facetingParamsMode`, `chordHeightTol`, `angleTol`, `doCurveTessellation`, `referencingVersion`",
       "hasNotes": true,
       "withoutV1": "method v1.common.setDatabaseSettings",
       "lowerCase": "method v1.common.setDatabaseSettings"
@@ -1699,8 +2111,8 @@
     },
     "v1.curve.arcByCenter": {
       "full": {
-        "chars": 4394,
-        "sha": "701de7c16956",
+        "chars": 5379,
+        "sha": "ef90a7848769",
         "headings": [
           "# v1.curve.arcByCenter",
           "# Detailed notes",
@@ -1714,7 +2126,7 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`id`, `startPos`, `endPos`, `centerPos`, `isClockwise`",
+      "paramsNotedByName": "`id`, `startPos`, `endPos`, `centerPos`, `normal`, `isClockwise`",
       "hasNotes": true,
       "withoutV1": "method v1.curve.arcByCenter",
       "lowerCase": "method v1.curve.arcByCenter"
@@ -1855,13 +2267,13 @@
     },
     "v1.curve.interpolationCurve": {
       "full": {
-        "chars": 2942,
-        "sha": "ec5c8abcb19e",
+        "chars": 3963,
+        "sha": "09f4aa897ea3",
         "headings": [
           "# v1.curve.interpolationCurve",
           "# Detailed notes",
           "# curve.interpolationCurve",
-          "## Key Parameters (only these two)",
+          "## Key Parameters",
           "## Return Value",
           "## Gotchas",
           "## Interpolation vs Bezier",
@@ -1870,7 +2282,7 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`id`, `points`",
+      "paramsNotedByName": "`id`, `points`, `degree`",
       "hasNotes": true,
       "withoutV1": "method v1.curve.interpolationCurve",
       "lowerCase": "method v1.curve.interpolationCurve"
@@ -1912,8 +2324,8 @@
     },
     "v1.curve.polyline2d": {
       "full": {
-        "chars": 4799,
-        "sha": "08539ab38cd7",
+        "chars": 5096,
+        "sha": "ade6caed2ca0",
         "headings": [
           "# v1.curve.polyline2d",
           "# Detailed notes",
@@ -2309,8 +2721,8 @@
     },
     "v1.part.calculateMassProperties": {
       "full": {
-        "chars": 4688,
-        "sha": "cf1c8efc0ac7",
+        "chars": 6311,
+        "sha": "58872c3970cb",
         "headings": [
           "# v1.part.calculateMassProperties",
           "# Detailed notes",
@@ -2332,13 +2744,14 @@
     },
     "v1.part.chamfer": {
       "full": {
-        "chars": 5312,
-        "sha": "07a35ccf069a",
+        "chars": 6954,
+        "sha": "ecb647e46559",
         "headings": [
           "# v1.part.chamfer",
           "# Detailed notes",
           "# part.chamfer",
           "## Key Parameters",
+          "## Faces and tangent chains",
           "## Return Value",
           "## Gotchas",
           "## updateChamfer",
@@ -2346,15 +2759,15 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`id`, `name`, `references`, `type`, `distance1`, `distance2`, `angle`",
+      "paramsNotedByName": "`id`, `name`, `references`, `type`, `distance1`, `distance2`, `angle`, `tangentPropagation`",
       "hasNotes": true,
       "withoutV1": "method v1.part.chamfer",
       "lowerCase": "method v1.part.chamfer"
     },
     "v1.part.circularPattern": {
       "full": {
-        "chars": 5192,
-        "sha": "8f6bd268164f",
+        "chars": 5352,
+        "sha": "bd0b8a45ee8a",
         "headings": [
           "# v1.part.circularPattern",
           "# Detailed notes",
@@ -2429,6 +2842,26 @@
       "hasNotes": true,
       "withoutV1": "method v1.part.cone",
       "lowerCase": "method v1.part.cone"
+    },
+    "v1.part.convertToTemplate": {
+      "full": {
+        "chars": 2147,
+        "sha": "d64e54d6dd9b",
+        "headings": [
+          "# v1.part.convertToTemplate",
+          "# Detailed notes",
+          "# part.convertToTemplate",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`id`, `assemblyName`, `assemblyIdent`, `partIdent`",
+      "hasNotes": true,
+      "withoutV1": "method v1.part.convertToTemplate",
+      "lowerCase": "method v1.part.convertToTemplate"
     },
     "v1.part.create": {
       "full": {
@@ -2592,8 +3025,8 @@
     },
     "v1.part.expression": {
       "full": {
-        "chars": 7204,
-        "sha": "dae53e02b461",
+        "chars": 7254,
+        "sha": "5b0bcf0600f8",
         "headings": [
           "# v1.part.expression",
           "# Detailed notes",
@@ -2616,8 +3049,8 @@
     },
     "v1.part.extrusion": {
       "full": {
-        "chars": 8688,
-        "sha": "fe1af38a87bc",
+        "chars": 10764,
+        "sha": "525cb9e25702",
         "headings": [
           "# v1.part.extrusion",
           "# Detailed notes",
@@ -2625,6 +3058,7 @@
           "## Prerequisites",
           "## Key Parameters",
           "## Type Behavior",
+          "## Boolean in one step (`boolean`)",
           "## Return Value",
           "## Profiles with holes (multi-loop)",
           "## Gotchas",
@@ -2633,20 +3067,21 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`id`, `name`, `references`, `type`, `limit1`, `limit2`, `taperAngle`, `direction`, `capEnds`",
+      "paramsNotedByName": "`id`, `name`, `references`, `type`, `limit1`, `limit2`, `taperAngle`, `direction`, `capEnds`, `boolean`, `boolean.targets`, `boolean.targets[].id`, `boolean.type`",
       "hasNotes": true,
       "withoutV1": "method v1.part.extrusion",
       "lowerCase": "method v1.part.extrusion"
     },
     "v1.part.fillet": {
       "full": {
-        "chars": 4126,
-        "sha": "30cd5ae0449e",
+        "chars": 5816,
+        "sha": "dbdc6bf60af5",
         "headings": [
           "# v1.part.fillet",
           "# Detailed notes",
           "# part.fillet",
           "## Key Parameters",
+          "## Faces and tangent chains",
           "## Return Value",
           "## Gotchas",
           "## Common Errors",
@@ -2655,7 +3090,7 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`id`, `name`, `references`, `radius`",
+      "paramsNotedByName": "`id`, `name`, `references`, `radius`, `tangentPropagation`",
       "hasNotes": true,
       "withoutV1": "method v1.part.fillet",
       "lowerCase": "method v1.part.fillet"
@@ -2705,10 +3140,28 @@
       "withoutV1": "method v1.part.getBrepGeometryIndex",
       "lowerCase": "method v1.part.getBrepGeometryIndex"
     },
+    "v1.part.getCurrentProduct": {
+      "full": {
+        "chars": 1161,
+        "sha": "f2153858ba57",
+        "headings": [
+          "# v1.part.getCurrentProduct",
+          "# Detailed notes",
+          "# part.getCurrentProduct",
+          "## Return Value",
+          "## Use",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "",
+      "hasNotes": true,
+      "withoutV1": "method v1.part.getCurrentProduct",
+      "lowerCase": "method v1.part.getCurrentProduct"
+    },
     "v1.part.getExpression": {
       "full": {
-        "chars": 2509,
-        "sha": "199d6b26277d",
+        "chars": 2936,
+        "sha": "39b8f0f6981c",
         "headings": [
           "# v1.part.getExpression",
           "# Detailed notes",
@@ -2799,6 +3252,25 @@
       "withoutV1": "method v1.part.getGeometryPositions",
       "lowerCase": "method v1.part.getGeometryPositions"
     },
+    "v1.part.getMetadata": {
+      "full": {
+        "chars": 2722,
+        "sha": "d144f60a6cb2",
+        "headings": [
+          "# v1.part.getMetadata",
+          "# Detailed notes",
+          "# part.getMetadata",
+          "## Key Parameters",
+          "## Return Value",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`id`",
+      "hasNotes": true,
+      "withoutV1": "method v1.part.getMetadata",
+      "lowerCase": "method v1.part.getMetadata"
+    },
     "v1.part.getSketch": {
       "full": {
         "chars": 2219,
@@ -2888,8 +3360,8 @@
     },
     "v1.part.linearPattern": {
       "full": {
-        "chars": 3699,
-        "sha": "2110446561b9",
+        "chars": 3957,
+        "sha": "a525e22bbc26",
         "headings": [
           "# v1.part.linearPattern",
           "# Detailed notes",
@@ -2927,6 +3399,27 @@
       "hasNotes": true,
       "withoutV1": "method v1.part.linkWithExpression",
       "lowerCase": "method v1.part.linkWithExpression"
+    },
+    "v1.part.loadImportedSolids": {
+      "full": {
+        "chars": 4117,
+        "sha": "d43f8168b89e",
+        "headings": [
+          "# v1.part.loadImportedSolids",
+          "# Detailed notes",
+          "# part.loadImportedSolids",
+          "## Prerequisites",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`id`, `url`, `file`, `data`, `streamKey`, `format`, `rebuild`",
+      "hasNotes": true,
+      "withoutV1": "method v1.part.loadImportedSolids",
+      "lowerCase": "method v1.part.loadImportedSolids"
     },
     "v1.part.mirror": {
       "full": {
@@ -3033,8 +3526,8 @@
     },
     "v1.part.revolve": {
       "full": {
-        "chars": 5016,
-        "sha": "a6964a2100dd",
+        "chars": 6973,
+        "sha": "23a07979b8f9",
         "headings": [
           "# v1.part.revolve",
           "# Detailed notes",
@@ -3042,6 +3535,7 @@
           "## Prerequisites",
           "## Key Parameters",
           "## Angle Behavior",
+          "## Boolean in one step (`boolean`)",
           "## Return Value",
           "## Gotchas",
           "## Common Errors",
@@ -3049,7 +3543,7 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`id`, `name`, `references`, `axisIds`, `startAngle`, `endAngle`, `inverted`",
+      "paramsNotedByName": "`id`, `name`, `references`, `axisIds`, `startAngle`, `endAngle`, `inverted`, `boolean`, `boolean.targets`, `boolean.targets[].id`, `boolean.type`",
       "hasNotes": true,
       "withoutV1": "method v1.part.revolve",
       "lowerCase": "method v1.part.revolve"
@@ -3313,8 +3807,8 @@
     },
     "v1.part.updateChamfer": {
       "full": {
-        "chars": 659,
-        "sha": "b55312b2af72",
+        "chars": 819,
+        "sha": "b9fac13b7232",
         "headings": [
           "# v1.part.updateChamfer"
         ]
@@ -3432,8 +3926,8 @@
     },
     "v1.part.updateExtrusion": {
       "full": {
-        "chars": 4394,
-        "sha": "9a48559f7d78",
+        "chars": 5627,
+        "sha": "75646e7f71fd",
         "headings": [
           "# v1.part.updateExtrusion",
           "# Detailed notes",
@@ -3447,15 +3941,15 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`id`, `name`, `references`, `type`, `limit1`, `limit2`, `taperAngle`, `direction`, `capEnds`",
+      "paramsNotedByName": "`id`, `name`, `references`, `type`, `limit1`, `limit2`, `taperAngle`, `direction`, `capEnds`, `boolean`, `boolean.targets[].id`, `boolean.type`",
       "hasNotes": true,
       "withoutV1": "method v1.part.updateExtrusion",
       "lowerCase": "method v1.part.updateExtrusion"
     },
     "v1.part.updateFillet": {
       "full": {
-        "chars": 458,
-        "sha": "18e98ccf7c9c",
+        "chars": 618,
+        "sha": "d0356c69403c",
         "headings": [
           "# v1.part.updateFillet"
         ]
@@ -3528,8 +4022,8 @@
     },
     "v1.part.updateRevolve": {
       "full": {
-        "chars": 3808,
-        "sha": "a6e74d110bc7",
+        "chars": 5227,
+        "sha": "6619d6968a40",
         "headings": [
           "# v1.part.updateRevolve",
           "# Detailed notes",
@@ -3542,7 +4036,7 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`id`, `name`, `references`, `axisIds`, `startAngle`, `endAngle`, `inverted`",
+      "paramsNotedByName": "`id`, `name`, `references`, `axisIds`, `startAngle`, `endAngle`, `inverted`, `boolean`, `boolean.targets[].id`",
       "hasNotes": true,
       "withoutV1": "method v1.part.updateRevolve",
       "lowerCase": "method v1.part.updateRevolve"
@@ -3899,6 +4393,27 @@
       "withoutV1": "method v1.sketch.arcByCenter",
       "lowerCase": "method v1.sketch.arcByCenter"
     },
+    "v1.sketch.bezier": {
+      "full": {
+        "chars": 2864,
+        "sha": "bd0d31eca0a7",
+        "headings": [
+          "# v1.sketch.bezier",
+          "# Detailed notes",
+          "# sketch.bezier",
+          "## Prerequisites",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`id`, `points`, `isConstruction`, `genFixation`, `genIncidence`, `genTangency`",
+      "hasNotes": true,
+      "withoutV1": "method v1.sketch.bezier",
+      "lowerCase": "method v1.sketch.bezier"
+    },
     "v1.sketch.changeReferenceGeometry": {
       "full": {
         "chars": 1852,
@@ -3964,8 +4479,8 @@
     },
     "v1.sketch.constraint": {
       "full": {
-        "chars": 9292,
-        "sha": "6790af8dfd1b",
+        "chars": 10213,
+        "sha": "c75b728d2cc3",
         "headings": [
           "# v1.sketch.constraint",
           "# Detailed notes",
@@ -4095,8 +4610,8 @@
     },
     "v1.sketch.dimension": {
       "full": {
-        "chars": 9199,
-        "sha": "ed7c68eb9c40",
+        "chars": 9332,
+        "sha": "9db861fe8831",
         "headings": [
           "# v1.sketch.dimension",
           "# Detailed notes",
@@ -4160,8 +4675,8 @@
     },
     "v1.sketch.geometry": {
       "full": {
-        "chars": 4883,
-        "sha": "c505d98a7d15",
+        "chars": 5676,
+        "sha": "66b7ec462e12",
         "headings": [
           "# v1.sketch.geometry",
           "# Detailed notes",
@@ -4174,7 +4689,7 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`id`, `points`, `lines`, `lines[].isConstruction`, `arcsBy3Points`, `arcsBy3Points[].midPos`, `arcsBy3Points[].isConstruction`, `arcsByCenter`, `arcsByCenter[].isClockwise`, `arcsByCenter[].isConstruction`, `circles`, `circles[].isConstruction`, `genFixation`, `genIncidence`, `genTangency`, `genVertAndHoriz`",
+      "paramsNotedByName": "`id`, `points`, `lines`, `lines[].isConstruction`, `arcsBy3Points`, `arcsBy3Points[].midPos`, `arcsBy3Points[].isConstruction`, `arcsByCenter`, `arcsByCenter[].isClockwise`, `arcsByCenter[].isConstruction`, `circles`, `circles[].isConstruction`, `splines`, `splines[].points`, `splines[].knots`, `splines[].isConstruction`, `interpolationSplines`, `interpolationSplines[].points`, `interpolationSplines[].isConstruction`, `beziers`, `beziers[].points`, `beziers[].isConstruction`, `genFixation`, `genIncidence`, `genTangency`, `genVertAndHoriz`",
       "hasNotes": true,
       "withoutV1": "method v1.sketch.geometry",
       "lowerCase": "method v1.sketch.geometry"
@@ -4203,8 +4718,8 @@
     },
     "v1.sketch.getGeometry": {
       "full": {
-        "chars": 2596,
-        "sha": "96f0b027948f",
+        "chars": 2764,
+        "sha": "df44fe45b15c",
         "headings": [
           "# v1.sketch.getGeometry",
           "# Detailed notes",
@@ -4266,8 +4781,8 @@
     },
     "v1.sketch.getObjectsLists": {
       "full": {
-        "chars": 8052,
-        "sha": "dd1adc7bb0e6",
+        "chars": 8265,
+        "sha": "810882ae4a80",
         "headings": [
           "# v1.sketch.getObjectsLists",
           "# Detailed notes",
@@ -4349,8 +4864,8 @@
     },
     "v1.sketch.getTopologyInfo": {
       "full": {
-        "chars": 7622,
-        "sha": "7a8b5b20b1fc",
+        "chars": 7923,
+        "sha": "ac09c2a0b23c",
         "headings": [
           "# v1.sketch.getTopologyInfo",
           "# Detailed notes",
@@ -4367,6 +4882,27 @@
       "hasNotes": true,
       "withoutV1": "method v1.sketch.getTopologyInfo",
       "lowerCase": "method v1.sketch.getTopologyInfo"
+    },
+    "v1.sketch.interpolationSpline": {
+      "full": {
+        "chars": 4405,
+        "sha": "1069a023f053",
+        "headings": [
+          "# v1.sketch.interpolationSpline",
+          "# Detailed notes",
+          "# sketch.interpolationSpline",
+          "## Prerequisites",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`id`, `points`, `isConstruction`, `genFixation`, `genIncidence`, `genTangency`",
+      "hasNotes": true,
+      "withoutV1": "method v1.sketch.interpolationSpline",
+      "lowerCase": "method v1.sketch.interpolationSpline"
     },
     "v1.sketch.line": {
       "full": {
@@ -4669,6 +5205,27 @@
       "withoutV1": "method v1.sketch.sketchRegion",
       "lowerCase": "method v1.sketch.sketchRegion"
     },
+    "v1.sketch.spline": {
+      "full": {
+        "chars": 4301,
+        "sha": "f0c94f6db76b",
+        "headings": [
+          "# v1.sketch.spline",
+          "# Detailed notes",
+          "# sketch.spline",
+          "## Prerequisites",
+          "## Key Parameters",
+          "## Return Value",
+          "## Gotchas",
+          "## Working Example",
+          "## Related"
+        ]
+      },
+      "paramsNotedByName": "`id`, `points`, `knots`, `weights`, `degree`, `isConstruction`, `genFixation`, `genIncidence`, `genTangency`",
+      "hasNotes": true,
+      "withoutV1": "method v1.sketch.spline",
+      "lowerCase": "method v1.sketch.spline"
+    },
     "v1.sketch.splitAllCurves": {
       "full": {
         "chars": 2645,
@@ -4871,8 +5428,8 @@
     },
     "v1.sketch.updateGeometry": {
       "full": {
-        "chars": 4344,
-        "sha": "6c284fbe43d5",
+        "chars": 5444,
+        "sha": "327d53e34876",
         "headings": [
           "# v1.sketch.updateGeometry",
           "# Detailed notes",
@@ -4885,7 +5442,7 @@
           "## Related"
         ]
       },
-      "paramsNotedByName": "`id`, `points`, `points[].id`, `lines`, `lines[].id`, `lines[].isConstruction`, `arcsBy3Points`, `arcsBy3Points[].id`, `arcsBy3Points[].isConstruction`, `arcsByCenter`, `arcsByCenter[].id`, `arcsByCenter[].isConstruction`, `circles`, `circles[].id`, `circles[].isConstruction`",
+      "paramsNotedByName": "`id`, `points`, `points[].id`, `lines`, `lines[].id`, `lines[].isConstruction`, `arcsBy3Points`, `arcsBy3Points[].id`, `arcsBy3Points[].isConstruction`, `arcsByCenter`, `arcsByCenter[].id`, `arcsByCenter[].isConstruction`, `circles`, `circles[].id`, `circles[].isConstruction`, `splines`, `splines[].id`, `splines[].points`, `splines[].knots`, `splines[].isConstruction`, `interpolationSplines`, `interpolationSplines[].id`, `interpolationSplines[].points`, `interpolationSplines[].isConstruction`, `beziers`, `beziers[].id`, `beziers[].points`, `beziers[].isConstruction`",
       "hasNotes": true,
       "withoutV1": "method v1.sketch.updateGeometry",
       "lowerCase": "method v1.sketch.updateGeometry"
@@ -5380,6 +5937,7 @@
     "arcByCenterRadAngle": "method v1.curve.arcByCenterRadAngle",
     "assemblyTemplate": "method v1.assembly.assemblyTemplate",
     "batch": "method v1.common.batch",
+    "bezier": "method v1.sketch.bezier",
     "bezierCurve": "method v1.curve.bezierCurve",
     "boolean": "method v1.part.boolean",
     "box": "error: \"box\" is ambiguous: v1.part.box, v1.solid.box. Use the full name.",
@@ -5396,7 +5954,7 @@
     "compositeCurve": "method v1.part.compositeCurve",
     "cone": "error: \"cone\" is ambiguous: v1.part.cone, v1.solid.cone. Use the full name.",
     "constraint": "method v1.sketch.constraint",
-    "convertToTemplate": "method v1.assembly.convertToTemplate",
+    "convertToTemplate": "error: \"convertToTemplate\" is ambiguous: v1.assembly.convertToTemplate, v1.part.convertToTemplate. Use the full name.",
     "copy": "method v1.solid.copy",
     "copyFrom": "method v1.sketch.copyFrom",
     "copyGeometry": "method v1.sketch.copyGeometry",
@@ -5421,6 +5979,7 @@
     "entityInjection": "method v1.part.entityInjection",
     "evaluateExpression": "method v1.common.evaluateExpression",
     "exportDXF": "method v1.drawing2d.exportDXF",
+    "exportDefinition": "method v1.assembly.exportDefinition",
     "exportNode": "method v1.assembly.exportNode",
     "exportSVG": "method v1.drawing2d.exportSVG",
     "expression": "method v1.part.expression",
@@ -5433,6 +5992,7 @@
     "gear": "method v1.assembly.gear",
     "generateAutoConstraints": "method v1.sketch.generateAutoConstraints",
     "geometry": "method v1.sketch.geometry",
+    "getAdjacentFaces": "method v1.brep.getAdjacentFaces",
     "getAppVersion": "method v1.common.getAppVersion",
     "getAssemblyTemplate": "method v1.assembly.getAssemblyTemplate",
     "getBoundaryBoxFromView": "method v1.drawing2d.getBoundaryBoxFromView",
@@ -5440,10 +6000,20 @@
     "getBrepGeometryIndex": "method v1.part.getBrepGeometryIndex",
     "getCircularPattern": "method v1.assembly.getCircularPattern",
     "getClassFileVersion": "method v1.common.getClassFileVersion",
+    "getCurrentInstance": "method v1.assembly.getCurrentInstance",
+    "getCurrentProduct": "error: \"getCurrentProduct\" is ambiguous: v1.assembly.getCurrentProduct, v1.part.getCurrentProduct. Use the full name.",
     "getCylindrical": "method v1.assembly.getCylindrical",
     "getDatabaseSettings": "method v1.common.getDatabaseSettings",
     "getDiagnosticsInfo": "method v1.sketch.getDiagnosticsInfo",
+    "getEdges": "method v1.brep.getEdges",
+    "getEdgesOfFace": "method v1.brep.getEdgesOfFace",
+    "getEdgesOfVertex": "method v1.brep.getEdgesOfVertex",
+    "getElementInfo": "method v1.brep.getElementInfo",
+    "getElementType": "method v1.brep.getElementType",
     "getExpression": "method v1.part.getExpression",
+    "getFaces": "method v1.brep.getFaces",
+    "getFacesOfEdge": "method v1.brep.getFacesOfEdge",
+    "getFacesOfVertex": "method v1.brep.getFacesOfVertex",
     "getFacetingParameters": "method v1.common.getFacetingParameters",
     "getFastened": "method v1.assembly.getFastened",
     "getFastenedOrigin": "method v1.assembly.getFastenedOrigin",
@@ -5456,10 +6026,13 @@
     "getGroup": "method v1.assembly.getGroup",
     "getInstance": "method v1.assembly.getInstance",
     "getLinearPattern": "method v1.assembly.getLinearPattern",
+    "getLoopsOfFace": "method v1.brep.getLoopsOfFace",
+    "getMetadata": "error: \"getMetadata\" is ambiguous: v1.assembly.getMetadata, v1.part.getMetadata. Use the full name.",
     "getObjectInfo": "method v1.sketch.getObjectInfo",
     "getObjectsLists": "method v1.sketch.getObjectsLists",
     "getParallel": "method v1.assembly.getParallel",
     "getPartTemplate": "method v1.assembly.getPartTemplate",
+    "getPlan": "method v1.common.getPlan",
     "getPlanar": "method v1.assembly.getPlanar",
     "getPoints": "method v1.sketch.getPoints",
     "getPositions": "method v1.sketch.getPositions",
@@ -5469,14 +6042,20 @@
     "getSketchRegion": "error: \"getSketchRegion\" is ambiguous: v1.part.getSketchRegion, v1.sketch.getSketchRegion. Use the full name.",
     "getSlider": "method v1.assembly.getSlider",
     "getSpherical": "method v1.assembly.getSpherical",
+    "getTangentContinuation": "method v1.brep.getTangentContinuation",
     "getTopologyInfo": "method v1.sketch.getTopologyInfo",
     "getUserData": "method v1.common.getUserData",
     "getUserDataKeys": "method v1.common.getUserDataKeys",
+    "getVertices": "method v1.brep.getVertices",
+    "getVerticesOfEdge": "method v1.brep.getVerticesOfEdge",
+    "getVerticesOfFace": "method v1.brep.getVerticesOfFace",
     "getWorkGeometry": "error: \"getWorkGeometry\" is ambiguous: v1.assembly.getWorkGeometry, v1.part.getWorkGeometry. Use the full name.",
     "group": "method v1.assembly.group",
+    "importDefinition": "method v1.assembly.importDefinition",
     "importFeature": "method v1.part.importFeature",
     "instance": "method v1.assembly.instance",
     "interpolationCurve": "method v1.curve.interpolationCurve",
+    "interpolationSpline": "method v1.sketch.interpolationSpline",
     "intersection": "method v1.solid.intersection",
     "intersection2d": "method v1.curve.intersection2d",
     "isDXFAvailable": "method v1.drawing2d.isDXFAvailable",
@@ -5486,8 +6065,10 @@
     "linkWithExpression": "method v1.part.linkWithExpression",
     "load": "method v1.common.load",
     "loadFrom": "method v1.sketch.loadFrom",
+    "loadImportedSolids": "method v1.part.loadImportedSolids",
     "loadProduct": "method v1.assembly.loadProduct",
     "merge": "method v1.solid.merge",
+    "migrateReferencing": "method v1.common.migrateReferencing",
     "mirror": "error: \"mirror\" is ambiguous: v1.part.mirror, v1.solid.mirror. Use the full name.",
     "mirrorPattern": "method v1.sketch.mirrorPattern",
     "moveGeometry": "method v1.sketch.moveGeometry",
@@ -5538,6 +6119,7 @@
     "slider": "method v1.assembly.slider",
     "sphere": "error: \"sphere\" is ambiguous: v1.part.sphere, v1.solid.sphere. Use the full name.",
     "spherical": "method v1.assembly.spherical",
+    "spline": "method v1.sketch.spline",
     "splitAllCurves": "method v1.sketch.splitAllCurves",
     "splitCurve": "method v1.sketch.splitCurve",
     "splitCurves": "method v1.sketch.splitCurves",
@@ -5615,6 +6197,7 @@
     "arcByCenterRadAngl": "error: Unknown method or document \"arcByCenterRadAngl\". Did you mean: v1.curve.arcByCenterRadAngle? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "assemblyTemplat": "error: Unknown method or document \"assemblyTemplat\". Did you mean: v1.assembly.assemblyTemplate? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "batc": "error: Unknown method or document \"batc\". Did you mean: v1.common.batch? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "bezie": "error: Unknown method or document \"bezie\". Did you mean: v1.sketch.bezier? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "bezierCurv": "error: Unknown method or document \"bezierCurv\". Did you mean: v1.curve.bezierCurve? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "boolea": "error: Unknown method or document \"boolea\". Did you mean: v1.part.boolean? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "calculateMassPropertie": "error: Unknown method or document \"calculateMassPropertie\". Did you mean: v1.assembly.calculateMassProperties, v1.part.calculateMassProperties? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
@@ -5629,7 +6212,7 @@
     "closeFeatur": "error: Unknown method or document \"closeFeatur\". Did you mean: v1.part.closeFeature? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "compositeCurv": "error: Unknown method or document \"compositeCurv\". Did you mean: v1.part.compositeCurve? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "constrain": "error: Unknown method or document \"constrain\". Did you mean: v1.sketch.constraint? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
-    "convertToTemplat": "error: Unknown method or document \"convertToTemplat\". Did you mean: v1.assembly.convertToTemplate? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "convertToTemplat": "error: Unknown method or document \"convertToTemplat\". Did you mean: v1.assembly.convertToTemplate, v1.part.convertToTemplate? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "copyFro": "error: Unknown method or document \"copyFro\". Did you mean: v1.sketch.copyFrom? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "copyGeometr": "error: Unknown method or document \"copyGeometr\". Did you mean: v1.sketch.copyGeometry? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "creat": "error: Unknown method or document \"creat\". Did you mean: v1.assembly.create, v1.common.clear, v1.part.create, v1.sketch.create? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
@@ -5653,6 +6236,7 @@
     "entityInjectio": "error: Unknown method or document \"entityInjectio\". Did you mean: v1.part.entityInjection? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "evaluateExpressio": "error: Unknown method or document \"evaluateExpressio\". Did you mean: v1.common.evaluateExpression? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "exportDX": "error: Unknown method or document \"exportDX\". Did you mean: v1.drawing2d.exportDXF? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "exportDefinitio": "error: Unknown method or document \"exportDefinitio\". Did you mean: v1.assembly.exportDefinition? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "exportNod": "error: Unknown method or document \"exportNod\". Did you mean: v1.assembly.exportNode? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "exportSV": "error: Unknown method or document \"exportSV\". Did you mean: v1.drawing2d.exportSVG? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "expressio": "error: Unknown method or document \"expressio\". Did you mean: v1.part.expression? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
@@ -5663,6 +6247,7 @@
     "finishMovingUnderConstraint": "error: Unknown method or document \"finishMovingUnderConstraint\". Did you mean: v1.assembly.finishMovingUnderConstraints? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "generateAutoConstraint": "error: Unknown method or document \"generateAutoConstraint\". Did you mean: v1.sketch.generateAutoConstraints? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "geometr": "error: Unknown method or document \"geometr\". Did you mean: v1.sketch.geometry? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getAdjacentFace": "error: Unknown method or document \"getAdjacentFace\". Did you mean: v1.brep.getAdjacentFaces? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getAppVersio": "error: Unknown method or document \"getAppVersio\". Did you mean: v1.common.getAppVersion? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getAssemblyTemplat": "error: Unknown method or document \"getAssemblyTemplat\". Did you mean: v1.assembly.getAssemblyTemplate? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getBoundaryBoxFromVie": "error: Unknown method or document \"getBoundaryBoxFromVie\". Did you mean: v1.drawing2d.getBoundaryBoxFromView? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
@@ -5670,10 +6255,20 @@
     "getBrepGeometryInde": "error: Unknown method or document \"getBrepGeometryInde\". Did you mean: v1.part.getBrepGeometryIndex? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getCircularPatter": "error: Unknown method or document \"getCircularPatter\". Did you mean: v1.assembly.getCircularPattern? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getClassFileVersio": "error: Unknown method or document \"getClassFileVersio\". Did you mean: v1.common.getClassFileVersion? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getCurrentInstanc": "error: Unknown method or document \"getCurrentInstanc\". Did you mean: v1.assembly.getCurrentInstance, v1.assembly.setCurrentInstance? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getCurrentProduc": "error: Unknown method or document \"getCurrentProduc\". Did you mean: v1.assembly.getCurrentProduct, v1.assembly.setCurrentProduct, v1.part.getCurrentProduct? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getCylindrica": "error: Unknown method or document \"getCylindrica\". Did you mean: v1.assembly.getCylindrical? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getDatabaseSetting": "error: Unknown method or document \"getDatabaseSetting\". Did you mean: v1.common.getDatabaseSettings, v1.common.setDatabaseSettings? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getDiagnosticsInf": "error: Unknown method or document \"getDiagnosticsInf\". Did you mean: v1.sketch.getDiagnosticsInfo? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getEdge": "error: Unknown method or document \"getEdge\". Did you mean: v1.brep.getEdges? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getEdgesOfFac": "error: Unknown method or document \"getEdgesOfFac\". Did you mean: v1.brep.getEdgesOfFace? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getEdgesOfVerte": "error: Unknown method or document \"getEdgesOfVerte\". Did you mean: v1.brep.getEdgesOfVertex? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getElementInf": "error: Unknown method or document \"getElementInf\". Did you mean: v1.brep.getElementInfo? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getElementTyp": "error: Unknown method or document \"getElementTyp\". Did you mean: v1.brep.getElementType? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getExpressio": "error: Unknown method or document \"getExpressio\". Did you mean: v1.part.getExpression? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getFace": "error: Unknown method or document \"getFace\". Did you mean: v1.brep.getFaces? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getFacesOfEdg": "error: Unknown method or document \"getFacesOfEdg\". Did you mean: v1.brep.getFacesOfEdge? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getFacesOfVerte": "error: Unknown method or document \"getFacesOfVerte\". Did you mean: v1.brep.getFacesOfVertex? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getFacetingParameter": "error: Unknown method or document \"getFacetingParameter\". Did you mean: v1.common.getFacetingParameters, v1.common.setFacetingParameters? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getFastene": "error: Unknown method or document \"getFastene\". Did you mean: v1.assembly.getFastened? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getFastenedOrigi": "error: Unknown method or document \"getFastenedOrigi\". Did you mean: v1.assembly.getFastenedOrigin? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
@@ -5686,11 +6281,14 @@
     "getGrou": "error: Unknown method or document \"getGrou\". Did you mean: v1.assembly.getGroup? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getInstanc": "error: Unknown method or document \"getInstanc\". Did you mean: v1.assembly.getInstance? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getLinearPatter": "error: Unknown method or document \"getLinearPatter\". Did you mean: v1.assembly.getLinearPattern? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getLoopsOfFac": "error: Unknown method or document \"getLoopsOfFac\". Did you mean: v1.brep.getLoopsOfFace? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getMetadat": "error: Unknown method or document \"getMetadat\". Did you mean: v1.assembly.getMetadata, v1.part.getMetadata? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getObjectInf": "error: Unknown method or document \"getObjectInf\". Did you mean: v1.sketch.getObjectInfo? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getObjectsList": "error: Unknown method or document \"getObjectsList\". Did you mean: v1.sketch.getObjectsLists? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getParalle": "error: Unknown method or document \"getParalle\". Did you mean: v1.assembly.getParallel? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getPartTemplat": "error: Unknown method or document \"getPartTemplat\". Did you mean: v1.assembly.getPartTemplate? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
-    "getPlana": "error: Unknown method or document \"getPlana\". Did you mean: v1.assembly.getPlanar? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getPla": "error: Unknown method or document \"getPla\". Did you mean: v1.common.getPlan? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getPlana": "error: Unknown method or document \"getPlana\". Did you mean: v1.assembly.getPlanar, v1.common.getPlan? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getPoint": "error: Unknown method or document \"getPoint\". Did you mean: v1.sketch.getPoints? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getPosition": "error: Unknown method or document \"getPosition\". Did you mean: v1.sketch.getPositions? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getProduc": "error: Unknown method or document \"getProduc\". Did you mean: v1.assembly.getProduct? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
@@ -5699,14 +6297,20 @@
     "getSketchRegio": "error: Unknown method or document \"getSketchRegio\". Did you mean: v1.part.getSketchRegion, v1.sketch.getSketchRegion? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getSlide": "error: Unknown method or document \"getSlide\". Did you mean: v1.assembly.getSlider? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getSpherica": "error: Unknown method or document \"getSpherica\". Did you mean: v1.assembly.getSpherical? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getTangentContinuatio": "error: Unknown method or document \"getTangentContinuatio\". Did you mean: v1.brep.getTangentContinuation? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getTopologyInf": "error: Unknown method or document \"getTopologyInf\". Did you mean: v1.sketch.getTopologyInfo? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getUserDat": "error: Unknown method or document \"getUserDat\". Did you mean: v1.common.getUserData, v1.common.setUserData? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getUserDataKey": "error: Unknown method or document \"getUserDataKey\". Did you mean: v1.common.getUserDataKeys? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getVertice": "error: Unknown method or document \"getVertice\". Did you mean: v1.brep.getVertices? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getVerticesOfEdg": "error: Unknown method or document \"getVerticesOfEdg\". Did you mean: v1.brep.getVerticesOfEdge? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "getVerticesOfFac": "error: Unknown method or document \"getVerticesOfFac\". Did you mean: v1.brep.getVerticesOfFace? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "getWorkGeometr": "error: Unknown method or document \"getWorkGeometr\". Did you mean: v1.assembly.getWorkGeometry, v1.part.getWorkGeometry? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "grou": "error: Unknown method or document \"grou\". Did you mean: v1.assembly.from, v1.assembly.group? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "importDefinitio": "error: Unknown method or document \"importDefinitio\". Did you mean: v1.assembly.importDefinition? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "importFeatur": "error: Unknown method or document \"importFeatur\". Did you mean: v1.part.importFeature? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "instanc": "error: Unknown method or document \"instanc\". Did you mean: v1.assembly.instance? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "interpolationCurv": "error: Unknown method or document \"interpolationCurv\". Did you mean: v1.curve.interpolationCurve? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "interpolationSplin": "error: Unknown method or document \"interpolationSplin\". Did you mean: v1.sketch.interpolationSpline? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "intersectio": "error: Unknown method or document \"intersectio\". Did you mean: v1.solid.intersection? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "intersection2": "error: Unknown method or document \"intersection2\". Did you mean: v1.curve.intersection2d, v1.solid.intersection? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "isDXFAvailabl": "error: Unknown method or document \"isDXFAvailabl\". Did you mean: v1.drawing2d.isDXFAvailable? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
@@ -5714,8 +6318,10 @@
     "linearPatter": "error: Unknown method or document \"linearPatter\". Did you mean: v1.assembly.linearPattern, v1.part.linearPattern, v1.sketch.linearPattern? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "linkWithExpressio": "error: Unknown method or document \"linkWithExpressio\". Did you mean: v1.part.linkWithExpression? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "loadFro": "error: Unknown method or document \"loadFro\". Did you mean: v1.sketch.loadFrom? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "loadImportedSolid": "error: Unknown method or document \"loadImportedSolid\". Did you mean: v1.part.loadImportedSolids? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "loadProduc": "error: Unknown method or document \"loadProduc\". Did you mean: v1.assembly.loadProduct? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "merg": "error: Unknown method or document \"merg\". Did you mean: v1.solid.merge? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "migrateReferencin": "error: Unknown method or document \"migrateReferencin\". Did you mean: v1.common.migrateReferencing? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "mirro": "error: Unknown method or document \"mirro\". Did you mean: v1.part.mirror, v1.solid.mirror? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "mirrorPatter": "error: Unknown method or document \"mirrorPatter\". Did you mean: v1.sketch.mirrorPattern? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "moveGeometr": "error: Unknown method or document \"moveGeometr\". Did you mean: v1.sketch.moveGeometry? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
@@ -5747,8 +6353,8 @@
     "scaleShap": "error: Unknown method or document \"scaleShap\". Did you mean: v1.curve.scaleShape? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "sectio": "error: Unknown method or document \"sectio\". Did you mean: v1.solid.section? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "setAppearanc": "error: Unknown method or document \"setAppearanc\". Did you mean: v1.common.setAppearance, v1.part.setAppearance? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
-    "setCurrentInstanc": "error: Unknown method or document \"setCurrentInstanc\". Did you mean: v1.assembly.setCurrentInstance? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
-    "setCurrentProduc": "error: Unknown method or document \"setCurrentProduc\". Did you mean: v1.assembly.setCurrentProduct? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "setCurrentInstanc": "error: Unknown method or document \"setCurrentInstanc\". Did you mean: v1.assembly.getCurrentInstance, v1.assembly.setCurrentInstance? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "setCurrentProduc": "error: Unknown method or document \"setCurrentProduc\". Did you mean: v1.assembly.getCurrentProduct, v1.assembly.setCurrentProduct, v1.part.getCurrentProduct? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "setDatabaseSetting": "error: Unknown method or document \"setDatabaseSetting\". Did you mean: v1.common.getDatabaseSettings, v1.common.setDatabaseSettings? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "setFacetingParameter": "error: Unknown method or document \"setFacetingParameter\". Did you mean: v1.common.getFacetingParameters, v1.common.setFacetingParameters? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "setIden": "error: Unknown method or document \"setIden\". Did you mean: v1.assembly.setIdent? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
@@ -5762,9 +6368,10 @@
     "sketchRegio": "error: Unknown method or document \"sketchRegio\". Did you mean: v1.sketch.sketchRegion? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "slic": "error: Unknown method or document \"slic\". Did you mean: v1.part.slice, v1.solid.slice? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "sliceByShee": "error: Unknown method or document \"sliceByShee\". Did you mean: v1.part.sliceBySheet? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
-    "slide": "error: Unknown method or document \"slide\". Did you mean: v1.assembly.slider, v1.curve.line, v1.part.slice, v1.sketch.line, v1.solid.slice? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "slide": "error: Unknown method or document \"slide\". Did you mean: v1.assembly.slider, v1.curve.line, v1.part.slice, v1.sketch.line, v1.sketch.spline? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "spher": "error: Unknown method or document \"spher\". Did you mean: v1.part.sphere, v1.solid.sphere? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "spherica": "error: Unknown method or document \"spherica\". Did you mean: v1.assembly.spherical? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
+    "splin": "error: Unknown method or document \"splin\". Did you mean: v1.sketch.spline? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "splitAllCurve": "error: Unknown method or document \"splitAllCurve\". Did you mean: v1.sketch.splitAllCurves? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "splitCurv": "error: Unknown method or document \"splitCurv\". Did you mean: v1.sketch.splitCurve, v1.sketch.splitCurves? Topic docs: DATA, GRAPHICS, PLANS, STRUCTURE. Recipes/overviews: use listDocs.",
     "splitCurve": "method v1.sketch.splitCurve",

@@ -9,7 +9,7 @@ Empty drawing (`common.clear({})`) or `doClear: 1`. Otherwise: `"There is alread
 ## Key Parameters
 
 - **Source** (one of): `data` (string from `common.save`), `file` (absolute path on the ClassCAD server's filesystem), `url`. None → code 1004 `"Either data, file or url must be provided."`
-- `format` — `'OFB'`, `'STP'`, `'IWP'` only; SCG, STL, DXF → code 1013. Auto-detected from file extension (`.ofb`, `.stp`) or, for OFB, from data content; best to specify.
+- `format` — `'OFB'`, `'STP'`, `'IWP'`, `'SCG'`; STL, DXF → code 1013. Auto-detected from file extension (`.ofb`, `.stp`) or, for OFB, from data content. **SCG data needs `format: 'SCG'`** — without it: `"Import has to contain a CC_Product."`, `"Nothing could be loaded!"`.
 - `doClear` — `1` auto-clears first. Preferred over a separate `clear()`.
 - `encoding` — `'base64'`; `compression` — `'deflate'`. **Must match the save.** Mismatch gives only a generic error (see `encoding-pipeline.md`).
 - `stp.asPart` — `1` flattens assembly structure into one part (loads at maxLevel 31).
@@ -20,6 +20,8 @@ Empty drawing (`common.clear({})`) or `doClear: 1`. Otherwise: `"There is alread
 
 `{ result: { id: 4 }, messages: [], maxLevel: 31 }` — `result.id` is the root product ID; **use it going forward**. On failure: `result: null`, maxLevel 51 with messages.
 
+`result.referencingMigration` — `{ from, to, total, resolvedByPosition, invalid }` — is present only when the model was stored with an older referencing version and was converted while loading (see `migrateReferencing.md`). Check `invalid` and `resolvedByPosition`: those are the references to look at. No key = nothing was converted.
+
 ## Formats
 
 | Format | Loadable | IDs preserved | Notes |
@@ -27,7 +29,7 @@ Empty drawing (`common.clear({})`) or `doClear: 1`. Otherwise: `"There is alread
 | OFB | ✅ | ✅ | Full fidelity: root part ID, entity injection IDs, all child IDs, named expressions (names, values, formulas), boolean history, feature tree. Previously-known IDs work immediately. |
 | STP | ✅ | ❌ | Standard interchange; all IDs change — never hardcode IDs across an STP boundary; rediscover from the structure. |
 | IWP | ✅ | ❌ | SMLib internal; IDs change. |
-| SCG | ❌ | | Save-only; code 1013 (undocumented — only the validation error reveals it). |
+| SCG | ✅ | ❌ | Tree and graphics, **no BRep**: feature tree, expressions and meshes are there and it renders at once, but until the kernel has rebuilt the part `calculateMassProperties` returns `null` and `brep.*` returns `[[]]`. `common.recalc({})` rebuilds it (new features can be added either way). IDs change. |
 | STL | ❌ | | Save-only mesh format. |
 | DXF | ❌ | | Broken in classcad-cli. |
 

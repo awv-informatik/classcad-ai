@@ -2,6 +2,8 @@
 
 Read-only defect scan of a whole sketch: which solid curves cross, which points almost (but not exactly) coincide, which curves are tiny. Call it **right before `sketchRegion` / `part.extrusion`** on hand-computed or overlapping profiles, and **after `postTrim`** as the acceptance check for a trimmed outline. A crossing or near-miss reported inside your profile predicted a failed extrusion in every case tested. An empty result does NOT mean the profile is closed: the method does not report loops, regions, open ends, dangling curves or counts.
 
+**Not for sketches with spline curves:** with a `sketch.spline`, `interpolationSpline` or `bezier` in the sketch the call fails (maxLevel 51, `Wrong object type.`). Check such a profile by extruding it — `part.extrusion` reports `Curves used for Extrusion … self intersect at least at position {…}`.
+
 ```js
 const r = await api.v1.sketch.getTopologyInfo({ id: sketchId }) // maxLevel 31, messages []
 r.result === {

@@ -15,7 +15,12 @@ await api.v1.part.closeFeature({ id: revId })
 - `references` — swap the profile (region IDs); changes the cross-section (rectangle → circle = ring → torus)
 - `axisIds` — swap the axis (work axis, sketch line, or two points); changes the solid's orientation
 - `startAngle`, `endAngle` — radians; numbers or `@expr.NAME`
-- `inverted` — integer `1` (CW) or `0` (CCW). JS booleans or `'TRUE'`/`'FALSE'` → error 1004
+- `inverted` — `1` / `true` (CW) or `0` / `false` (CCW). The strings `'TRUE'`/`'FALSE'` → error 1004
+- `boolean` — changes the boolean of the feature (see `revolve.md`):
+  - `boolean: { type: 'UNION' }` — new type, same targets; the feature changes its class and default name (`RevolvedCut` → `RevolvedAdd`)
+  - `boolean: { type: 'NONE' }` — removes the boolean: the feature becomes a plain revolve and the target is a body of its own again
+  - `boolean: { targets: [id], type }` — new targets; **needed to switch the boolean on again after `NONE`** (`{ type: 'SUBTRACTION' }` alone then fails: `The parameter "targets" must be provided in the api call!`)
+  - `targets: []` with a type other than `NONE` is refused; without `boolean` in the call the boolean stays as it is (`limit2`/angles change the pocket, not the operation)
 
 ## Return Value
 

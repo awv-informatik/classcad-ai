@@ -5,7 +5,7 @@ Creates a polyline of lines and arcs from points with optional per-segment bulge
 ## Key Parameters
 
 - `id` — shape ID (`curve.shape`)
-- `points` — `Array<point>` vertices. **Minimum 2** (1 point → internal error "Uninitialized MemberPTR"). **All at the same z (a plane parallel to XY)** — a planar outline in XZ or YZ is rejected too: code 1014 "polyline2d is not planar!". For other planes draw in XY, then `curve.rotateShape`/`transformShape` the shape (the bulges follow the transform).
+- `points` — `Array<point>` vertices. **Minimum 2** (1 point → internal error "Uninitialized MemberPTR"). **All at the same z (a plane parallel to XY)**, at any height. An outline in XZ, YZ or an oblique plane is accepted only while it has no bulges (straight segments); with a bulge it fails with code 1014 "polyline2d is not planar!", as do points that share no plane. For other planes draw in XY, then `curve.rotateShape`/`transformShape` the shape (the bulges follow the transform).
 - `bulges` (optional) — `Array<real>`, **exactly one per point** (mismatch → "there must be as many bulges as positions"; no partial arrays). Omit or `[]` for all straight segments.
 - `close` (optional, default `FALSE`) — connects last point to first. Prefer it over repeating the first point at the end (as the docs example does) — the last bulge then controls the closing arc.
 

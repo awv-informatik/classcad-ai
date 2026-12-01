@@ -11,6 +11,7 @@ Creates a circular pattern feature that repeats target features around an axis a
 - `count` — **total instances including the original** (number or `@expr.NAME`). count=6 → 1 original + 5 copies. Minimum 1 (count=1 creates the feature, no copies). Default 2.
 - `inverted` — `1` reverses direction, `0` default CCW (numeric, not boolean). Default 0.
 - `merged` — `1` unions all copies into a **single brep** (disjoint copies become one multi-lump brep — valid, not an error). Default 0. **Prefer `merged: 1` whenever the pattern feeds a boolean** (see Gotchas).
+  Several targets with `merged: 1` end in that one body too (two cylinders × count 4 at `angle: Math.PI / 2` → 8 holes after one `part.boolean`, volume exact).
 - `name` — default `"CircularPattern"`
 
 ## Return Value

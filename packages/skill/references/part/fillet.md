@@ -5,9 +5,24 @@ Creates a constant-radius fillet (rounded edge) feature on brep edges of a part.
 ## Key Parameters
 
 - `id` — **part ID** (not feature ID)
-- `references` — array of brep edge IDs (from `part.getGeometryIds`). One feature covers all edges; corners where filleted edges meet get smooth spherical blending automatically.
+- `references` — array of brep **edge or face IDs** (from `brep.*`, `part.getGeometryIds`). A face stands for all edges of its **outer loop** (the rim of the face, not the rims of holes in it); faces and edges can be mixed. One feature covers all edges; corners where filleted edges meet get smooth spherical blending automatically.
+- `tangentPropagation` — default `true`: every referenced edge stands for its whole tangent-continuous chain, found anew on each recompute. Pass **one edge of a rounded outline** and the blend runs around all of it, and keeps doing so when an earlier fillet changes the chain. `false` blends exactly the referenced edges.
 - `name` — default=`"Fillet"`
 - `radius` — default=2. Accepts numbers, `@expr.NAME`, and inline math like `'5/2'` or `'10+5'`.
+
+## Faces and tangent chains
+
+```js
+// Round the whole rim of the top face: one face id instead of four edge ids
+const faces = (await api.v1.brep.getFaces({ ids: [featureId], getInfo: true })).result[0]
+const top = faces.find((f) => f.normal.z > 0.99)
+await api.v1.part.fillet({ id: partId, references: [top.id], radius: 5 })
+```
+
+- Box 80×60×40, r 5 with `[topFaceId]` and with its four top edge ids: the same volume (190545.723). On a block with a through hole the top face blends only the four outer edges; the hole rim needs its edge id (`brep.getLoopsOfFace` → `innerLoops`).
+- Tangent chain (block with two vertical edges rounded r 10, then the top): one edge with the default propagation = all five chain edges listed explicitly (189917.551, r 3); the same one edge with `tangentPropagation: false` blends only that straight piece (190154.847).
+- The chain is found again on every recompute: enlarging the corner fillets from r 10 to r 20 afterwards leaves the propagated top blend complete.
+- `part.updateFillet({ id, tangentPropagation: false })` (inside `openFeature` / `closeFeature`) switches the extension off for an existing feature, `true` on again; the body changes on close.
 
 ## Return Value
 

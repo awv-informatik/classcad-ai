@@ -1,16 +1,18 @@
 # part.getExpression
 
-Returns the current value and formula string of a named expression in a part.
+Returns one named expression of a part — or, without `name`, all of them.
 
 ## Key Parameters
 
 - `id` — part ID (required). Invalid or missing → `result: null`, maxLevel=51.
-- `name` — expression name (required). Case-sensitive: `MyVar` ≠ `myvar` ≠ `MYVAR`.
+- `name` — expression name, case-sensitive: `MyVar` ≠ `myvar` ≠ `MYVAR`. **Leave it out to get every expression of the part.**
 
 ## Return Value
 
-- **Found or not found:** `result: { expression: string, value: number|null }`, maxLevel=31
-- **Parameter error** (missing `id`/`name`, invalid ID): `result: null`, maxLevel=51, with error messages
+- **With `name`, found:** `result: { name, expression: string, value: number }`, maxLevel=31
+- **With `name`, not found:** `result: null`, maxLevel=31 — no error
+- **Without `name`:** `result: [{ name, expression, value }, …]` sorted by name; `[]` for a part without expressions
+- **Parameter error** (missing `id`, invalid ID): `result: null`, maxLevel=51, with error messages
 
 | Created with | `expression` | `value` |
 |---|---|---|
@@ -19,11 +21,10 @@ Returns the current value and formula string of a named expression in a part.
 | Constant (`value: 'C:PI'`) | `"C:PI"` (stored as formula, not resolved at creation) | `3.14159...` |
 | Broken formula (`value: 'undefinedVar + 5'`) | `"undefinedVar + 5"` | `1` (seed value) |
 | Circular ref (`value: 'b + 1'`) | `"b + 1"` | seed-pass result |
-| **Not found** | `""` | `null` |
 
 ## Detecting "Not Found"
 
-Check `result.value === null` — there is **no error** for non-existent names (maxLevel=31, no messages). `value: 0` is a valid existing expression; don't confuse it with not found.
+Check `result === null` — there is **no error** for non-existent names (maxLevel=31, no messages). `value: 0` is a valid existing expression; don't confuse it with not found.
 
 - Empty name `''` → "not found", not an error.
 - Deleted, renamed-away, and never-existing names all return the same response — no way to distinguish them.
@@ -46,11 +47,14 @@ await api.v1.part.expression({
 })
 
 const r = await api.v1.part.getExpression({ id: partId, name: 'halfWidth' })
-// r.result = { expression: "width / 2", value: 50 }
+// r.result = { name: "halfWidth", expression: "width / 2", value: 50 }
 
-if (r.result.value === null) {
+if (r.result === null) {
   console.log('Expression not found')
 }
+
+const all = (await api.v1.part.getExpression({ id: partId })).result
+// [{ name: "halfWidth", expression: "width / 2", value: 50 }, { name: "width", expression: "", value: 100 }]
 ```
 
 ## Related

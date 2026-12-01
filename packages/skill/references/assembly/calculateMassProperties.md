@@ -2,6 +2,8 @@
 
 Center of gravity (COG) and volume of an assembly, instance, part template, or solid. `assembly.calculateMassProperties` and `part.calculateMassProperties` are **identical** (same function, two namespaces).
 
+For a part template, an instance of a part or a solid the result also carries `inertia` (3×3, about `cog`, per unit density — see `part/calculateMassProperties.md`); for an assembly it does not.
+
 ## Key Parameters
 
 `id` — the object to measure:

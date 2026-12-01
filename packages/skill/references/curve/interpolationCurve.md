@@ -2,12 +2,15 @@
 
 Creates a spline passing **through** every given point in a `curve.shape` (unlike `bezierCurve`, which only approximates its control points).
 
-## Key Parameters (only these two)
+## Key Parameters
 
 - `id` — shape ID (not part or EIF ID)
-- `points` — `Array<[x, y, z]>`, each exactly 3 elements, **at least 2**, no consecutive duplicates. Need not be coplanar (3D supported).
+- `points` — `Array<[x, y, z]>`, each exactly 3 elements, **at least 2**, no consecutive duplicates. Need not be coplanar (3D supported). The first point may be repeated as the last (a closed loop).
+- `degree` — integer 1 … 17, smaller than the number of points. **Pass `degree: 3` whenever there are more than 4 points.**
 
-No degree parameter: degree = points − 1 (2 → line segment, 3 → quadratic, 4 → cubic, most common). The docs' "needs always degree + 1 points" is backwards — you supply points, the degree follows.
+Without `degree` the curve is **one polynomial through all points** for up to 18 points (degree = points − 1: 3 points quadratic, 4 cubic, 8 points degree 7, 18 points degree 17) and a cubic spline for 19 points or more. A single high-degree polynomial overshoots between the points: through 8 points of a sine arch the area under the curve is 1.6 % off (0.05 % with `degree: 3`), and 18 points give a curve so wild that no profile can be built from it — while 19 points are fine again. `degree: 3` is the smooth curve a CAD user expects from "a spline through these points".
+
+`degree: 1` connects the points with straight segments. 2 points give a line.
 
 ## Return Value
 
@@ -31,6 +34,7 @@ With the same points, `interpolationCurve` is **larger/more extreme** — it mus
 | 0 | `"If point is defined as array, it must have exactly 3 real values"` | 2D point `[x,y]` |
 | 1014 | `"The parameter \"points\" must contain at least 2 points."` | `[]` or 1 entry |
 | 1014 | `"The parameter \"points\" must not contain consecutive duplicate points."` | Adjacent identical points |
+| | `"The parameter \"degree\" must be an integer from 1 to 17, which is smaller than the number of points."` | `degree` 0, fractional, above 17, or ≥ number of points |
 
 ## Working Example
 
@@ -41,6 +45,10 @@ const shapeId = (await api.v1.curve.shape({ id: eifId, name: 'Curves' })).result
 
 // Cubic interpolation through 4 points
 await api.v1.curve.interpolationCurve({ id: shapeId, points: [[0, 0, 0], [10, 30, 0], [30, 30, 0], [40, 0, 0]] })
+
+// More points: always with degree 3
+const arch = Array.from({ length: 12 }, (_, i) => [i * 4, 15 * Math.sin((Math.PI * i) / 11), 0])
+await api.v1.curve.interpolationCurve({ id: shapeId, points: arch, degree: 3 })
 
 // Batch
 await api.v1.curve.interpolationCurve([

@@ -2,6 +2,8 @@
 
 One call that inventories a sketch: every point, curve, constraint and dimension id, with the curves also split into profile (`solidGeometry`) and construction. Use it to collect the curves for `part.extrusion` / `sketchRegion`, to find every constraint (auto-generated ones included), to tell construction curves from profile curves, or to check what a sketch holds, without walking `api.tree()`.
 
+Spline curves (`sketch.spline`, `interpolationSpline`, `bezier`) have no array of their own: they are listed under `solidGeometry` (or `constructionGeometry`) only, and their control / fit points under `points`.
+
 ## Result
 
 The result always has all eight arrays, with keys in alphabetical order. On an empty sketch every array is `[]`. Below is the live result for a sketch with an origin rectangle, a free line, a circle, an arcByCenter, an arcBy3Points, a free point, a construction line, circle and arc, 3 manual constraints, an OFFSET and a RADIUS dimension, and a rigid set:

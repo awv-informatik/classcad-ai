@@ -38,6 +38,7 @@ const ids = (await api.v1.sketch.constraint([
 | `COLINEAR` | `[line1, line2]` | Moves unconstrained line onto the other's infinite line |
 | `CONCENTRIC` | `[circ1, circ2]` / `[arc1, arc2]` | Moves unconstrained center to the other's |
 | `TANGENT` | `[arc/circle, line]` / `[circle1, circle2]` | Arc/circle + line: center-to-line distance = radius. Circle + circle: external tangency (r1 + r2) **when seeded apart**; INTERNAL branch (R − r) fully supported when seeded internally tangent — kept through creation and every re-solve (R12 dome arc inside-tangent to Ø5.6 circles followed Ø5.6→7 to 1e-14). |
+| `TANGENT` (spline curves) | `[spline, line]` / `[spline, arc]` / `[spline, spline]` | For `sketch.spline`, `interpolationSpline` and `bezier` meeting another curve at a shared end point: the spline's end direction is turned onto the neighbour's (the neighbouring control point moves). |
 | `SYMMETRY` | `[axis, elem1, elem2]` | Mirrors unconstrained element. **Axis first.** Points exact; lines approximate if lengths differ (orientation mirrored, lengths kept) — add EQUAL_LENGTH or use point-pair SYMMETRY for exact. |
 | `FIXATION` | `[geometry]` | Locks any geometry type in place; anchor references first |
 
@@ -53,7 +54,8 @@ const ids = (await api.v1.sketch.constraint([
 | Type | geomIds | Effect |
 |---|---|---|
 | `MIDPOINT` | `[point, line]` | Point to line midpoint. **Only reliable with line endpoints** (`getPoints`); free `sketch.point` IDs don't converge. |
-| `SPLINE_FIT_POINT` | — | For splines; untested (no spline creation API) |
+| `EQUAL_CURVATURE` | `[spline, neighbour]` | Curvature continuity (G2) where a spline curve meets an arc, line or spline at a shared end point: the spline's end curvature becomes the neighbour's (measured 0.05 against an r = 20 arc). Add `TANGENT` for the same pair first. The solver moves the spline's inner control points, which can reshape the curve a lot. |
+| `SPLINE_FIT_POINT` | — | **Do not use.** The call answers maxLevel 51 (`Function Accept not found`) but still creates the constraint, and every later call in that sketch fails with the same error until it is removed with `sketch.deleteObject({ ids: [constraintId] })`. A fit point belongs to its interpolation spline without any constraint. |
 
 ## Solver Behavior
 

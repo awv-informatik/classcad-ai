@@ -10,7 +10,10 @@ Updates existing sketch geometry in place. A **raw position setter** — does NO
 - `circles` — `[{ id, centerPos, radius }]`
 - `arcsBy3Points` — `[{ id, startPos, endPos, midPos }]`
 - `arcsByCenter` — `[{ id, startPos, endPos, centerPos, isClockwise? }]` (isClockwise default TRUE)
-- `isConstruction` on lines/circles/arcs (not points) — toggles construction status both ways, e.g. `lines: [{ id, isConstruction: true }]`. See `recipes/constrained-sketching` (§ Construction geometry).
+- `splines` — `[{ id, points?, knots?, weights?, degree? }]`; a different number of control points needs matching `knots`
+- `interpolationSplines` — `[{ id, points? }]` — the new fit points; their number may change
+- `beziers` — `[{ id, points? }]`
+- `isConstruction` on lines/circles/arcs/spline curves (not points) — toggles construction status both ways, e.g. `lines: [{ id, isConstruction: true }]`. See `recipes/constrained-sketching` (§ Construction geometry).
 
 All arrays optional; mix types and multiple items per type in one call. Empty calls are a no-op (maxLevel 31).
 
@@ -21,6 +24,9 @@ All arrays optional; mix types and multiple items per type in one call. Empty ca
 VOID (null). maxLevel 31 on success, 51 on failure.
 
 ## Gotchas
+
+- **Features built on the sketch do not follow by themselves.** An extrusion keeps its old shape after `updateGeometry` (triangle 400 mm² → still 400) until `common.recalc({})` (→ 800). Recalc renumbers brep ids.
+- **Spline points:** a fit point of an interpolation spline can be moved through `points: [{ id, pos }]`; a control point of a `sketch.spline` cannot — that update is ignored without a message. Use `splines: [{ id, points }]`.
 
 - **Constraints are NOT enforced.** Moving one endpoint of a constrained rectangle does NOT drag connected lines. To resize/move connected geometry (e.g. a rectangle), update ALL affected items in one call with consistent positions.
 - **Coincident points are separate IDs.** Moving one via `updateGeometry` does NOT move the other — they become non-coincident until the solver runs.

@@ -11,8 +11,8 @@ At least `part.create`. An empty drawing fails with `"No root product could be f
 - `format` — `'OFB'` (default), `'STP'`, `'STL'`, `'SCG'`, `'IWP'`. DXF is documented but **broken in classcad-cli**: `CADH_GetDxfTemplateFile not found` (missing template file). Don't attempt.
 - `encoding` — `'base64'`. Always use for data-string saves; without it binary formats (STL, compressed OFB) are corrupted in JSON strings.
 - `compression` — `'deflate'`. **Never without `encoding: 'base64'`** (garbled in transport; the JS string `.length` is meaningless).
-- `file` — write to a local path; `content` is then absent from the result.
-- `url` — POST the data to a URL instead of returning it.
+- `file` — write to a local path; `content` is then absent from the result. The format follows the file ending when `format` is not given. Missing folders are created.
+- `url` — POST the data to a URL instead of returning it. **An unreachable url is not reported**: the save answers `success: 1` at maxLevel 31. Verify on the receiving side.
 
 Pipeline details: `encoding-pipeline.md`.
 
@@ -22,7 +22,9 @@ Pipeline details: `encoding-pipeline.md`.
 { result: { success: 1 /* numeric 1/0 */, content: '...' /* only without file/url */ }, messages: [...], maxLevel: 31 }
 ```
 
-**Check `success`, not `maxLevel`.** Some options (e.g. `stp.analytic: 1`) set maxLevel 51 but still produce valid content with success 1.
+**Check `success`, not `maxLevel`.** `success: 0` means nothing was written, and the reason is in `messages` (maxLevel 51): a file that cannot be opened gives `"<path> could not be opened"` for OFB, STP, STL, SCG and IWP alike. The other way round, some options (e.g. `stp.analytic: 1`) set maxLevel 51 but still produce valid content with success 1.
+
+In script hosts (`run_script`, the harness) a maxLevel-51 save throws, so a failed save arrives as an exception carrying that message.
 
 ## Format Sizes
 
@@ -42,7 +44,7 @@ OFB is ~4-5× larger than STP (parametric history).
 
 ## Format Options
 
-**OFB** — full parametric model (expressions, features, assembly structure); raw text starts `classcad\nVersion=11\n...`. `ofb.version` and `ofb.geometry` (0-4) have no observable effect in CLI (all Version=11, identical output).
+**OFB** — full parametric model (expressions, features, assembly structure). The raw data is a text header (`Version=11`, `ClassCadVersion=…`, `ReferencingVersion=3`, …) behind a 4-byte marker, then the model. `ofb.version` (default `-2`, the current file format) and `ofb.geometry` (0-4) have no observable effect in CLI (all Version=11, same length).
 
 **STP**
 - `stp.version`: 1=AP203, 2=AP214 (default), 3=AP242. Minor size differences.

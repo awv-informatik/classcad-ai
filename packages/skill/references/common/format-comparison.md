@@ -9,7 +9,8 @@
 | Mesh export (3D printing, viz) | STL + base64 | Set `stl.facetingTol` for curved surfaces |
 | Smallest / minimal wire transfer | OFB+deflate (parametric) or STL (flat geometry) | |
 | 2D export | — | DXF not available on this worker (`drawing2d.isDXFAvailable()` returns 0; classcad-cli: `CADH_GetDxfTemplateFile not found`) |
-| Never for round trip | SCG (export-only), DXF | |
+| Fast viewing of a stored model | SCG + base64 | Loads as tree + graphics without building BRep; `common.recalc` rebuilds the solids when they are needed |
+| Never for round trip | DXF | |
 
 ## Format Capabilities
 
@@ -18,7 +19,7 @@
 | OFB | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | STP | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ |
 | IWP | ✅ | ⚠️ | ❌ | ❌ | ❌ | ❌ |
-| SCG | ✅ | ❌ | — | — | — | ✅ |
+| SCG | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ |
 | STL | ✅ | ❌ | — | — | — | ❌ |
 | DXF | ❌ | ❌ | — | — | — | — |
 
@@ -73,5 +74,5 @@ AP203 (v1), AP214 (v2, default — use it), AP242 (v3). Size differences <2%; `a
 - **OFB — full:** IDs (same values), expressions (names, values, formulas like `width * 0.5`), feature tree, geometry. **Potential limitation:** `@expr.` bindings to feature parameters may not fully survive — values are preserved, but updating an expression after round trip may not propagate to the bound feature (needs further investigation).
 - **STP — geometry only:** IDs change completely (4 → 11), expressions gone (value=null), feature history gone; geometry perfectly preserved (STL byte-identical before/after). Use `loaded.result.id` as the new root and rediscover other IDs.
 - **IWP — geometry only:** IDs change, expressions gone, solid geometry restored (box: volume exact).
-- **SCG — export only:** load rejects it with 1013 (valid: OFB, STP, IWP). Stores mesh visualization data, so it explodes for curved geometry (sphere 13× a box, vs 1.2× for STP).
+- **SCG — tree and graphics, no BRep:** loads with `format: 'SCG'` (required for data strings). Feature tree and expressions come back, IDs change, and the model renders at once from its stored meshes — but there are no solids until the kernel rebuilds the part (`common.recalc`): before that `calculateMassProperties` returns `null` and `brep.*` nothing. Stores mesh visualization data, so it explodes for curved geometry (sphere 13× a box, vs 1.2× for STP).
 - **DXF — broken** in classcad-cli for all geometry (2D curves/sketches and 3D solids): missing template file in the deployment, not a geometry limitation.

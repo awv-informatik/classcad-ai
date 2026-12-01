@@ -1,12 +1,13 @@
 {
-  "count": 264,
+  "count": 292,
   "domains": {
-    "assembly": 63,
-    "common": 22,
+    "assembly": 68,
+    "brep": 14,
+    "common": 24,
     "curve": 21,
     "drawing2d": 11,
-    "part": 76,
-    "sketch": 50,
+    "part": 80,
+    "sketch": 53,
     "solid": 21
   },
   "methods": {
@@ -18,7 +19,7 @@
       ]
     },
     "v1.assembly.calculateMassProperties": {
-      "summary": "Calculates the center of gravity (cog) and the volume of the given object. Depending on the input parameter the calculations were made on a single solid, a part, a subassembly, the whole model, ... E.g. the center of gravity of a root assembly, will be the sum of all solid's center of gravity over the whole assembly structure. If a solid is given, the center of gravity will be local to its part.",
+      "summary": "Calculates the center of gravity (cog) and the volume of the given object, and the inertia tensor of a part or a solid. Depending on the input parameter the calculations were made on a single solid, a part, a subassembly, the whole model, ... E.g. the center of gravity of a root assembly, will be the sum of all solid's center of gravity over the whole assembly structure. If a solid is given, the center of gravity will be local to its part. ClassCAD has no materials, so the values are purely geometric: `cog` is the volume weighted center of the solids. That is the center of gravity only if all solids have the same density. For a part with solids of different materials, and for an assembly with parts of different materials, it is not the center of gravity. The mass, the center of gravity and the moments of inertia of such an object need the densities and can only be calculated where the materials are known, e.g. in the ClassCAD PDM. `inertia` is returned for a part, an instance of a part and a solid, which have one density. It is the inertia tensor about `cog` per unit density (volume moments, length^5), in the coordinates of `cog`: Ixx = integral of (y^2 + z^2) dV, Ixy = -integral of x*y dV, with x, y, z relative to `cog`. Multiply it by the density of the part for the mass moments of inertia. An assembly gets no inertia tensor, because its parts can have different densities.",
       "params": [
         "param",
         "param.id"
@@ -110,6 +111,17 @@
         "param.ids"
       ]
     },
+    "v1.assembly.exportDefinition": {
+      "summary": "Exports an assembly as a JSON definition, the inverse of \"importDefinition\": what \"exportDefinition\" writes, \"importDefinition\" builds again with the same structure, positions, constraints (with their names) and user data.",
+      "params": [
+        "param",
+        "param.id",
+        "param.mode",
+        "param.dir",
+        "param.baseUrl",
+        "param.partFormat"
+      ]
+    },
     "v1.assembly.exportNode": {
       "summary": "Exports a node from the assembly tree or a template from containers. A node can be any instance (part or assembly) in the tree. A template can be a part or assembly, doesn't matter if it has already been instantiated or not. In any case, if the node or template is a part, the root of the created file is a part. In case of the node or template is an assembly, the root of the created file is a root assembly. By default the model is written to a data string.",
       "params": [
@@ -175,7 +187,7 @@
       ]
     },
     "v1.assembly.from": {
-      "summary": "Creates an assembly from a json defined assembly or an ecxml definition.",
+      "summary": "Creates an assembly from a definition (JSON, XML or ECXML).",
       "params": [
         "param",
         "param.url",
@@ -210,6 +222,14 @@
         "param.id",
         "param.name"
       ]
+    },
+    "v1.assembly.getCurrentInstance": {
+      "summary": "Returns the current instance, i.e. the node previously activated via setCurrentInstance.",
+      "params": []
+    },
+    "v1.assembly.getCurrentProduct": {
+      "summary": "Returns the current product.",
+      "params": []
     },
     "v1.assembly.getCylindrical": {
       "summary": "Returns the cylindrical constraint of given reference with specified name.",
@@ -265,6 +285,13 @@
         "param",
         "param.id",
         "param.name"
+      ]
+    },
+    "v1.assembly.getMetadata": {
+      "summary": "Returns the metadata of an assembly: name, instance tree, used products with their number of occurrences, mass properties and bounding box. Intended for consumers which need an overview of an assembly without its geometry, e.g. a PDM. ClassCAD has no materials, so `massProperties` is purely geometric: `cog` is the volume weighted center of all solids. That is the center of gravity of the assembly only if all its parts have the same density. The mass, the center of gravity and the moments of inertia of an assembly with parts of different materials need the densities and can only be calculated where the materials are known, e.g. in the ClassCAD PDM. For the same reason there is no inertia tensor of the assembly.",
+      "params": [
+        "param",
+        "param.id"
       ]
     },
     "v1.assembly.getParallel": {
@@ -336,6 +363,18 @@
         "param.id",
         "param.name",
         "param.instanceIds"
+      ]
+    },
+    "v1.assembly.importDefinition": {
+      "summary": "Creates an assembly from a definition (JSON, XML or ECXML), the inverse of \"exportDefinition\".",
+      "params": [
+        "param",
+        "param.url",
+        "param.file",
+        "param.data",
+        "param.format",
+        "param.asTemplate",
+        "param.name"
       ]
     },
     "v1.assembly.instance": {
@@ -844,13 +883,112 @@
         "param.yRotationLimits.max"
       ]
     },
+    "v1.brep.getAdjacentFaces": {
+      "summary": "Returns the faces adjacent to given faces",
+      "params": [
+        "param.ids",
+        "param.getInfo"
+      ]
+    },
+    "v1.brep.getEdges": {
+      "summary": "Returns the edges of breps",
+      "params": [
+        "param.ids",
+        "param.getInfo"
+      ]
+    },
+    "v1.brep.getEdgesOfFace": {
+      "summary": "Returns the edges incident to faces",
+      "params": [
+        "param.ids",
+        "param.getInfo"
+      ]
+    },
+    "v1.brep.getEdgesOfVertex": {
+      "summary": "Returns the edges incident to vertices",
+      "params": [
+        "param.ids",
+        "param.getInfo"
+      ]
+    },
+    "v1.brep.getElementInfo": {
+      "summary": "Returns detailed geometric information of brep elements",
+      "params": [
+        "param.ids"
+      ]
+    },
+    "v1.brep.getElementType": {
+      "summary": "Returns the topology and geometry types of an element",
+      "params": [
+        "param.ids"
+      ]
+    },
+    "v1.brep.getFaces": {
+      "summary": "Returns the faces of breps",
+      "params": [
+        "param.ids",
+        "param.getInfo"
+      ]
+    },
+    "v1.brep.getFacesOfEdge": {
+      "summary": "Returns the faces incident to an edge",
+      "params": [
+        "param.ids",
+        "param.getInfo"
+      ]
+    },
+    "v1.brep.getFacesOfVertex": {
+      "summary": "Returns the faces incident to vertices",
+      "params": [
+        "param.ids",
+        "param.getInfo"
+      ]
+    },
+    "v1.brep.getLoopsOfFace": {
+      "summary": "Returns the loops of faces as objects with outerLoop and innerLoops",
+      "params": [
+        "param.ids",
+        "param.getInfo"
+      ]
+    },
+    "v1.brep.getTangentContinuation": {
+      "summary": "Returns, for each given edge, the ordered chain of tangentially continuous (G1 smooth) edges that extend the edge in both directions. The chain includes the given edge itself. Walking stops at a vertex as soon as more than one adjacent edge is tangent, so the continuation stays unique.",
+      "params": [
+        "param.ids",
+        "param.angleTolerance",
+        "param.getInfo"
+      ]
+    },
+    "v1.brep.getVertices": {
+      "summary": "Returns the vertices of breps",
+      "params": [
+        "param.ids",
+        "param.getInfo"
+      ]
+    },
+    "v1.brep.getVerticesOfEdge": {
+      "summary": "Returns the vertices incident to edges",
+      "params": [
+        "param.ids",
+        "param.getInfo"
+      ]
+    },
+    "v1.brep.getVerticesOfFace": {
+      "summary": "Returns the vertices incident to faces",
+      "params": [
+        "param.ids",
+        "param.getInfo"
+      ]
+    },
     "v1.common.batch": {
-      "summary": "Runs the given api calls in a sequence.",
+      "summary": "Runs the given api calls in a sequence. A job can reuse the result of a preceding job by writing a reference \"${...}\" into its parameters. The reference addresses the preceding job either by its name (job property \"resultName\") or by its zero based index and may walk into the result, e.g. \"${part}\", \"${1}\", \"${part.solids[0].id}\", \"${sketch.origin.x}\". Parameters are searched recursively, a parameter that consists of exactly one reference is replaced by the referenced value itself (so an id stays an id), a reference embedded in a longer string is replaced by its string representation. A literal \"${\" is written as \"$${\". A job whose reference cannot be resolved is not executed and reports an error.",
       "params": [
         "param",
         "param.jobs",
         "param.jobs[].api",
-        "param.jobs[].param"
+        "param.jobs[].param",
+        "param.jobs[].resultName",
+        "param.stopOnError"
       ]
     },
     "v1.common.clear": {
@@ -892,6 +1030,10 @@
       "summary": "Returns the faceting parameters used to tessellate surfaces and curves.",
       "params": []
     },
+    "v1.common.getPlan": {
+      "summary": "What the engine may do, as its key says: apps ask this to act on the plan, also where they did not fetch the key themselves (a native worker, an offline key). The engine applied it at startup.",
+      "params": []
+    },
     "v1.common.getUserData": {
       "summary": "Returns the value from the user data map at given key. If the key or map does not exist the defaultValue will be returned.",
       "params": [
@@ -924,6 +1066,13 @@
         "param.ofb.geometry",
         "param.stp",
         "param.stp.asPart"
+      ]
+    },
+    "v1.common.migrateReferencing": {
+      "summary": "Converts the loaded model to a newer referencing version. A model keeps the referencing version it was stored with, so this is the only way to move an existing model forward. Downgrading is refused: the ids stored in a reference mean something different per version and there is no way back. References that could not be matched by identity are repaired by their position instead. Those are reported by name because a position match may have picked a different element than intended.",
+      "params": [
+        "param",
+        "param.version"
       ]
     },
     "v1.common.recalc": {
@@ -1000,7 +1149,8 @@
         "param.facetingParamsMode",
         "param.chordHeightTol",
         "param.angleTol",
-        "param.doCurveTessellation"
+        "param.doCurveTessellation",
+        "param.referencingVersion"
       ]
     },
     "v1.common.setFacetingParameters": {
@@ -1084,6 +1234,7 @@
         "param.startPos",
         "param.endPos",
         "param.centerPos",
+        "param.normal",
         "param.isClockwise"
       ]
     },
@@ -1164,7 +1315,8 @@
       "params": [
         "param",
         "param.id",
-        "param.points"
+        "param.points",
+        "param.degree"
       ]
     },
     "v1.curve.intersection2d": {
@@ -1186,7 +1338,7 @@
       ]
     },
     "v1.curve.polyline2d": {
-      "summary": "Creates a single or multiple entity array of lines and arcs, given a polyline definition with array of points and bulges The points of the poyline must lying in the same plane. The bulge is tan(a/4), a is the included angle for the arc between the two points. A bulge is positive for arcs directed counterclockwise when looking in opposite direction of the normal. A semicircle has the bulge 1, a straight line the bulge 0.",
+      "summary": "Creates a single or multiple entity array of lines and arcs, given a polyline definition with array of points and bulges All points must have the same z, i.e. lie in a plane parallel to XY; rotate or transform the shape for other planes. The bulge is tan(a/4), a is the included angle for the arc between the two points. A positive bulge sweeps counterclockwise seen from +Z, i.e. the arc lies right of the travel direction: it rounds a counterclockwise outline outward and a clockwise outline inward. A negative bulge mirrors it. A semicircle has the bulge 1, a straight line the bulge 0.",
       "params": [
         "param",
         "param.id",
@@ -1398,7 +1550,7 @@
       ]
     },
     "v1.part.calculateMassProperties": {
-      "summary": "Calculates the center of gravity (cog) and the volume of the given object. Depending on the input parameter the calculations were made on a single solid, a part, a subassembly, the whole model, ... E.g. the center of gravity of a root assembly, will be the sum of all solid's center of gravity over the whole assembly structure. If a solid is given, the center of gravity will be local to its part.",
+      "summary": "Calculates the center of gravity (cog) and the volume of the given object, and the inertia tensor of a part or a solid. Depending on the input parameter the calculations were made on a single solid, a part, a subassembly, the whole model, ... E.g. the center of gravity of a root assembly, will be the sum of all solid's center of gravity over the whole assembly structure. If a solid is given, the center of gravity will be local to its part. ClassCAD has no materials, so the values are purely geometric: `cog` is the volume weighted center of the solids. That is the center of gravity only if all solids have the same density. For a part with solids of different materials, and for an assembly with parts of different materials, it is not the center of gravity. The mass, the center of gravity and the moments of inertia of such an object need the densities and can only be calculated where the materials are known, e.g. in the ClassCAD PDM. `inertia` is returned for a part, an instance of a part and a solid, which have one density. It is the inertia tensor about `cog` per unit density (volume moments, length^5), in the coordinates of `cog`: Ixx = integral of (y^2 + z^2) dV, Ixy = -integral of x*y dV, with x, y, z relative to `cog`. Multiply it by the density of the part for the mass moments of inertia. An assembly gets no inertia tensor, because its parts can have different densities.",
       "params": [
         "param",
         "param.id"
@@ -1414,7 +1566,8 @@
         "param.type",
         "param.distance1",
         "param.distance2",
-        "param.angle"
+        "param.angle",
+        "param.tangentPropagation"
       ]
     },
     "v1.part.circularPattern": {
@@ -1459,6 +1612,16 @@
         "param.bDiameter",
         "param.tDiameter",
         "param.height"
+      ]
+    },
+    "v1.part.convertToTemplate": {
+      "summary": "Converts a standalone root part into a part template of a new assembly. The conversion is done fully in memory without writing the part to disk.",
+      "params": [
+        "param",
+        "param.id",
+        "param.assemblyName",
+        "param.assemblyIdent",
+        "param.partIdent"
       ]
     },
     "v1.part.create": {
@@ -1533,7 +1696,7 @@
       ]
     },
     "v1.part.extrusion": {
-      "summary": "Creates an extrusion feature. If optional parameters are not set, the default values will be used, see (default=xy).",
+      "summary": "Creates an extrusion feature. Optionally performs a boolean operation with target solids. If optional parameters are not set, the default values will be used, see (default=xy).",
       "params": [
         "param",
         "param.id",
@@ -1544,7 +1707,12 @@
         "param.limit2",
         "param.taperAngle",
         "param.direction",
-        "param.capEnds"
+        "param.capEnds",
+        "param.boolean",
+        "param.boolean.targets",
+        "param.boolean.targets[].id",
+        "param.boolean.targets[].indices",
+        "param.boolean.type"
       ]
     },
     "v1.part.fillet": {
@@ -1554,7 +1722,8 @@
         "param.id",
         "param.name",
         "param.references",
-        "param.radius"
+        "param.radius",
+        "param.tangentPropagation"
       ]
     },
     "v1.part.getBrepGeometryByIndex": {
@@ -1579,8 +1748,12 @@
         "param.geomId"
       ]
     },
+    "v1.part.getCurrentProduct": {
+      "summary": "Returns the current part, i.e. the current product if it is a part. If the current product is an assembly (or none is set), VOID is returned.",
+      "params": []
+    },
     "v1.part.getExpression": {
-      "summary": "Returns the value and the expression",
+      "summary": "Returns a single or all expressions of a part, depending on whether a name is given or not.",
       "params": [
         "param",
         "param.id",
@@ -1627,6 +1800,13 @@
       "params": [
         "param",
         "param.elems"
+      ]
+    },
+    "v1.part.getMetadata": {
+      "summary": "Returns the metadata of a part: name, expressions, number of entities, mass properties and bounding box. Intended for consumers which need an overview of a part without its geometry, e.g. a PDM. `massProperties.inertia` is the inertia tensor about `cog` per unit density (volume moments, length^5), in part coordinates: Ixx = integral of (y^2 + z^2) dV, Ixy = -integral of x*y dV, with x, y, z relative to `cog`. Multiply it by the density for the mass moments of inertia. The solids are integrated one by one (`sf.kernel.getSolidMassProperties`) and moved to the part's center of gravity. ClassCAD has no materials, so `massProperties` is purely geometric: `cog` is the volume weighted center of the solids, and `cog` and `inertia` are those of the part only if all its solids have the same density.",
+      "params": [
+        "param",
+        "param.id"
       ]
     },
     "v1.part.getSketch": {
@@ -1698,6 +1878,21 @@
         "param.name"
       ]
     },
+    "v1.part.loadImportedSolids": {
+      "summary": "Gives a part that was loaded from SCG (stored graphics, no BRep) the solids of its import features from the part's source: the OFB is loaded temporarily, the solids of its import features go into the matching entities of the part, and the temporary product is removed again. Instances, constraints, user data and the ids of the part stay as they are. With rebuild, the features after the import are rebuilt with the kernel, so the part can be edited afterwards. The source has to be an OFB of the same part (same import features and entities), else it is refused.",
+      "params": [
+        "param",
+        "param.id",
+        "param.url",
+        "param.file",
+        "param.data",
+        "param.streamKey",
+        "param.encoding",
+        "param.compression",
+        "param.format",
+        "param.rebuild"
+      ]
+    },
     "v1.part.mirror": {
       "summary": "Creates a mirror feature. If optional parameters are not set, the default values will be used, see (default=xy).",
       "params": [
@@ -1743,7 +1938,7 @@
       ]
     },
     "v1.part.revolve": {
-      "summary": "Creates or updates a revolve feature. If optional parameters are not set, the default values will be used, see (default=xy).",
+      "summary": "Creates or updates a revolve feature. Optionally performs a boolean operation with target solids. If optional parameters are not set, the default values will be used, see (default=xy).",
       "params": [
         "param",
         "param.id",
@@ -1752,7 +1947,12 @@
         "param.axisIds",
         "param.startAngle",
         "param.endAngle",
-        "param.inverted"
+        "param.inverted",
+        "param.boolean",
+        "param.boolean.targets",
+        "param.boolean.targets[].id",
+        "param.boolean.targets[].indices",
+        "param.boolean.type"
       ]
     },
     "v1.part.rotation": {
@@ -1916,7 +2116,8 @@
         "param.type",
         "param.distance1",
         "param.distance2",
-        "param.angle"
+        "param.angle",
+        "param.tangentPropagation"
       ]
     },
     "v1.part.updateCircularPattern": {
@@ -2000,7 +2201,12 @@
         "param.limit2",
         "param.taperAngle",
         "param.direction",
-        "param.capEnds"
+        "param.capEnds",
+        "param.boolean",
+        "param.boolean.targets",
+        "param.boolean.targets[].id",
+        "param.boolean.targets[].indices",
+        "param.boolean.type"
       ]
     },
     "v1.part.updateFillet": {
@@ -2010,7 +2216,8 @@
         "param.id",
         "param.name",
         "param.references",
-        "param.radius"
+        "param.radius",
+        "param.tangentPropagation"
       ]
     },
     "v1.part.updateImportFeature": {
@@ -2071,7 +2278,12 @@
         "param.axisIds",
         "param.startAngle",
         "param.endAngle",
-        "param.inverted"
+        "param.inverted",
+        "param.boolean",
+        "param.boolean.targets",
+        "param.boolean.targets[].id",
+        "param.boolean.targets[].indices",
+        "param.boolean.type"
       ]
     },
     "v1.part.updateRotation": {
@@ -2296,6 +2508,18 @@
         "param.genIncidence"
       ]
     },
+    "v1.sketch.bezier": {
+      "summary": "Creates one or multiple bezier curves by at least 3 points in the sketch - 12 control points limit",
+      "params": [
+        "param",
+        "param.id",
+        "param.points",
+        "param.isConstruction",
+        "param.genFixation",
+        "param.genIncidence",
+        "param.genTangency"
+      ]
+    },
     "v1.sketch.changeReferenceGeometry": {
       "summary": "Re-links \"Use\"-Geometry in sketch - the same geometry will be connected to another reference",
       "params": [
@@ -2440,6 +2664,18 @@
         "param.circles[].centerPos",
         "param.circles[].radius",
         "param.circles[].isConstruction",
+        "param.splines",
+        "param.splines[].points",
+        "param.splines[].knots",
+        "param.splines[].weights",
+        "param.splines[].degree",
+        "param.splines[].isConstruction",
+        "param.interpolationSplines",
+        "param.interpolationSplines[].points",
+        "param.interpolationSplines[].isConstruction",
+        "param.beziers",
+        "param.beziers[].points",
+        "param.beziers[].isConstruction",
         "param.genFixation",
         "param.genIncidence",
         "param.genTangency",
@@ -2508,6 +2744,18 @@
       "params": [
         "param",
         "param.id"
+      ]
+    },
+    "v1.sketch.interpolationSpline": {
+      "summary": "Creates one or multiple interpolation splines by at least 3 points in the sketch - 20 fit points limit",
+      "params": [
+        "param",
+        "param.id",
+        "param.points",
+        "param.isConstruction",
+        "param.genFixation",
+        "param.genIncidence",
+        "param.genTangency"
       ]
     },
     "v1.sketch.line": {
@@ -2655,6 +2903,21 @@
         "param.geomIds"
       ]
     },
+    "v1.sketch.spline": {
+      "summary": "Creates one or multiple quadratic / cubic splines by at least 3 points in the sketch - spline degree equals 3 for 4 or more points, or equals 2 if there are exactly 3 points - spline knots array must have length equal to (pointsCount + degree + 1) - spline weights array always must have length equal to (pointsCount) if specified - 100 control points limit",
+      "params": [
+        "param",
+        "param.id",
+        "param.points",
+        "param.knots",
+        "param.weights",
+        "param.degree",
+        "param.isConstruction",
+        "param.genFixation",
+        "param.genIncidence",
+        "param.genTangency"
+      ]
+    },
     "v1.sketch.splitAllCurves": {
       "summary": "Splits all curves in the given sketch at their mutual intersection points. Used together with trimCurves and splitCurvesMergeBack.",
       "params": [
@@ -2767,7 +3030,22 @@
         "param.circles[].id",
         "param.circles[].centerPos",
         "param.circles[].radius",
-        "param.circles[].isConstruction"
+        "param.circles[].isConstruction",
+        "param.splines",
+        "param.splines[].id",
+        "param.splines[].points",
+        "param.splines[].knots",
+        "param.splines[].weights",
+        "param.splines[].degree",
+        "param.splines[].isConstruction",
+        "param.interpolationSplines",
+        "param.interpolationSplines[].id",
+        "param.interpolationSplines[].points",
+        "param.interpolationSplines[].isConstruction",
+        "param.beziers",
+        "param.beziers[].id",
+        "param.beziers[].points",
+        "param.beziers[].isConstruction"
       ]
     },
     "v1.sketch.updateSketchRegion": {

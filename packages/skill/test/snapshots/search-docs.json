@@ -45,7 +45,7 @@
       ]
     },
     "reproduce a reference image": {
-      "count": 22,
+      "count": 23,
       "docs": [
         "recipes/constrained-sketching [Cross-reference dimensions]",
         "recipes/verification [Phase 0 — the REFERENCE RECORD (before any modeling)]",
@@ -56,18 +56,18 @@
       ]
     },
     "pattern holes around an axis": {
-      "count": 20,
+      "count": 21,
       "docs": [
         "recipes/pattern-then-subtract []",
         "part/brep-access-pattern [The Core Pattern]",
         "recipes/constrained-sketching [Dimension patterns]",
         "recipes/clean-construction []",
         "recipes/verification []",
-        "solid/target-tools-pattern [Tool Reuse Pattern]"
+        "brep/generic []"
       ]
     },
     "bolt circle": {
-      "count": 13,
+      "count": 14,
       "docs": [
         "recipes/pattern-then-subtract []",
         "recipes/constrained-sketching [Reference: Tangent Lines Between Circles]",
@@ -78,7 +78,7 @@
       ]
     },
     "verify volume and bounding box": {
-      "count": 24,
+      "count": 25,
       "docs": [
         "recipes/verification [When to verify | Tier 2 — bounds / bounding box (position/extent claims)]",
         "recipes/constrained-sketching []",
@@ -100,7 +100,7 @@
       ]
     },
     "one-shot solid without history": {
-      "count": 28,
+      "count": 29,
       "docs": [
         "recipes/direct-modeling-eif [Profiles: one polyline with bulges | Instancing without a pattern feature]",
         "recipes/clean-construction [4. Verify without side effects]",
@@ -111,7 +111,7 @@
       ]
     },
     "entity injection direct modeling": {
-      "count": 21,
+      "count": 22,
       "docs": [
         "recipes/direct-modeling-eif []",
         "part/feature-vs-direct []",
@@ -122,7 +122,7 @@
       ]
     },
     "trim sketch curves": {
-      "count": 16,
+      "count": 17,
       "docs": [
         "recipes/constrained-sketching [How to see through the trim | Sketch-plane local→world mappings | Carving INNER loops (discard the outer curves)]",
         "solid/curves-parameter []",
@@ -133,14 +133,14 @@
       ]
     },
     "fillet edges": {
-      "count": 12,
+      "count": 13,
       "docs": [
         "recipes/constrained-sketching []",
         "recipes/verification []",
         "part/brep-access-pattern [After Fillet/Chamfer]",
+        "brep/generic []",
         "recipes/clean-construction []",
-        "recipes/parametric-part []",
-        "STRUCTURE []"
+        "recipes/parametric-part []"
       ]
     },
     "assembly constraints": {
@@ -177,7 +177,7 @@
       ]
     },
     "save and load files": {
-      "count": 18,
+      "count": 19,
       "docs": [
         "recipes/clean-construction []",
         "recipes/assembly-parameters []",
@@ -197,7 +197,7 @@
       ]
     },
     "user data on objects": {
-      "count": 17,
+      "count": 18,
       "docs": [
         "common/userData []",
         "DATA []",
@@ -250,7 +250,7 @@
       ]
     },
     "rollback feature order": {
-      "count": 26,
+      "count": 27,
       "docs": [
         "part/rollback-bars [Mid-Tree Editing (primary use of openFeature)]",
         "recipes/direct-modeling-eif [Instancing without a pattern feature | Operation order — the rule that shapes everything]",
@@ -261,7 +261,7 @@
       ]
     },
     "split a solid": {
-      "count": 18,
+      "count": 19,
       "docs": [
         "recipes/clean-construction []",
         "recipes/constrained-sketching []",
@@ -272,7 +272,7 @@
       ]
     },
     "clean up a messy assembly": {
-      "count": 25,
+      "count": 26,
       "docs": [
         "recipes/clean-construction [5. Cleaning up an existing model | 3. Assembly construction]",
         "assembly/generic []",
@@ -283,7 +283,7 @@
       ]
     },
     "reuse templates instead of duplicate parts": {
-      "count": 12,
+      "count": 13,
       "docs": [
         "recipes/clean-construction []",
         "recipes/constrained-sketching []",
@@ -307,7 +307,7 @@
   },
   "byDocTitle": {
     "recipes/assembly-parameters": {
-      "count": 26,
+      "count": 27,
       "docs": [
         "recipes/assembly-parameters [2. Change the shared value | 3. Constraints that follow parameters]",
         "recipes/clean-construction [3. Assembly construction]",
@@ -315,7 +315,7 @@
       ]
     },
     "recipes/buerli-app": {
-      "count": 26,
+      "count": 28,
       "docs": [
         "recipes/buerli-app [3. How such an app works]",
         "recipes/verification [Phase 0 — the REFERENCE RECORD (before any modeling)]",
@@ -323,7 +323,7 @@
       ]
     },
     "recipes/clean-construction": {
-      "count": 28,
+      "count": 29,
       "docs": [
         "recipes/clean-construction [5. Cleaning up an existing model | 2. Part construction | 3. Assembly construction]",
         "recipes/direct-modeling-eif [Profiles: one polyline with bulges | Operation order — the rule that shapes everything | Instancing without a pattern feature]",
@@ -339,7 +339,7 @@
       ]
     },
     "recipes/direct-modeling-eif": {
-      "count": 28,
+      "count": 29,
       "docs": [
         "recipes/direct-modeling-eif [Instancing without a pattern feature]",
         "part/feature-vs-direct []",
@@ -347,7 +347,7 @@
       ]
     },
     "recipes/parametric-part": {
-      "count": 24,
+      "count": 25,
       "docs": [
         "recipes/parametric-part [2. Constrained sketch with @expr dimensions]",
         "recipes/constrained-sketching [Diagnosing an under-constrained scheme]",
@@ -355,7 +355,7 @@
       ]
     },
     "recipes/pattern-then-subtract": {
-      "count": 27,
+      "count": 28,
       "docs": [
         "recipes/pattern-then-subtract []",
         "recipes/verification []",
@@ -363,7 +363,7 @@
       ]
     },
     "recipes/verification": {
-      "count": 20,
+      "count": 22,
       "docs": [
         "recipes/verification [Build]",
         "recipes/constrained-sketching [Verification readouts | Step 2 — Build the Dimension Checklist]",
@@ -386,6 +386,14 @@
         "recipes/assembly-parameters []"
       ]
     },
+    "brep/generic": {
+      "count": 13,
+      "docs": [
+        "brep/generic [Topology facts to count on]",
+        "part/brep-access-pattern []",
+        "recipes/constrained-sketching [Chain vs trim — pick by topology knowledge]"
+      ]
+    },
     "common/encoding-pipeline": {
       "count": 3,
       "docs": [
@@ -395,7 +403,7 @@
       ]
     },
     "common/expression-syntax": {
-      "count": 25,
+      "count": 26,
       "docs": [
         "common/expression-syntax [Inter-Expression References]",
         "part/expression-workflow []",
@@ -427,7 +435,7 @@
       ]
     },
     "common/userData": {
-      "count": 19,
+      "count": 20,
       "docs": [
         "common/userData []",
         "common/generic []",
@@ -435,15 +443,15 @@
       ]
     },
     "part/brep-access-pattern": {
-      "count": 25,
+      "count": 26,
       "docs": [
         "part/brep-access-pattern [The Core Pattern]",
-        "recipes/constrained-sketching [Construction geometry (`isConstruction`) | Dimension patterns]",
-        "recipes/pattern-then-subtract []"
+        "brep/generic []",
+        "recipes/constrained-sketching [Construction geometry (`isConstruction`) | Dimension patterns]"
       ]
     },
     "part/expression-workflow": {
-      "count": 26,
+      "count": 27,
       "docs": [
         "part/expression-workflow []",
         "recipes/parametric-part [1. Create the expression graph first]",
@@ -451,7 +459,7 @@
       ]
     },
     "part/feature-vs-direct": {
-      "count": 26,
+      "count": 27,
       "docs": [
         "part/feature-vs-direct []",
         "recipes/direct-modeling-eif [Instancing without a pattern feature]",
@@ -459,7 +467,7 @@
       ]
     },
     "part/id-hierarchy": {
-      "count": 28,
+      "count": 29,
       "docs": [
         "part/id-hierarchy [Wrong ID Type → Error 1001]",
         "recipes/direct-modeling-eif []",
@@ -475,7 +483,7 @@
       ]
     },
     "solid/curves-parameter": {
-      "count": 25,
+      "count": 26,
       "docs": [
         "solid/curves-parameter []",
         "solid/generic [Parameters]",
@@ -483,7 +491,7 @@
       ]
     },
     "solid/generic": {
-      "count": 25,
+      "count": 26,
       "docs": [
         "solid/generic [Parameters | Rotation Pivot]",
         "common/generic [Rotation Vectors]",
@@ -491,7 +499,7 @@
       ]
     },
     "solid/target-tools-pattern": {
-      "count": 22,
+      "count": 23,
       "docs": [
         "solid/target-tools-pattern [Destroyed Target Behavior | Tool Reuse Pattern]",
         "recipes/pattern-then-subtract []",
@@ -549,7 +557,7 @@
       ]
     },
     "recipes/pattern-then-subtract": {
-      "count": 23,
+      "count": 24,
       "docs": [
         "recipes/pattern-then-subtract []",
         "part/brep-access-pattern [The Core Pattern]",
@@ -565,17 +573,25 @@
       ]
     },
     "assembly/generic": {
-      "count": 7,
+      "count": 8,
       "docs": [
         "assembly/generic []",
-        "common/generic []",
-        "recipes/assembly-parameters []"
+        "brep/generic []",
+        "common/generic []"
       ]
     },
     "assembly/movingUnderConstraints": {
       "count": 1,
       "docs": [
         "assembly/movingUnderConstraints [startMovingUnderConstraints]"
+      ]
+    },
+    "brep/generic": {
+      "count": 8,
+      "docs": [
+        "assembly/generic []",
+        "brep/generic []",
+        "common/generic []"
       ]
     },
     "common/encoding-pipeline": {
@@ -611,11 +627,11 @@
       ]
     },
     "common/generic": {
-      "count": 7,
+      "count": 8,
       "docs": [
         "assembly/generic []",
-        "common/generic []",
-        "recipes/assembly-parameters []"
+        "brep/generic []",
+        "common/generic []"
       ]
     },
     "common/userData": {
@@ -626,11 +642,11 @@
       ]
     },
     "part/brep-access-pattern": {
-      "count": 21,
+      "count": 23,
       "docs": [
         "part/brep-access-pattern [The Core Pattern]",
-        "recipes/pattern-then-subtract []",
-        "solid/target-tools-pattern [Tool Reuse Pattern]"
+        "brep/generic []",
+        "recipes/pattern-then-subtract []"
       ]
     },
     "part/expression-workflow": {
@@ -642,7 +658,7 @@
       ]
     },
     "part/feature-vs-direct": {
-      "count": 26,
+      "count": 27,
       "docs": [
         "part/feature-vs-direct []",
         "recipes/direct-modeling-eif [Instancing without a pattern feature]",
@@ -650,7 +666,7 @@
       ]
     },
     "part/id-hierarchy": {
-      "count": 28,
+      "count": 29,
       "docs": [
         "part/id-hierarchy [Wrong ID Type → Error 1001]",
         "solid/curves-parameter [Accepted ID Types]",
@@ -666,7 +682,7 @@
       ]
     },
     "solid/curves-parameter": {
-      "count": 23,
+      "count": 24,
       "docs": [
         "solid/curves-parameter []",
         "recipes/assembly-parameters [3. Constraints that follow parameters]",
@@ -674,15 +690,15 @@
       ]
     },
     "solid/generic": {
-      "count": 7,
+      "count": 8,
       "docs": [
         "assembly/generic []",
-        "common/generic []",
-        "recipes/assembly-parameters []"
+        "brep/generic []",
+        "common/generic []"
       ]
     },
     "solid/target-tools-pattern": {
-      "count": 22,
+      "count": 23,
       "docs": [
         "solid/target-tools-pattern [Destroyed Target Behavior | Tool Reuse Pattern]",
         "recipes/pattern-then-subtract []",
@@ -692,7 +708,7 @@
   },
   "bySynonymKey": {
     "array": {
-      "count": 18,
+      "count": 19,
       "docs": [
         "part/brep-access-pattern []",
         "recipes/constrained-sketching []",
@@ -732,7 +748,7 @@
       ]
     },
     "chamfer": {
-      "count": 6,
+      "count": 7,
       "docs": [
         "recipes/parametric-part []",
         "part/brep-access-pattern [After Fillet/Chamfer]",
@@ -812,7 +828,7 @@
       ]
     },
     "fillet": {
-      "count": 9,
+      "count": 10,
       "docs": [
         "recipes/constrained-sketching []",
         "recipes/verification []",
@@ -828,7 +844,7 @@
       ]
     },
     "hole": {
-      "count": 12,
+      "count": 13,
       "docs": [
         "recipes/pattern-then-subtract []",
         "recipes/clean-construction []",
@@ -852,7 +868,7 @@
       ]
     },
     "intersect": {
-      "count": 13,
+      "count": 14,
       "docs": [
         "recipes/constrained-sketching []",
         "recipes/clean-construction []",
@@ -932,7 +948,7 @@
       ]
     },
     "parameter": {
-      "count": 22,
+      "count": 23,
       "docs": [
         "recipes/assembly-parameters [3. Constraints that follow parameters]",
         "recipes/parametric-part [4. Regeneration: step large parameter jumps]",
@@ -948,7 +964,7 @@
       ]
     },
     "pattern": {
-      "count": 15,
+      "count": 16,
       "docs": [
         "part/brep-access-pattern [The Core Pattern]",
         "recipes/pattern-then-subtract []",
@@ -972,7 +988,7 @@
       ]
     },
     "round": {
-      "count": 16,
+      "count": 17,
       "docs": [
         "recipes/buerli-app []",
         "recipes/constrained-sketching []",
@@ -1104,7 +1120,7 @@
         "product instance",
         "workplane"
       ],
-      "count": 27,
+      "count": 28,
       "docs": [
         "recipes/assembly-parameters [2. Change the shared value | 3. Constraints that follow parameters]",
         "assembly/generic [Parameters and Expressions | Constraint Solving | Instances]",
@@ -1123,7 +1139,7 @@
         "dimension",
         "extrusion"
       ],
-      "count": 25,
+      "count": 26,
       "docs": [
         "recipes/constrained-sketching [Sketch-plane local→world mappings | Reference: Tangent Lines Between Circles | Cross-reference dimensions]",
         "recipes/parametric-part [2. Constrained sketch with @expr dimensions]",
@@ -1140,7 +1156,7 @@
         "fillet",
         "chamfer"
       ],
-      "count": 20,
+      "count": 21,
       "docs": [
         "part/brep-access-pattern [The Core Pattern | After Fillet/Chamfer]",
         "recipes/pattern-then-subtract []",
@@ -1188,7 +1204,7 @@
         "union",
         "intersection"
       ],
-      "count": 22,
+      "count": 23,
       "docs": [
         "recipes/constrained-sketching []",
         "part/feature-vs-direct [Booleans Across Paradigms]",
@@ -1204,7 +1220,7 @@
         "load",
         "export step"
       ],
-      "count": 20,
+      "count": 21,
       "docs": [
         "common/format-comparison []",
         "recipes/assembly-parameters []",
@@ -1221,7 +1237,7 @@
         "work point",
         "work plane"
       ],
-      "count": 28,
+      "count": 29,
       "docs": [
         "GRAPHICS [`coordinateSystems` — work coordinate systems | `vertices` — discrete 3D points]",
         "recipes/constrained-sketching [Worked example — the solver does the tangent math | Sketch-plane local→world mappings]",
@@ -1236,7 +1252,7 @@
         "part box",
         "solid box"
       ],
-      "count": 24,
+      "count": 25,
       "docs": [
         "solid/generic []",
         "recipes/direct-modeling-eif []",
@@ -1251,7 +1267,7 @@
         "zzzznope",
         "box"
       ],
-      "count": 21,
+      "count": 22,
       "docs": [
         "recipes/verification [Tier 2 — bounds / bounding box (position/extent claims)]",
         "recipes/assembly-parameters []",

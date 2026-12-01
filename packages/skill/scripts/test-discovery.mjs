@@ -50,7 +50,7 @@ check('"export step" → common.save (via notes + synonyms)', names('export step
 check('"hole" surfaces the boolean subtraction', names('hole').includes('v1.part.boolean') && names('hole').includes('v1.solid.subtraction'))
 const hint = d.searchMethods({ search: ['bore hole', 'box'] }).groups[0].note
 check('workflow-like group names the best document', /recipes\/pattern-then-subtract/.test(hint))
-check('"through" is a filler word ("through hole" → subtraction first)', names('through hole')[0] === 'v1.solid.subtraction')
+check('"through" is a filler word ("through hole" ranks like "hole", subtraction among the first)', JSON.stringify(names('through hole')) === JSON.stringify(names('hole')) && names('through hole').slice(0, 3).includes('v1.solid.subtraction'))
 const inPart = d.searchMethods({ domain: 'part', search: ['export', 'box'] }).groups
 check('weak group under a domain filter says so', /in the part domain \(try without `domain`\)/.test(inPart[0].note) && !inPart[1].note)
 

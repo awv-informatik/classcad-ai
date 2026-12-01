@@ -1,6 +1,6 @@
 ---
 name: classcad
-description: Structured API reference for the ClassCAD headless parametric CAD engine (v1 JSON/WebSocket API). Use when writing or debugging ClassCAD API calls — modeling parts, sketches, solids, curves, assemblies, expressions, or 2D drawings — to look up exact method signatures, verified gotchas, and working examples across all 264 APIs in 7 domains.
+description: Structured API reference for the ClassCAD headless parametric CAD engine (v1 JSON/WebSocket API). Use when writing or debugging ClassCAD API calls — modeling parts, sketches, solids, curves, assemblies, expressions, or 2D drawings — to look up exact method signatures, verified gotchas, and working examples across all 292 APIs in 8 domains.
 license: MIT
 ---
 
@@ -29,6 +29,7 @@ Cross-cutting references that apply across every domain. Read these first when s
 | [recipes/constrained-sketching.md](recipes/constrained-sketching.md) | 2D sketching primer: planes, profiles, constraints, regions, sketch-to-feature flow    |
 | [expressions.md](references/api/expressions.md) | Expression syntax: constants, math functions, inter-expression references, `@expr.`    |
 | [part/expression-workflow.md](references/part/expression-workflow.md) | Expression lifecycle within a part: bindings, updates, rename/delete/unlink behavior |
+| [brep/generic.md](references/brep/generic.md) | Picking faces and edges by geometry: element ids, info objects, element types, adjacency, tangent chains |
 | [assembly/generic.md](references/assembly/generic.md) | Templates vs. instances, instance placement in the tree, when the constraint solver runs; constraints mount instances by their work csys (`assembly/fastened.md`) |
 
 The **data contract** — what `api.tree()` and `api.graphic()` return and how to
@@ -45,7 +46,7 @@ where a web app may run, access tokens): [PLANS](references/PLANS.md); the MCP's
 
 ## Domain Index
 
-The v1 API (current version) is organized into **7 domains**. Click a domain name to jump to its API listing below. The "Reference" column links to the full API documentation for that domain.
+The v1 API (current version) is organized into **8 domains**. Click a domain name to jump to its API listing below. The "Reference" column links to the full API documentation for that domain.
 
 | Domain                         | Namespace            | Reference                                   | Description                                                            |
 | ------------------------------ | -------------------- | ------------------------------------------- | ---------------------------------------------------------------------- |
@@ -56,12 +57,13 @@ The v1 API (current version) is organized into **7 domains**. Click a domain nam
 | [**5. Curve**](#curve)         | `api.v1.curve.*`     | [curve.md](references/api/curve.md)         | 2D/3D curve creation in shape containers                               |
 | [**6. Solid**](#solid)         | `api.v1.solid.*`     | [solid.md](references/api/solid.md)         | Direct solid modeling within entity injection features                 |
 | [**7. Drawing2D**](#drawing2d) | `api.v1.drawing2d.*` | [drawing2d.md](references/api/drawing2d.md) | 2D views, dimensions, DXF/SVG export                                   |
+| [**8. Brep**](#brep)           | `api.v1.brep.*`      | [brep.md](references/api/brep.md)           | Topology queries: faces, edges, vertices of a solid, adjacency         |
 
 ---
 
 <a name="common"></a>
 
-## 1. Common — 22 APIs
+## 1. Common — 24 APIs
 
 General-purpose utilities: file I/O, database settings, appearance, transformations, user data, batching, and recalculation.
 
@@ -89,12 +91,14 @@ General-purpose utilities: file I/O, database settings, appearance, transformati
 | 20  | `load`                      | Reads drawing from ClassCAD- or SolidFile (OFB, STP, IWP, STL)         | [api](references/api/common.md) |
 | 21  | `save`                      | Stores the current model (OFB, SCG, STP, IWP, STL, DXF)                | [api](references/api/common.md) |
 | 22  | `recalc`                    | Recalculates and updates the whole drawing with all its objects        | [api](references/api/common.md) |
+| 23  | `getPlan`                   | Returns the plan of the engine key and its export formats              | [api](references/api/common.md) |
+| 24  | `migrateReferencing`        | Converts the loaded model to a newer referencing version               | [api](references/api/common.md) |
 
 ---
 
 <a name="part"></a>
 
-## 2. Part — 76 APIs
+## 2. Part — 80 APIs
 
 Part modeling: feature creation/update (box, cone, cylinder, sphere, extrusion, revolve, twist, slice, boolean, chamfer, fillet, mirror, patterns), work geometry, expressions, sketches, entity injection, and feature operations.
 
@@ -155,7 +159,7 @@ Part modeling: feature creation/update (box, cone, cylinder, sphere, extrusion, 
 | 53  | `sketch`                     | Creates a new sketch and places it optionally on a face or work plane     | [api](references/api/part.md) |
 | 54  | `setAppearance`              | Sets the appearance on the target feature (color, transparency, faceting) | [api](references/api/part.md) |
 | 55  | `expression`                 | Creates expressions in different products                                 | [api](references/api/part.md) |
-| 56  | `getExpression`              | Returns the value and the expression                                      | [api](references/api/part.md) |
+| 56  | `getExpression`              | Returns one expression, or all expressions of the part                    | [api](references/api/part.md) |
 | 57  | `updateExpression`           | Updates existing expressions in different products                        | [api](references/api/part.md) |
 | 58  | `deleteExpression`           | Deletes expressions in different products                                 | [api](references/api/part.md) |
 | 59  | `renameExpression`           | Renames expressions in different products                                 | [api](references/api/part.md) |
@@ -174,14 +178,18 @@ Part modeling: feature creation/update (box, cone, cylinder, sphere, extrusion, 
 | 72  | `operationMoveBefore`        | Moves the rollback bar to the position right before the provided feature  | [api](references/api/part.md) |
 | 73  | `operationMoveToEnd`         | Moves the rollback bar to the latest feature                              | [api](references/api/part.md) |
 | 74  | `deleteFeature`              | Deletes existing features, work geometries and sketches                   | [api](references/api/part.md) |
-| 75  | `calculateMassProperties`    | Calculates center of gravity and volume of the given object               | [api](references/api/part.md) |
+| 75  | `calculateMassProperties`    | Calculates center of gravity, volume and inertia tensor                   | [api](references/api/part.md) |
 | 76  | `createUncommitedObject`     | Creates a new uncommited (empty) feature in the given part                | [api](references/api/part.md) |
+| 77  | `convertToTemplate`          | Converts a standalone part into a part template of a new assembly         | [api](references/api/part.md) |
+| 78  | `getCurrentProduct`          | Returns the current part (VOID if the current product is an assembly)     | [api](references/api/part.md) |
+| 79  | `getMetadata`                | Returns name, expressions, entity counts, mass properties and bounding box| [api](references/api/part.md) |
+| 80  | `loadImportedSolids`         | Gives a part loaded from SCG the solids of its import features            | [api](references/api/part.md) |
 
 ---
 
 <a name="assembly"></a>
 
-## 3. Assembly — 63 APIs
+## 3. Assembly — 68 APIs
 
 Assembly management: root assembly creation, templates, instances, constraints (fastened, revolute, cylindrical, planar, parallel, slider, spherical, gear, group), patterns, transformations, and constraint-driven motion.
 
@@ -198,7 +206,7 @@ Assembly management: root assembly creation, templates, instances, constraints (
 | 9   | `getInstance`                  | Returns a single, multiple or all instances of an owner                  | [api](references/api/assembly.md) |
 | 10  | `getProduct`                   | Returns the part or assembly template an instance references (one level) | [api](references/api/assembly.md) |
 | 11  | `deleteInstance`               | Deletes instances from root assembly, other instances or templates       | [api](references/api/assembly.md) |
-| 12  | `from`                         | Creates an assembly from a JSON-defined assembly or ECXML definition     | [api](references/api/assembly.md) |
+| 12  | `from`                         | Deprecated: use `importDefinition`                                       | [api](references/api/assembly.md) |
 | 13  | `loadProduct`                  | Loads a product from file, data or url                                   | [api](references/api/assembly.md) |
 | 14  | `exportNode`                   | Exports a node from the assembly tree or a template from containers      | [api](references/api/assembly.md) |
 | 15  | `fastened`                     | Creates a new fastened constraint                                        | [api](references/api/assembly.md) |
@@ -248,14 +256,19 @@ Assembly management: root assembly creation, templates, instances, constraints (
 | 59  | `setCurrentProduct`            | Sets the current product                                                 | [api](references/api/assembly.md) |
 | 60  | `setIdent`                     | Sets a string identifier for an existing object                          | [api](references/api/assembly.md) |
 | 61  | `getWorkGeometry`              | Returns the id of a work geometry object from an assembly or instance    | [api](references/api/assembly.md) |
-| 62  | `calculateMassProperties`      | Calculates center of gravity and volume of the given object              | [api](references/api/assembly.md) |
+| 62  | `calculateMassProperties`      | Calculates center of gravity and volume (inertia for parts and solids)   | [api](references/api/assembly.md) |
 | 63  | `createUncommitedObject`       | Creates a new uncommited object (use with clear intention only)          | [api](references/api/assembly.md) |
+| 64  | `exportDefinition`             | Exports an assembly as a JSON definition (inline or one file per template)| [api](references/api/assembly.md) |
+| 65  | `getCurrentInstance`           | Returns the current instance                                             | [api](references/api/assembly.md) |
+| 66  | `getCurrentProduct`            | Returns the current product                                              | [api](references/api/assembly.md) |
+| 67  | `getMetadata`                  | Returns instance tree, products with counts, mass properties and bounding box| [api](references/api/assembly.md) |
+| 68  | `importDefinition`             | Creates an assembly, or an assembly template, from a JSON definition     | [api](references/api/assembly.md) |
 
 ---
 
 <a name="sketch"></a>
 
-## 4. Sketch — 50 APIs
+## 4. Sketch — 53 APIs
 
 2D sketch creation and editing: geometry (points, lines, arcs, circles, rectangles), constraints, dimensions, sketch regions, patterns (linear, circular, mirror), reference geometry, rigid sets, fillets, trimming, splitting, and geometry queries.
 
@@ -311,6 +324,9 @@ Assembly management: root assembly creation, templates, instances, constraints (
 | 48  | `splitCurves`             | Deprecated — use `splitCurve` (per-curve id arrays, no sourceId/interval) | [api](references/api/sketch.md) |
 | 49  | `trimCurves`              | Deprecated — use `trim` (the same engine routine)                     | [api](references/api/sketch.md) |
 | 50  | `splitCurvesMergeBack`    | Deprecated — use `postTrim` (identical result)                        | [api](references/api/sketch.md) |
+| 51  | `bezier`                  | Creates one or multiple bezier curves from control points             | [api](references/api/sketch.md) |
+| 52  | `interpolationSpline`     | Creates one or multiple splines through fit points                    | [api](references/api/sketch.md) |
+| 53  | `spline`                  | Creates one or multiple NURBS splines from control points and knots   | [api](references/api/sketch.md) |
 
 ---
 
@@ -397,6 +413,31 @@ Direct solid body operations within entity injection features: primitive creatio
 | 9   | `exportSVG`               | Exports all the views from given product into SVG                   | [api](references/api/drawing2d.md) |
 | 10  | `isDXFAvailable`          | Returns true if DXF functionality is available                      | [api](references/api/drawing2d.md) |
 | 11  | `isSVGAvailable`          | Returns true if SVG functionality is available                      | [api](references/api/drawing2d.md) |
+
+---
+
+<a name="brep"></a>
+
+## 8. Brep — 14 APIs
+
+Topology queries on solids: enumerate faces, edges and vertices, walk between them, follow tangent chains. Read-only; the ids are the ones `part.fillet`, `part.chamfer` and the work geometry take as references. Start with [brep/generic.md](references/brep/generic.md).
+
+| #   | API Name                 | Summary                                                  | Source                          |
+| --- | ------------------------ | -------------------------------------------------------- | ------------------------------- |
+| 1   | `getFaces`               | Returns the faces of solids / features                   | [api](references/api/brep.md)   |
+| 2   | `getEdges`               | Returns the edges of solids / features                   | [api](references/api/brep.md)   |
+| 3   | `getVertices`            | Returns the vertices of solids / features                | [api](references/api/brep.md)   |
+| 4   | `getElementType`         | Returns topology and geometry type of elements           | [api](references/api/brep.md)   |
+| 5   | `getElementInfo`         | Returns the geometry of vertices, edges and faces        | [api](references/api/brep.md)   |
+| 6   | `getEdgesOfFace`         | Returns the boundary edges of faces                      | [api](references/api/brep.md)   |
+| 7   | `getVerticesOfFace`      | Returns the vertices of faces                            | [api](references/api/brep.md)   |
+| 8   | `getLoopsOfFace`         | Returns outer loop and inner loops (holes) of faces      | [api](references/api/brep.md)   |
+| 9   | `getFacesOfEdge`         | Returns the faces that meet at edges                     | [api](references/api/brep.md)   |
+| 10  | `getVerticesOfEdge`      | Returns the end vertices of edges                        | [api](references/api/brep.md)   |
+| 11  | `getEdgesOfVertex`       | Returns the edges at vertices                            | [api](references/api/brep.md)   |
+| 12  | `getFacesOfVertex`       | Returns the faces at vertices                            | [api](references/api/brep.md)   |
+| 13  | `getAdjacentFaces`       | Returns the faces that share an edge with a face         | [api](references/api/brep.md)   |
+| 14  | `getTangentContinuation` | Returns the chain of tangent-continuous edges of an edge | [api](references/api/brep.md)   |
 
 ---
 

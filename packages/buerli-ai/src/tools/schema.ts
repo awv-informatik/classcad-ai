@@ -134,7 +134,7 @@ export const TOOL_SCHEMAS: McpToolSchema[] = [
         },
         domain: {
           type: 'string',
-          description: '(v1 only) Filter by domain: part, assembly, sketch, common, curve, solid, drawing2d.',
+          description: '(v1 only) Filter by domain: part, assembly, sketch, common, curve, solid, drawing2d, brep.',
         },
         filter: {
           type: 'string',

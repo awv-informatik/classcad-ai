@@ -31,18 +31,30 @@ api.v1.assembly.assemblyTemplate()
 
 ## calculateMassProperties(param)
 
-Calculates the center of gravity (cog) and the volume of the given object.
+Calculates the center of gravity (cog) and the volume of the given object, and the inertia tensor of a part or a solid.
 Depending on the input parameter the calculations were made
 on a single solid, a part, a subassembly, the whole model, ...
 E.g. the center of gravity of a root assembly, will be the sum of all solid's center of gravity
 over the whole assembly structure. If a solid is given, the center of gravity will be local to its part.
+
+ClassCAD has no materials, so the values are purely geometric: `cog` is the volume weighted center of the solids.
+That is the center of gravity only if all solids have the same density. For a part with solids of different
+materials, and for an assembly with parts of different materials, it is not the center of gravity. The mass, the
+center of gravity and the moments of inertia of such an object need the densities and can only be calculated
+where the materials are known, e.g. in the ClassCAD PDM.
+
+`inertia` is returned for a part, an instance of a part and a solid, which have one density. It is the inertia
+tensor about `cog` per unit density (volume moments, length^5), in the coordinates of `cog`:
+Ixx = integral of (y^2 + z^2) dV, Ixy = -integral of x\*y dV, with x, y, z relative to `cog`. Multiply it by the
+density of the part for the mass moments of inertia. An assembly gets no inertia tensor, because its parts can
+have different densities.
 
 **Kind**: v1.assembly function  
 **Returns**: <code>object</code> - object containing result and optional messages
 
 ```
 {
-  result: { cog: point, volume: real } | VOID  // object containing the center of gravity and the volume
+  result: { cog: point, volume: real, inertia?: real[][] } | VOID  // center of gravity, volume and, not for an assembly, the inertia tensor
   messages?: { message: string, level: real, code: real, api: string }[]
   maxLevel?: real
 }
@@ -319,6 +331,46 @@ Deletes a part or assembly template.
 api.v1.assembly.deleteTemplate({ ids: [796, 852, 963] })
 ```
 
+<a name="exportDefinition"></a>
+
+## exportDefinition(param)
+
+Exports an assembly as a JSON definition, the inverse of "importDefinition": what "exportDefinition" writes,
+"importDefinition" builds again with the same structure, positions, constraints (with their names) and user data.
+
+**Kind**: v1.assembly function  
+**Returns**: <code>object</code> - object containing result and optional messages
+
+```
+{
+  result: {
+    json: object,          // the root assembly JSON
+    rootFile?: string,     // REFERENCED: file name of the root assembly JSON
+    fileNames?: string[],  // REFERENCED: names of all files, the root JSON last
+    files?: Array<{ name: string, type: "ofb"|"scg", encoding: "base64", content: string } | { name: string, type: "json", content: object }>  // REFERENCED without dir: the content of the files
+  }
+  messages?: { message: string, level: real, code: real, api: string }[]
+  maxLevel?: real
+}
+```
+
+| Param              | Type                                                                   | Default                         | Description                                                                                                                                                                                                        |
+| ------------------ | ---------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| param              | <code>object</code>                                                    |                                 | object containing all the parameters                                                                                                                                                                               |
+| [param.id]         | <code>string</code> \| <code>real</code> \| <code>id</code>            |                                 | id of the assembly to export (default = the root assembly)                                                                                                                                                         |
+| [param.mode]       | <code>&quot;INLINE&quot;</code> \| <code>&quot;REFERENCED&quot;</code> | <code>&quot;INLINE&quot;</code> | INLINE: one self-contained JSON, parts as base64 OFB and sub-assemblies inline. REFERENCED: one OFB per part template and one JSON per sub-assembly template; the templates point at them with reference.location. |
+| [param.dir]        | <code>string</code>                                                    |                                 | REFERENCED: full path of a folder to write the files to. Path has to be a for the ClassCAD process reachable local or UNC path. Without it the content of the files is returned.                                   |
+| [param.baseUrl]    | <code>string</code>                                                    |                                 | REFERENCED: prefix of the reference locations (default: the file name alone, which "importDefinition" resolves against the folder of the JSON it loads)                                                            |
+| [param.partFormat] | <code>&quot;OFB&quot;</code> \| <code>&quot;SCG&quot;</code>           | <code>&quot;OFB&quot;</code>    | format of the part templates. SCG writes the tessellated graphics of each part without BRep: smaller files and faster building; an SCG part is rebuilt by the kernel on its first edit.                            |
+
+**Example**
+
+```js
+api.v1.assembly.exportDefinition({ id: assembly, mode: 'REFERENCED' })
+api.v1.assembly.exportDefinition({ mode: 'REFERENCED', dir: 'C:/temp/export' })
+api.v1.assembly.exportDefinition({ mode: 'REFERENCED', dir: 'C:/temp/export', partFormat: 'SCG' })
+```
+
 <a name="exportNode"></a>
 
 ## exportNode(param)
@@ -480,9 +532,11 @@ api.v1.assembly.finishMovingUnderConstraints({ id: assembly })
 
 <a name="from"></a>
 
-## from(param)
+## ~~from(param)~~
 
-Creates an assembly from a json defined assembly or an ecxml definition.
+**_Use "importDefinition"; kept for the published clients, same parameters and result._**
+
+Creates an assembly from a definition (JSON, XML or ECXML).
 
 **Kind**: v1.assembly function  
 **Returns**: <code>object</code> - object containing result and optional messages
@@ -506,8 +560,6 @@ Creates an assembly from a json defined assembly or an ecxml definition.
 **Example**
 
 ```js
-api.v1.assembly.from({ file: '/var/models/file.ecxml' })
-api.v1.assembly.from({ url: 'https://.../file.ecxml', format: 'ECXML' })
 api.v1.assembly.from({ data: 'abc123', format: 'JSON' })
 ```
 
@@ -629,6 +681,52 @@ Returns the circular pattern constraint of given reference with specified name.
 
 ```js
 api.v1.assembly.getCircularPattern({ id: 111, name: 'CP1' })
+```
+
+<a name="getCurrentInstance"></a>
+
+## getCurrentInstance()
+
+Returns the current instance, i.e. the node previously activated via setCurrentInstance.
+
+**Kind**: v1.assembly function  
+**Returns**: <code>object</code> - object containing result and optional messages
+
+```
+{
+  result: id | VOID  // id of the current instance if it exists
+  messages?: { message: string, level: real, code: real, api: string }[]
+  maxLevel?: real
+}
+```
+
+**Example**
+
+```js
+api.v1.assembly.getCurrentInstance()
+```
+
+<a name="getCurrentProduct"></a>
+
+## getCurrentProduct()
+
+Returns the current product.
+
+**Kind**: v1.assembly function  
+**Returns**: <code>object</code> - object containing result and optional messages
+
+```
+{
+  result: id | VOID  // id of the current product if it exists
+  messages?: { message: string, level: real, code: real, api: string }[]
+  maxLevel?: real
+}
+```
+
+**Example**
+
+```js
+api.v1.assembly.getCurrentProduct()
 ```
 
 <a name="getCylindrical"></a>
@@ -1023,6 +1121,62 @@ Returns the linear pattern constraint of given reference with specified name.
 
 ```js
 api.v1.assembly.getLinearPattern({ id: assemblyTemplate, name: 'LP1' })
+```
+
+<a name="getMetadata"></a>
+
+## getMetadata([param])
+
+Returns the metadata of an assembly: name, instance tree, used products with their number of occurrences,
+mass properties and bounding box.
+Intended for consumers which need an overview of an assembly without its geometry, e.g. a PDM.
+
+ClassCAD has no materials, so `massProperties` is purely geometric: `cog` is the volume weighted center of all
+solids. That is the center of gravity of the assembly only if all its parts have the same density. The mass, the
+center of gravity and the moments of inertia of an assembly with parts of different materials need the densities
+and can only be calculated where the materials are known, e.g. in the ClassCAD PDM. For the same reason there is
+no inertia tensor of the assembly.
+
+**Kind**: v1.assembly function  
+**Returns**: <code>object</code> - object containing result and optional messages
+
+```
+{
+  result: {
+    id: id,
+    name: string,
+    instances: {  // instances of the assembly, nested through the assembly templates
+      id: id,
+      name: string,
+      ident?: string,  // identifier of the ident map, if there is one
+      product: { id: id, name: string, kind: "part"|"assembly" },  // the instantiated product
+      instances?: object[]  // only if product.kind = "assembly"
+    }[],
+    products: {  // every product used in the structure, once
+      id: id,
+      name: string,
+      ident?: string,  // identifier of the ident map, if there is one
+      kind: "part"|"assembly",
+      count: real  // occurrences in the whole structure
+    }[],
+    instanceCount: { parts: real, assemblies: real },  // instances in the whole structure, i.e. what `instances` contains when counted
+    massProperties?: { cog: point, volume: real },  // root assembly only, not available without solids
+    boundingBox?: { min: point, max: point }  // root assembly only, not available without solids
+  }|VOID,
+  messages?: { message: string, level: real, code: real, api: string }[]
+  maxLevel?: real
+}
+```
+
+| Param      | Type                                                        | Description                                                                                                                |
+| ---------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [param]    | <code>object</code>                                         | object containing the parameters                                                                                           |
+| [param.id] | <code>string</code> \| <code>real</code> \| <code>id</code> | id of the root assembly or of an assembly template to get the metadata, if VOID metadata of the root assembly is returned. |
+
+**Example**
+
+```js
+api.v1.assembly.getMetadata({ id: assemblyRoot })
 ```
 
 <a name="getParallel"></a>
@@ -1507,6 +1661,42 @@ If optional parameters are not set, the default values will be used, see (defaul
 api.v1.assembly.group({ id: assembly, instanceIds: [114, 125, 129] })
 ```
 
+<a name="importDefinition"></a>
+
+## importDefinition(param)
+
+Creates an assembly from a definition (JSON, XML or ECXML), the inverse of "exportDefinition".
+
+**Kind**: v1.assembly function  
+**Returns**: <code>object</code> - object containing result and optional messages
+
+```
+{
+  result: id|VOID  // id of the created root assembly, with asTemplate the id of the assembly template
+  messages?: { message: string, level: real, code: real, api: string }[]
+  maxLevel?: real
+}
+```
+
+| Param              | Type                                                                                            | Default            | Description                                                                                                                                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| param              | <code>object</code>                                                                             |                    | object containing all the parameters                                                                                                                                                                               |
+| [param.url]        | <code>string</code>                                                                             |                    | url to load from                                                                                                                                                                                                   |
+| [param.file]       | <code>string</code>                                                                             |                    | full path of the file. Path has to be a for the ClassCAD process reachable local or UNC path.                                                                                                                      |
+| [param.data]       | <code>string</code>                                                                             |                    | data/content to load from                                                                                                                                                                                          |
+| [param.format]     | <code>&quot;JSON&quot;</code> \| <code>&quot;XML&quot;</code> \| <code>&quot;ECXML&quot;</code> |                    | content format of to load from, has to be passed if load from stream or url                                                                                                                                        |
+| [param.asTemplate] | <code>boolean</code>                                                                            | <code>FALSE</code> | TRUE: the definition is added to the existing assembly as an assembly template (a sub-assembly without instances), with its own templates, instances and constraints. Nothing of the existing assembly is removed. |
+| [param.name]       | <code>string</code>                                                                             |                    | only with asTemplate: name of the assembly template (default: the ident of the definition)                                                                                                                         |
+
+**Example**
+
+```js
+api.v1.assembly.importDefinition({ file: '/var/models/file.ecxml' })
+api.v1.assembly.importDefinition({ url: 'https://.../file.ecxml', format: 'ECXML' })
+api.v1.assembly.importDefinition({ data: 'abc123', format: 'JSON' })
+api.v1.assembly.importDefinition({ url: 'https://.../sub.json', format: 'JSON', asTemplate: TRUE, name: 'Gearbox' })
+```
+
 <a name="instance"></a>
 
 ## instance(param)
@@ -1627,16 +1817,16 @@ Loads a product from file, data or url.
 }
 ```
 
-| Param               | Type                                                         | Default                      | Description                                                                                                                       |
-| ------------------- | ------------------------------------------------------------ | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| param               | <code>object</code>                                          |                              | object containing the parameters                                                                                                  |
-| [param.url]         | <code>string</code>                                          |                              | url to load product from                                                                                                          |
-| [param.file]        | <code>string</code>                                          |                              | full path of the file. Path has to be a for the ClassCAD process reachable local or UNC path.                                     |
-| [param.data]        | <code>string</code>                                          |                              | data/content of the model to load                                                                                                 |
-| [param.encoding]    | <code>&quot;base64&quot;</code>                              |                              | the encoding the data is encoded with. If compression is also set, the decoding happens first!                                    |
-| [param.compression] | <code>&quot;deflate&quot;</code>                             |                              | the compression algorithm the data is compressed with.                                                                            |
-| [param.format]      | <code>&quot;OFB&quot;</code> \| <code>&quot;STP&quot;</code> | <code>&quot;OFB&quot;</code> | content format of to load product (default="OFB"). For load from file, the format is not needed if the extension fits the format. |
-| [param.ident]       | <code>string</code>                                          |                              | custom string identifier for the loaded product.                                                                                  |
+| Param               | Type                                                                                         | Default                      | Description                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| param               | <code>object</code>                                                                          |                              | object containing the parameters                                                                                                  |
+| [param.url]         | <code>string</code>                                                                          |                              | url to load product from                                                                                                          |
+| [param.file]        | <code>string</code>                                                                          |                              | full path of the file. Path has to be a for the ClassCAD process reachable local or UNC path.                                     |
+| [param.data]        | <code>string</code>                                                                          |                              | data/content of the model to load                                                                                                 |
+| [param.encoding]    | <code>&quot;base64&quot;</code>                                                              |                              | the encoding the data is encoded with. If compression is also set, the decoding happens first!                                    |
+| [param.compression] | <code>&quot;deflate&quot;</code>                                                             |                              | the compression algorithm the data is compressed with.                                                                            |
+| [param.format]      | <code>&quot;OFB&quot;</code> \| <code>&quot;STP&quot;</code> \| <code>&quot;SCG&quot;</code> | <code>&quot;OFB&quot;</code> | content format of to load product (default="OFB"). For load from file, the format is not needed if the extension fits the format. |
+| [param.ident]       | <code>string</code>                                                                          |                              | custom string identifier for the loaded product.                                                                                  |
 
 **Example**
 

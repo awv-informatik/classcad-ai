@@ -73,18 +73,30 @@ api.v1.part.box({ id: part, name: 'BoxTop', references: [wcs], height: '3*65' })
 
 ## calculateMassProperties(param)
 
-Calculates the center of gravity (cog) and the volume of the given object.
+Calculates the center of gravity (cog) and the volume of the given object, and the inertia tensor of a part or a solid.
 Depending on the input parameter the calculations were made
 on a single solid, a part, a subassembly, the whole model, ...
 E.g. the center of gravity of a root assembly, will be the sum of all solid's center of gravity
 over the whole assembly structure. If a solid is given, the center of gravity will be local to its part.
+
+ClassCAD has no materials, so the values are purely geometric: `cog` is the volume weighted center of the solids.
+That is the center of gravity only if all solids have the same density. For a part with solids of different
+materials, and for an assembly with parts of different materials, it is not the center of gravity. The mass, the
+center of gravity and the moments of inertia of such an object need the densities and can only be calculated
+where the materials are known, e.g. in the ClassCAD PDM.
+
+`inertia` is returned for a part, an instance of a part and a solid, which have one density. It is the inertia
+tensor about `cog` per unit density (volume moments, length^5), in the coordinates of `cog`:
+Ixx = integral of (y^2 + z^2) dV, Ixy = -integral of x\*y dV, with x, y, z relative to `cog`. Multiply it by the
+density of the part for the mass moments of inertia. An assembly gets no inertia tensor, because its parts can
+have different densities.
 
 **Kind**: v1.part function  
 **Returns**: <code>object</code> - object containing result and optional messages
 
 ```
 {
-  result: { cog: point, volume: real } | VOID  // object containing the center of gravity and the volume
+  result: { cog: point, volume: real, inertia?: real[][] } | VOID  // center of gravity, volume and, not for an assembly, the inertia tensor
   messages?: { message: string, level: real, code: real, api: string }[]
   maxLevel?: real
 }
@@ -119,16 +131,17 @@ If optional parameters are not set, the default values will be used, see (defaul
 }
 ```
 
-| Param             | Type                                                                                                                         | Default                                 | Description                                                       |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------- |
-| param             | <code>object</code>                                                                                                          |                                         | object containing the parameters                                  |
-| param.id          | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                  |                                         | id of the part to create chamfer feature in                       |
-| [param.name]      | <code>string</code>                                                                                                          | <code>&quot;Chamfer&quot;</code>        | name of the chamfer feature (default="Chamfer")                   |
-| param.references  | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                 |                                         | selected brep edges to create chamfer on                          |
-| [param.type]      | <code>&quot;EQUAL_DISTANCE&quot;</code> \| <code>&quot;TWO_DISTANCES&quot;</code> \| <code>&quot;DISTANCE_ANGLE&quot;</code> | <code>&quot;EQUAL_DISTANCE&quot;</code> | type of the chamfer (default="EQUAL_DISTANCE")                    |
-| [param.distance1] | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | <code>2</code>                          | distance1 of the chamfer (default=2) for all types                |
-| [param.distance2] | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | <code>2</code>                          | distance2 of the chamfer (default=2) for type = "TWO_DISTANCES"   |
-| [param.angle]     | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | <code>C:PI/4</code>                     | angle of the chamfer (default=C:PI/4) for type = "DISTANCE_ANGLE" |
+| Param                      | Type                                                                                                                         | Default                                 | Description                                                                                                                                      |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| param                      | <code>object</code>                                                                                                          |                                         | object containing the parameters                                                                                                                 |
+| param.id                   | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                  |                                         | id of the part to create chamfer feature in                                                                                                      |
+| [param.name]               | <code>string</code>                                                                                                          | <code>&quot;Chamfer&quot;</code>        | name of the chamfer feature (default="Chamfer")                                                                                                  |
+| param.references           | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                 |                                         | selected brep edges or faces to create chamfer on (a face stands for all edges of its outer loop)                                                |
+| [param.type]               | <code>&quot;EQUAL_DISTANCE&quot;</code> \| <code>&quot;TWO_DISTANCES&quot;</code> \| <code>&quot;DISTANCE_ANGLE&quot;</code> | <code>&quot;EQUAL_DISTANCE&quot;</code> | type of the chamfer (default="EQUAL_DISTANCE")                                                                                                   |
+| [param.distance1]          | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | <code>2</code>                          | distance1 of the chamfer (default=2) for all types                                                                                               |
+| [param.distance2]          | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | <code>2</code>                          | distance2 of the chamfer (default=2) for type = "TWO_DISTANCES"                                                                                  |
+| [param.angle]              | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | <code>C:PI/4</code>                     | angle of the chamfer (default=C:PI/4) for type = "DISTANCE_ANGLE"                                                                                |
+| [param.tangentPropagation] | [<code>boolean</code>](#boolean)                                                                                             | <code>TRUE</code>                       | extend every selected edge along its tangent-continuous chain on each recompute; only the selected edges are stored as references (default=TRUE) |
 
 **Example**
 
@@ -267,6 +280,39 @@ If optional parameters are not set, the default values will be used, see (defaul
 ```js
 api.v1.part.cone({ id: part, name: 'ConeLeft', references: [52] })
 api.v1.part.cone({ id: part, references: [52], height: '3*diameter' })
+```
+
+<a name="convertToTemplate"></a>
+
+## convertToTemplate(param)
+
+Converts a standalone root part into a part template of a new assembly.
+The conversion is done fully in memory without writing the part to disk.
+
+**Kind**: v1.part function  
+**Returns**: <code>object</code> - object containing result and optional messages
+
+```
+{
+  result: { assemblyId: id, partTemplateId: id }|VOID
+  messages?: { message: string, level: real, code: real, api: string }[]
+  maxLevel?: real
+}
+```
+
+| Param                 | Type                                                        | Default                               | Description                                             |
+| --------------------- | ----------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------- |
+| param                 | <code>object</code>                                         |                                       | object containing all the parameters                    |
+| param.id              | <code>string</code> \| <code>real</code> \| <code>id</code> |                                       | id or identifier of the standalone root part to convert |
+| [param.assemblyName]  | <code>string</code>                                         | <code>&quot;AssemblyRoot&quot;</code> | name of the new root assembly                           |
+| [param.assemblyIdent] | <code>string</code>                                         |                                       | optional identifier for the new root assembly           |
+| [param.partIdent]     | <code>string</code>                                         |                                       | optional identifier for the converted part template     |
+
+**Example**
+
+```js
+api.v1.part.convertToTemplate({ id: part })
+api.v1.part.convertToTemplate({ id: part, assemblyName: 'MainAssembly', partIdent: 'PartTemplate' })
 ```
 
 <a name="create"></a>
@@ -516,7 +562,7 @@ api.v1.part.expression({ id: part, toCreate: [{ name: 'height', value: 50 }] })
 
 ## extrusion(param)
 
-Creates an extrusion feature.
+Creates an extrusion feature. Optionally performs a boolean operation with target solids.
 If optional parameters are not set, the default values will be used, see (default=xy).
 
 **Kind**: v1.part function  
@@ -530,23 +576,31 @@ If optional parameters are not set, the default values will be used, see (defaul
 }
 ```
 
-| Param              | Type                                                                                                                                  | Default                            | Description                                                                                                |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| param              | <code>object</code>                                                                                                                   |                                    | object containing the parameters                                                                           |
-| param.id           | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                           |                                    | id of the part to create extrusion feature in                                                              |
-| [param.name]       | <code>string</code>                                                                                                                   | <code>&quot;Extrusion&quot;</code> | name of the extrusion feature (default="Extrusion")                                                        |
-| param.references   | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                          |                                    | array of ids of the sketch contour elements, sketch regions or composite curves                            |
-| [param.type]       | <code>&quot;UP&quot;</code> \| <code>&quot;DOWN&quot;</code> \| <code>&quot;SYMMETRIC&quot;</code> \| <code>&quot;CUSTOM&quot;</code> | <code>&quot;UP&quot;</code>        | type of the extrusion (default="UP")                                                                       |
-| [param.limit1]     | <code>real</code> \| [<code>expression</code>](#expression)                                                                           | <code>0</code>                     | start of the extrusion (default=0), only used if type = "CUSTOM"                                           |
-| [param.limit2]     | <code>real</code> \| [<code>expression</code>](#expression)                                                                           | <code>100</code>                   | end of the extrusion (default=100)                                                                         |
-| [param.taperAngle] | <code>real</code> \| [<code>expression</code>](#expression)                                                                           | <code>0</code>                     | tapers the extrusion along direction with given angle in radians (default=0)                               |
-| [param.direction]  | <code>point</code> \| [<code>expression</code>](#expression)                                                                          | <code>[0,0,1]</code>               | directon of the extrusion (default=[0,0,1]), only used if type = "CUSTOM"                                  |
-| [param.capEnds]    | [<code>boolean</code>](#boolean)                                                                                                      | <code>TRUE</code>                  | if true, extrusion ends will be capped and a solid is created, else a sheet will be created (default=TRUE) |
+| Param                             | Type                                                                                                                                             | Default                              | Description                                                                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| param                             | <code>object</code>                                                                                                                              |                                      | object containing the parameters                                                                                                                            |
+| param.id                          | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                                      |                                      | id of the part to create extrusion feature in                                                                                                               |
+| [param.name]                      | <code>string</code>                                                                                                                              | <code>&quot;Extrusion&quot;</code>   | name of the extrusion feature (default="Extrusion")                                                                                                         |
+| param.references                  | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                                     |                                      | array of ids of the sketch contour elements, sketch regions or composite curves                                                                             |
+| [param.type]                      | <code>&quot;UP&quot;</code> \| <code>&quot;DOWN&quot;</code> \| <code>&quot;SYMMETRIC&quot;</code> \| <code>&quot;CUSTOM&quot;</code>            | <code>&quot;UP&quot;</code>          | type of the extrusion (default="UP")                                                                                                                        |
+| [param.limit1]                    | <code>real</code> \| [<code>expression</code>](#expression)                                                                                      | <code>0</code>                       | start of the extrusion (default=0), only used if type = "CUSTOM"                                                                                            |
+| [param.limit2]                    | <code>real</code> \| [<code>expression</code>](#expression)                                                                                      | <code>100</code>                     | end of the extrusion (default=100)                                                                                                                          |
+| [param.taperAngle]                | <code>real</code> \| [<code>expression</code>](#expression)                                                                                      | <code>0</code>                       | tapers the extrusion along direction with given angle in radians (default=0)                                                                                |
+| [param.direction]                 | <code>point</code> \| [<code>expression</code>](#expression)                                                                                     | <code>[0,0,1]</code>                 | directon of the extrusion (default=[0,0,1]), only used if type = "CUSTOM"                                                                                   |
+| [param.capEnds]                   | [<code>boolean</code>](#boolean)                                                                                                                 | <code>TRUE</code>                    | if true, extrusion ends will be capped and a solid is created, else a sheet will be created (default=TRUE)                                                  |
+| [param.boolean]                   | <code>object</code>                                                                                                                              |                                      | optional boolean operation configuration                                                                                                                    |
+| [param.boolean.targets]           | <code>Array&lt;(string\|real\|id)&gt;</code> \| <code>Array&lt;object&gt;</code>                                                                 |                                      | targets as ids of the features to perform the boolean operation with or as objects containing an id and optional indices                                    |
+| param.boolean.targets[].id        | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                                      |                                      | id of the feature, to use as target for this boolean operation                                                                                              |
+| [param.boolean.targets[].indices] | <code>Array&lt;real&gt;</code>                                                                                                                   |                                      | if more than one solid is appended to the target feature, the indices can be used to specify which solids of the feature be used for this boolean operation |
+| [param.boolean.type]              | <code>&quot;NONE&quot;</code> \| <code>&quot;SUBTRACTION&quot;</code> \| <code>&quot;UNION&quot;</code> \| <code>&quot;INTERSECTION&quot;</code> | <code>&quot;SUBTRACTION&quot;</code> | type of the boolean operation (default="SUBTRACTION"), "NONE" creates a plain feature without boolean                                                       |
 
 **Example**
 
 ```js
 api.v1.part.extrusion({ id: part, references: [sketchLine1, sketchLine2, sketchLine3], limit2: 150 })
+api.v1.part.extrusion({ id: part, references: [sketchRegion], boolean: { targets: [feature], type: 'SUBTRACTION' }, limit2: 50 })
+api.v1.part.extrusion({ id: part, references: [sketchRegion], boolean: { targets: [feature1, feature2], type: 'UNION' }, limit2: 80 })
+api.v1.part.extrusion({ id: part, references: [sketchRegion], boolean: { targets: [{ id: pattern, indices: [2] }], type: 'SUBTRACTION' }, limit2: 50 })
 ```
 
 <a name="fillet"></a>
@@ -567,13 +621,14 @@ If optional parameters are not set, the default values will be used, see (defaul
 }
 ```
 
-| Param            | Type                                                        | Default                         | Description                                   |
-| ---------------- | ----------------------------------------------------------- | ------------------------------- | --------------------------------------------- |
-| param            | <code>object</code>                                         |                                 | object containing the parameters              |
-| param.id         | <code>string</code> \| <code>real</code> \| <code>id</code> |                                 | id of the part to create fillet feature in    |
-| [param.name]     | <code>string</code>                                         | <code>&quot;Fillet&quot;</code> | name of the fillet feature (default="Fillet") |
-| param.references | <code>Array&lt;(string\|real\|id)&gt;</code>                |                                 | selected brep edges to create fillet on       |
-| [param.radius]   | <code>real</code> \| [<code>expression</code>](#expression) | <code>2</code>                  | radius of the fillet (default=2)              |
+| Param                      | Type                                                        | Default                         | Description                                                                                                                                      |
+| -------------------------- | ----------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| param                      | <code>object</code>                                         |                                 | object containing the parameters                                                                                                                 |
+| param.id                   | <code>string</code> \| <code>real</code> \| <code>id</code> |                                 | id of the part to create fillet feature in                                                                                                       |
+| [param.name]               | <code>string</code>                                         | <code>&quot;Fillet&quot;</code> | name of the fillet feature (default="Fillet")                                                                                                    |
+| param.references           | <code>Array&lt;(string\|real\|id)&gt;</code>                |                                 | selected brep edges or faces to create fillet on (a face stands for all edges of its outer loop)                                                 |
+| [param.radius]             | <code>real</code> \| [<code>expression</code>](#expression) | <code>2</code>                  | radius of the fillet (default=2)                                                                                                                 |
+| [param.tangentPropagation] | [<code>boolean</code>](#boolean)                            | <code>TRUE</code>               | extend every selected edge along its tangent-continuous chain on each recompute; only the selected edges are stored as references (default=TRUE) |
 
 **Example**
 
@@ -648,36 +703,63 @@ Points, lines, arcs, NURBS curves and faces are indexed separately.
 api.v1.part.getBrepGeometryIndex({ id: feature, geomId: edge1 })
 ```
 
-<a name="getExpression"></a>
+<a name="getCurrentProduct"></a>
 
-## getExpression(param)
+## getCurrentProduct()
 
-Returns the value and the expression
+Returns the current part, i.e. the current product if it is a part.
+If the current product is an assembly (or none is set), VOID is returned.
 
 **Kind**: v1.part function  
 **Returns**: <code>object</code> - object containing result and optional messages
 
 ```
 {
-  result: {
-    value: real|VOID,
-    expression: string
-  }|VOID,  // object containing expression information
+  result: id | VOID  // id of the current part, VOID if the current product is not a part
   messages?: { message: string, level: real, code: real, api: string }[]
   maxLevel?: real
 }
 ```
 
-| Param      | Type                                                        | Description                               |
-| ---------- | ----------------------------------------------------------- | ----------------------------------------- |
-| param      | <code>object</code>                                         | object containing the parameters          |
-| param.id   | <code>string</code> \| <code>real</code> \| <code>id</code> | id of the part to get the expression from |
-| param.name | <code>string</code>                                         | name of the expression                    |
+**Example**
+
+```js
+api.v1.part.getCurrentProduct()
+```
+
+<a name="getExpression"></a>
+
+## getExpression(param)
+
+Returns a single or all expressions of a part, depending on whether a name is given or not.
+
+**Kind**: v1.part function  
+**Returns**: <code>object</code> - object containing result and optional messages
+
+```
+{
+  // with a name: the expression (VOID if not found); without: all expressions sorted by name
+  result: {
+    name: string,
+    value: real|VOID,
+    expression: string  // empty if the expression is a plain value
+  }|Array<{ name: string, value: real|VOID, expression: string }>|VOID,
+  messages?: { message: string, level: real, code: real, api: string }[]
+  maxLevel?: real
+}
+```
+
+| Param        | Type                                                        | Description                                                              |
+| ------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------ |
+| param        | <code>object</code>                                         | object containing the parameters                                         |
+| param.id     | <code>string</code> \| <code>real</code> \| <code>id</code> | id of the part to get the expression from                                |
+| [param.name] | <code>string</code>                                         | name of the expression to look for, if VOID all expressions are returned |
 
 **Example**
 
 ```js
 api.v1.part.getExpression({ id: part, name: 'height' })
+api.v1.part.getExpression({ id: part })
 ```
 
 <a name="getFeature"></a>
@@ -798,6 +880,50 @@ Returns the positions which uniquely identifying the geometries (brep element li
 
 ```js
 api.v1.part.getGeometryPositions({ elems: [15, 89] })
+```
+
+<a name="getMetadata"></a>
+
+## getMetadata([param])
+
+Returns the metadata of a part: name, expressions, number of entities, mass properties and bounding box.
+Intended for consumers which need an overview of a part without its geometry, e.g. a PDM.
+
+`massProperties.inertia` is the inertia tensor about `cog` per unit density (volume moments, length^5), in part
+coordinates: Ixx = integral of (y^2 + z^2) dV, Ixy = -integral of x\*y dV, with x, y, z relative to `cog`. Multiply
+it by the density for the mass moments of inertia. The solids are integrated one by one
+(`sf.kernel.getSolidMassProperties`) and moved to the part's center of gravity.
+
+ClassCAD has no materials, so `massProperties` is purely geometric: `cog` is the volume weighted center of the
+solids, and `cog` and `inertia` are those of the part only if all its solids have the same density.
+
+**Kind**: v1.part function  
+**Returns**: <code>object</code> - object containing result and optional messages
+
+```
+{
+  result: {
+    id: id,
+    name: string,
+    expressions: { name: string, value: real|VOID, expression: string }[],  // see v1.part.getExpression
+    entityCount: { solids: real, sheets: real, curves: real },  // number of entities of each type
+    massProperties?: { cog: point, volume: real, inertia: real[][] },  // of the solids, not available if the part has no solids
+    boundingBox?: { min: point, max: point }  // of all entities, not available if the part has no entities
+  }|VOID,
+  messages?: { message: string, level: real, code: real, api: string }[]
+  maxLevel?: real
+}
+```
+
+| Param      | Type                                                        | Description                                                                              |
+| ---------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [param]    | <code>object</code>                                         | object containing the parameters                                                         |
+| [param.id] | <code>string</code> \| <code>real</code> \| <code>id</code> | id of the part to get the metadata, if VOID metadata of the current product is returned. |
+
+**Example**
+
+```js
+api.v1.part.getMetadata({ id: part })
 ```
 
 <a name="getSketch"></a>
@@ -1001,6 +1127,47 @@ Connects an expression with a dimensional constraint in a sketch or a parameter 
 api.v1.part.linkWithExpression({ id: dimension, exprName: 'length', name: 'limit2' })
 ```
 
+<a name="loadImportedSolids"></a>
+
+## loadImportedSolids(param)
+
+Gives a part that was loaded from SCG (stored graphics, no BRep) the solids of its import features from the part's
+source: the OFB is loaded temporarily, the solids of its import features go into the matching entities of the part,
+and the temporary product is removed again. Instances, constraints, user data and the ids of the part stay as they
+are. With rebuild, the features after the import are rebuilt with the kernel, so the part can be edited afterwards.
+The source has to be an OFB of the same part (same import features and entities), else it is refused.
+
+**Kind**: v1.part function  
+**Returns**: <code>object</code> - object containing result and optional messages
+
+```
+{
+  result: { replaced: real } | VOID  // number of solids taken from the source
+  messages?: { message: string, level: real, code: real, api: string }[]
+  maxLevel?: real
+}
+```
+
+| Param               | Type                                                        | Default                      | Description                                                                                     |
+| ------------------- | ----------------------------------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------- |
+| param               | <code>object</code>                                         |                              | object containing the parameters                                                                |
+| param.id            | <code>string</code> \| <code>real</code> \| <code>id</code> |                              | id of the part                                                                                  |
+| [param.url]         | <code>string</code>                                         |                              | url to load the source from                                                                     |
+| [param.file]        | <code>string</code>                                         |                              | full path of the source. Path has to be a for the ClassCAD process reachable local or UNC path. |
+| [param.data]        | <code>string</code>                                         |                              | data/content of the source                                                                      |
+| [param.streamKey]   | <code>string</code>                                         |                              | key of an input stream holding the source                                                       |
+| [param.encoding]    | <code>&quot;base64&quot;</code>                             |                              | the encoding the data is encoded with. If compression is also set, the decoding happens first!  |
+| [param.compression] | <code>&quot;deflate&quot;</code>                            |                              | the compression algorithm the data is compressed with.                                          |
+| [param.format]      | <code>&quot;OFB&quot;</code>                                | <code>&quot;OFB&quot;</code> | format of the source (default="OFB")                                                            |
+| [param.rebuild]     | [<code>boolean</code>](#boolean)                            | <code>TRUE</code>            | rebuild the features after the import with the kernel (default=TRUE)                            |
+
+**Example**
+
+```js
+api.v1.part.loadImportedSolids({ id: part, url: 'https://.../Part_11.ofb', format: 'OFB' })
+api.v1.part.loadImportedSolids({ id: part, file: '/var/models/Part_11.ofb' })
+```
+
 <a name="mirror"></a>
 
 ## mirror(param)
@@ -1165,7 +1332,7 @@ api.v1.part.renameExpression({
 
 ## revolve(param)
 
-Creates or updates a revolve feature.
+Creates or updates a revolve feature. Optionally performs a boolean operation with target solids.
 If optional parameters are not set, the default values will be used, see (default=xy).
 
 **Kind**: v1.part function  
@@ -1179,22 +1346,30 @@ If optional parameters are not set, the default values will be used, see (defaul
 }
 ```
 
-| Param              | Type                                                        | Default                          | Description                                                                                                               |
-| ------------------ | ----------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| param              | <code>object</code>                                         |                                  | object containing the parameters                                                                                          |
-| param.id           | <code>string</code> \| <code>real</code> \| <code>id</code> |                                  | id of the part to create revolve feature in                                                                               |
-| [param.name]       | <code>string</code>                                         | <code>&quot;Revolve&quot;</code> | name of the revolve feature (default="Revolve")                                                                           |
-| param.references   | <code>Array&lt;(string\|real\|id)&gt;</code>                |                                  | array of ids of the sketch contour elements, sketch regions or composite curves                                           |
-| param.axisIds      | <code>Array&lt;(string\|real\|id)&gt;</code>                |                                  | array of ids, either a line (brep-edge, sketch-line or work-axis) or two points (brep-vertex, sketch-point or work-point) |
-| [param.startAngle] | <code>real</code> \| [<code>expression</code>](#expression) | <code>0</code>                   | start angle of the revolve in radians (default=0)                                                                         |
-| [param.endAngle]   | <code>real</code> \| [<code>expression</code>](#expression) | <code>2\*C:PI</code>             | end angle of the revolve in radians (default=2\*C:PI)                                                                     |
-| [param.inverted]   | [<code>boolean</code>](#boolean)                            | <code>FALSE</code>               | if true, rotation direction around axis is cw, if false ccw (default=FALSE)                                               |
+| Param                             | Type                                                                                                                                             | Default                              | Description                                                                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| param                             | <code>object</code>                                                                                                                              |                                      | object containing the parameters                                                                                                                            |
+| param.id                          | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                                      |                                      | id of the part to create revolve feature in                                                                                                                 |
+| [param.name]                      | <code>string</code>                                                                                                                              | <code>&quot;Revolve&quot;</code>     | name of the revolve feature (default="Revolve")                                                                                                             |
+| param.references                  | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                                     |                                      | array of ids of the sketch contour elements, sketch regions or composite curves                                                                             |
+| param.axisIds                     | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                                     |                                      | array of ids, either a line (brep-edge, sketch-line or work-axis) or two points (brep-vertex, sketch-point or work-point)                                   |
+| [param.startAngle]                | <code>real</code> \| [<code>expression</code>](#expression)                                                                                      | <code>0</code>                       | start angle of the revolve in radians (default=0)                                                                                                           |
+| [param.endAngle]                  | <code>real</code> \| [<code>expression</code>](#expression)                                                                                      | <code>2\*C:PI</code>                 | end angle of the revolve in radians (default=2\*C:PI)                                                                                                       |
+| [param.inverted]                  | [<code>boolean</code>](#boolean)                                                                                                                 | <code>FALSE</code>                   | if true, rotation direction around axis is cw, if false ccw (default=FALSE)                                                                                 |
+| [param.boolean]                   | <code>object</code>                                                                                                                              |                                      | optional boolean operation configuration                                                                                                                    |
+| [param.boolean.targets]           | <code>Array&lt;(string\|real\|id)&gt;</code> \| <code>Array&lt;object&gt;</code>                                                                 |                                      | targets as ids of the features to perform the boolean operation with or as objects containing an id and optional indices                                    |
+| param.boolean.targets[].id        | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                                      |                                      | id of the feature, to use as target for this boolean operation                                                                                              |
+| [param.boolean.targets[].indices] | <code>Array&lt;real&gt;</code>                                                                                                                   |                                      | if more than one solid is appended to the target feature, the indices can be used to specify which solids of the feature be used for this boolean operation |
+| [param.boolean.type]              | <code>&quot;NONE&quot;</code> \| <code>&quot;SUBTRACTION&quot;</code> \| <code>&quot;UNION&quot;</code> \| <code>&quot;INTERSECTION&quot;</code> | <code>&quot;SUBTRACTION&quot;</code> | type of the boolean operation (default="SUBTRACTION"), "NONE" creates a plain feature without boolean                                                       |
 
 **Example**
 
 ```js
 api.v1.part.revolve({ id: part, references: sketchLines, axisIds: [workAxis] })
 api.v1.part.revolve({ id: part, references: sketchLines, axisIds: [workAxis], startAngle: '3.14/2', endAngle: 3.14 })
+api.v1.part.revolve({ id: part, references: [sketchRegion], axisIds: [workAxis], boolean: { targets: [feature], type: 'SUBTRACTION' } })
+api.v1.part.revolve({ id: part, references: [sketchRegion], axisIds: [workAxis], boolean: { targets: [feature1, feature2], type: 'UNION' } })
+api.v1.part.revolve({ id: part, references: [sketchRegion], axisIds: [workAxis], boolean: { targets: [{ id: pattern, indices: [2] }], type: 'SUBTRACTION' } })
 ```
 
 <a name="rotation"></a>
@@ -1642,16 +1817,17 @@ If optional parameters are not set, the feature will keep the existing values.
 }
 ```
 
-| Param              | Type                                                                                                                         | Description                                         |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| param              | <code>object</code>                                                                                                          | object containing the parameters                    |
-| param.id           | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                  | id of the chamfer feature to update                 |
-| [param.name]       | <code>string</code>                                                                                                          | name of the chamfer feature                         |
-| [param.references] | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                 | selected brep edges to create chamfer on            |
-| [param.type]       | <code>&quot;EQUAL_DISTANCE&quot;</code> \| <code>&quot;TWO_DISTANCES&quot;</code> \| <code>&quot;DISTANCE_ANGLE&quot;</code> | type of the chamfer                                 |
-| [param.distance1]  | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | distance1 of the chamfer for all types              |
-| [param.distance2]  | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | distance2 of the chamfer for type = "TWO_DISTANCES" |
-| [param.angle]      | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | angle of the chamfer for type = "DISTANCE_ANGLE"    |
+| Param                      | Type                                                                                                                         | Description                                                                                                                       |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| param                      | <code>object</code>                                                                                                          | object containing the parameters                                                                                                  |
+| param.id                   | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                  | id of the chamfer feature to update                                                                                               |
+| [param.name]               | <code>string</code>                                                                                                          | name of the chamfer feature                                                                                                       |
+| [param.references]         | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                 | selected brep edges to create chamfer on                                                                                          |
+| [param.type]               | <code>&quot;EQUAL_DISTANCE&quot;</code> \| <code>&quot;TWO_DISTANCES&quot;</code> \| <code>&quot;DISTANCE_ANGLE&quot;</code> | type of the chamfer                                                                                                               |
+| [param.distance1]          | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | distance1 of the chamfer for all types                                                                                            |
+| [param.distance2]          | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | distance2 of the chamfer for type = "TWO_DISTANCES"                                                                               |
+| [param.angle]              | <code>real</code> \| [<code>expression</code>](#expression)                                                                  | angle of the chamfer for type = "DISTANCE_ANGLE"                                                                                  |
+| [param.tangentPropagation] | [<code>boolean</code>](#boolean)                                                                                             | extend every selected edge along its tangent-continuous chain on each recompute; only the selected edges are stored as references |
 
 **Example**
 
@@ -1879,23 +2055,30 @@ If optional parameters are not set, the feature will keep the existing values.
 }
 ```
 
-| Param              | Type                                                                                                                                  | Description                                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| param              | <code>object</code>                                                                                                                   | object containing the parameters                                                            |
-| param.id           | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                           | id of the extrusion feature to update                                                       |
-| [param.name]       | <code>string</code>                                                                                                                   | name of the extrusion feature                                                               |
-| [param.references] | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                          | array of ids of the sketch contour elements, sketch regions or composite curves             |
-| [param.type]       | <code>&quot;UP&quot;</code> \| <code>&quot;DOWN&quot;</code> \| <code>&quot;SYMMETRIC&quot;</code> \| <code>&quot;CUSTOM&quot;</code> | type of the extrusion                                                                       |
-| [param.limit1]     | <code>real</code> \| [<code>expression</code>](#expression)                                                                           | start of the extrusion, only used if type = "CUSTOM"                                        |
-| [param.limit2]     | <code>real</code> \| [<code>expression</code>](#expression)                                                                           | end of the extrusion                                                                        |
-| [param.taperAngle] | <code>real</code> \| [<code>expression</code>](#expression)                                                                           | tapers the extrusion along direction with given angle in radians                            |
-| [param.direction]  | <code>point</code> \| [<code>expression</code>](#expression)                                                                          | directon of the extrusion, only used if type = "CUSTOM"                                     |
-| [param.capEnds]    | [<code>boolean</code>](#boolean)                                                                                                      | if true, extrusion ends will be capped and a solid is created, else a sheet will be created |
+| Param                             | Type                                                                                                                                             | Description                                                                                                                                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| param                             | <code>object</code>                                                                                                                              | object containing the parameters                                                                                                                                                                                            |
+| param.id                          | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                                      | id of the extrusion feature to update                                                                                                                                                                                       |
+| [param.name]                      | <code>string</code>                                                                                                                              | name of the extrusion feature                                                                                                                                                                                               |
+| [param.references]                | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                                     | array of ids of the sketch contour elements, sketch regions or composite curves                                                                                                                                             |
+| [param.type]                      | <code>&quot;UP&quot;</code> \| <code>&quot;DOWN&quot;</code> \| <code>&quot;SYMMETRIC&quot;</code> \| <code>&quot;CUSTOM&quot;</code>            | type of the extrusion                                                                                                                                                                                                       |
+| [param.limit1]                    | <code>real</code> \| [<code>expression</code>](#expression)                                                                                      | start of the extrusion, only used if type = "CUSTOM"                                                                                                                                                                        |
+| [param.limit2]                    | <code>real</code> \| [<code>expression</code>](#expression)                                                                                      | end of the extrusion                                                                                                                                                                                                        |
+| [param.taperAngle]                | <code>real</code> \| [<code>expression</code>](#expression)                                                                                      | tapers the extrusion along direction with given angle in radians                                                                                                                                                            |
+| [param.direction]                 | <code>point</code> \| [<code>expression</code>](#expression)                                                                                     | directon of the extrusion, only used if type = "CUSTOM"                                                                                                                                                                     |
+| [param.capEnds]                   | [<code>boolean</code>](#boolean)                                                                                                                 | if true, extrusion ends will be capped and a solid is created, else a sheet will be created                                                                                                                                 |
+| [param.boolean]                   | <code>object</code>                                                                                                                              | optional boolean operation configuration                                                                                                                                                                                    |
+| [param.boolean.targets]           | <code>Array&lt;(string\|real\|id)&gt;</code> \| <code>Array&lt;object&gt;</code>                                                                 | targets as ids of the features to perform the boolean operation with or as objects containing an id and optional indices. Not given, the feature keeps its targets; an empty array with a type other than "NONE" is refused |
+| param.boolean.targets[].id        | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                                      | id of the feature, to use as target for this boolean operation                                                                                                                                                              |
+| [param.boolean.targets[].indices] | <code>Array&lt;real&gt;</code>                                                                                                                   | if more than one solid is appended to the target feature, the indices can be used to specify which solids of the feature be used for this boolean operation                                                                 |
+| [param.boolean.type]              | <code>&quot;NONE&quot;</code> \| <code>&quot;SUBTRACTION&quot;</code> \| <code>&quot;UNION&quot;</code> \| <code>&quot;INTERSECTION&quot;</code> | type of the boolean operation, "NONE" removes the boolean and the feature becomes a plain one. If the boolean object is not given, an existing boolean is kept with its targets and type                                    |
 
 **Example**
 
 ```js
 api.v1.part.updateExtrusion({ id: feature, references: [sketchLine1, sketchLine2, sketchLine3] })
+api.v1.part.updateExtrusion({ id: feature, boolean: { targets: [feature1], type: 'UNION' } })
+api.v1.part.updateExtrusion({ id: feature, boolean: { type: 'INTERSECTION' } })
 ```
 
 <a name="updateFillet"></a>
@@ -1916,13 +2099,14 @@ If optional parameters are not set, the feature will keep the existing values.
 }
 ```
 
-| Param              | Type                                                        | Description                             |
-| ------------------ | ----------------------------------------------------------- | --------------------------------------- |
-| param              | <code>object</code>                                         | object containing the parameters        |
-| param.id           | <code>string</code> \| <code>real</code> \| <code>id</code> | id of the fillet feature to update      |
-| [param.name]       | <code>string</code>                                         | name of the fillet feature              |
-| [param.references] | <code>Array&lt;(string\|real\|id)&gt;</code>                | selected brep edges to create fillet on |
-| [param.radius]     | <code>real</code> \| [<code>expression</code>](#expression) | radius of the fillet                    |
+| Param                      | Type                                                        | Description                                                                                                                       |
+| -------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| param                      | <code>object</code>                                         | object containing the parameters                                                                                                  |
+| param.id                   | <code>string</code> \| <code>real</code> \| <code>id</code> | id of the fillet feature to update                                                                                                |
+| [param.name]               | <code>string</code>                                         | name of the fillet feature                                                                                                        |
+| [param.references]         | <code>Array&lt;(string\|real\|id)&gt;</code>                | selected brep edges to create fillet on                                                                                           |
+| [param.radius]             | <code>real</code> \| [<code>expression</code>](#expression) | radius of the fillet                                                                                                              |
+| [param.tangentPropagation] | [<code>boolean</code>](#boolean)                            | extend every selected edge along its tangent-continuous chain on each recompute; only the selected edges are stored as references |
 
 **Example**
 
@@ -2070,22 +2254,29 @@ If optional parameters are not set, the feature will keep the existing values.
 }
 ```
 
-| Param              | Type                                                        | Description                                                                                                               |
-| ------------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| param              | <code>object</code>                                         | object containing the parameters                                                                                          |
-| param.id           | <code>string</code> \| <code>real</code> \| <code>id</code> | id of the revolve feature to update                                                                                       |
-| [param.name]       | <code>string</code>                                         | name of the revolve feature                                                                                               |
-| [param.references] | <code>Array&lt;(string\|real\|id)&gt;</code>                | array of ids of the sketch contour elements, sketch regions or composite curves                                           |
-| [param.axisIds]    | <code>Array&lt;(string\|real\|id)&gt;</code>                | array of ids, either a line (brep-edge, sketch-line or work-axis) or two points (brep-vertex, sketch-point or work-point) |
-| [param.startAngle] | <code>real</code> \| [<code>expression</code>](#expression) | start angle of the revolve in radians                                                                                     |
-| [param.endAngle]   | <code>real</code> \| [<code>expression</code>](#expression) | end angle of the revolve in radians                                                                                       |
-| [param.inverted]   | [<code>boolean</code>](#boolean)                            | if true, rotation direction around axis is cw, if false ccw                                                               |
+| Param                             | Type                                                                                                                                             | Description                                                                                                                                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| param                             | <code>object</code>                                                                                                                              | object containing the parameters                                                                                                                                                                                            |
+| param.id                          | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                                      | id of the revolve feature to update                                                                                                                                                                                         |
+| [param.name]                      | <code>string</code>                                                                                                                              | name of the revolve feature                                                                                                                                                                                                 |
+| [param.references]                | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                                     | array of ids of the sketch contour elements, sketch regions or composite curves                                                                                                                                             |
+| [param.axisIds]                   | <code>Array&lt;(string\|real\|id)&gt;</code>                                                                                                     | array of ids, either a line (brep-edge, sketch-line or work-axis) or two points (brep-vertex, sketch-point or work-point)                                                                                                   |
+| [param.startAngle]                | <code>real</code> \| [<code>expression</code>](#expression)                                                                                      | start angle of the revolve in radians                                                                                                                                                                                       |
+| [param.endAngle]                  | <code>real</code> \| [<code>expression</code>](#expression)                                                                                      | end angle of the revolve in radians                                                                                                                                                                                         |
+| [param.inverted]                  | [<code>boolean</code>](#boolean)                                                                                                                 | if true, rotation direction around axis is cw, if false ccw                                                                                                                                                                 |
+| [param.boolean]                   | <code>object</code>                                                                                                                              | optional boolean operation configuration                                                                                                                                                                                    |
+| [param.boolean.targets]           | <code>Array&lt;(string\|real\|id)&gt;</code> \| <code>Array&lt;object&gt;</code>                                                                 | targets as ids of the features to perform the boolean operation with or as objects containing an id and optional indices. Not given, the feature keeps its targets; an empty array with a type other than "NONE" is refused |
+| param.boolean.targets[].id        | <code>string</code> \| <code>real</code> \| <code>id</code>                                                                                      | id of the feature, to use as target for this boolean operation                                                                                                                                                              |
+| [param.boolean.targets[].indices] | <code>Array&lt;real&gt;</code>                                                                                                                   | if more than one solid is appended to the target feature, the indices can be used to specify which solids of the feature be used for this boolean operation                                                                 |
+| [param.boolean.type]              | <code>&quot;NONE&quot;</code> \| <code>&quot;SUBTRACTION&quot;</code> \| <code>&quot;UNION&quot;</code> \| <code>&quot;INTERSECTION&quot;</code> | type of the boolean operation, "NONE" removes the boolean and the feature becomes a plain one. If the boolean object is not given, an existing boolean is kept with its targets and type                                    |
 
 **Example**
 
 ```js
 api.v1.part.updateRevolve({ id: feature, startAngle: 0.785 })
 api.v1.part.updateRevolve({ id: feature, inverted: TRUE })
+api.v1.part.updateRevolve({ id: feature, boolean: { targets: [feature1], type: 'UNION' } })
+api.v1.part.updateRevolve({ id: feature, boolean: { type: 'INTERSECTION' } })
 ```
 
 <a name="updateRotation"></a>

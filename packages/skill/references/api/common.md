@@ -4,6 +4,14 @@
 
 Runs the given api calls in a sequence.
 
+A job can reuse the result of a preceding job by writing a reference "${...}" into its parameters.
+The reference addresses the preceding job either by its name (job property "resultName") or by its zero based
+index and may walk into the result, e.g. "${part}", "${1}", "${part.solids[0].id}", "${sketch.origin.x}".
+Parameters are searched recursively, a parameter that consists of exactly one reference is replaced by
+the referenced value itself (so an id stays an id), a reference embedded in a longer string is replaced
+by its string representation. A literal "${" is written as "$${".
+A job whose reference cannot be resolved is not executed and reports an error.
+
 **Kind**: v1.common function  
 **Returns**: <code>object</code> - object containing result and optional messages
 
@@ -19,17 +27,28 @@ Runs the given api calls in a sequence.
 }
 ```
 
-| Param                | Type                             | Description                                                               |
-| -------------------- | -------------------------------- | ------------------------------------------------------------------------- |
-| param                | <code>object</code>              | object containing all the parameters                                      |
-| param.jobs           | <code>Array&lt;object&gt;</code> | an array of objects containing api jobs to be executed in one single call |
-| param.jobs[].api     | <code>string</code>              | the api of the job to be called                                           |
-| [param.jobs[].param] | <code>object</code>              | the parameters to be used for the job api call                            |
+| Param                     | Type                             | Default            | Description                                                                                                                               |
+| ------------------------- | -------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| param                     | <code>object</code>              |                    | object containing all the parameters                                                                                                      |
+| param.jobs                | <code>Array&lt;object&gt;</code> |                    | an array of objects containing api jobs to be executed in one single call                                                                 |
+| param.jobs[].api          | <code>string</code>              |                    | the api of the job to be called                                                                                                           |
+| [param.jobs[].param]      | <code>object</code>              |                    | the parameters to be used for the job api call                                                                                            |
+| [param.jobs[].resultName] | <code>string</code>              |                    | name to bind the result of this job to, to be used in references of following jobs                                                        |
+| [param.stopOnError]       | <code>boolean</code>             | <code>FALSE</code> | flag to define whether the remaining jobs are skipped as soon as a job reports an error or a reference cannot be resolved (default=FALSE) |
 
 **Example**
 
 ```js
 api.v1.common.batch({ jobs: [{ api: 'v1.common.clear' }, { api: 'v1.part.create' }, { api: 'v1.common.save', param: { format: 'OFB', encoding: 'base64' } }] })
+api.v1.common.batch({
+  stopOnError: TRUE,
+  jobs: [
+    { api: 'v1.common.clear' },
+    { api: 'v1.part.create', param: { name: 'Plate' }, resultName: 'part' },
+    { api: 'v1.part.box', param: { id: '${part}', name: 'Box' } },
+    { api: 'v1.common.setUserData', param: { id: '${1}', key: 'material', value: 'aluminum' } },
+  ],
+})
 ```
 
 <a name="clear"></a>
@@ -184,6 +203,8 @@ Returns the current general settings from the database
     chordHeightTol: real
     angleTol: real
     doCurveTessellation: boolean
+    referencingVersion: real
+    defaultReferencingVersion: real
   }
   messages?: { message: string, level: real, code: real, api: string }[]
   maxLevel?: real
@@ -217,6 +238,40 @@ Returns the faceting parameters used to tessellate surfaces and curves.
 
 ```js
 api.v1.common.getFacetingParameters()
+```
+
+<a name="getPlan"></a>
+
+## getPlan()
+
+What the engine may do, as its key says: apps ask this to act on the plan, also where they did not
+fetch the key themselves (a native worker, an offline key). The engine applied it at startup.
+
+**Kind**: v1.common function  
+**Returns**: <code>object</code> - object containing result and optional messages
+
+```
+{
+  result: {
+    plan: string,        // the plan's id ("free", "solo", "contract", ...); "" for a key without a plan: every format, as before
+    label?: string,        // the plan's name ("Free")
+    exportFormats?: string[],  // the plan's export formats ("stl", "step", "ofb", "dxf", "svg", "scg"), or ["*"] for every format
+    fileTypes?: string[],    // the file types the engine exports for them; [] for every format
+    apis?: string[],      // the API groups of the key
+    engine?: "native"|"wasm",
+    origins?: string[],      // where a WebAssembly engine may run
+    validUntil?: string,    // until when the key holds (UTC)
+    rights?: object        // every right of the plan or contract (editorMinutes, shareGuests, pdm, ...)
+  }
+  messages?: { message: string, level: real, code: real, api: string }[]
+  maxLevel?: real
+}
+```
+
+**Example**
+
+```js
+api.v1.common.getPlan()
 ```
 
 <a name="getUserData"></a>
@@ -291,27 +346,32 @@ By default an STL file is loaded as PolyBrep and can mainly be used for visualis
 
 ```
 {
-  result: { id: id } | VOID  // object containing the id of the loaded model
+  result: {
+    id: id          // the id of the loaded model
+    referencingMigration?: {  // only present when the model was migrated while loading
+      from: real, to: real, total: real, resolvedByPosition: string[], invalid: string[]
+    }
+  } | VOID
   messages?: { message: string, level: real, code: real, api: string }[]
   maxLevel?: real
 }
 ```
 
-| Param                | Type                                                                                         | Default            | Description                                                                                                                                   |
-| -------------------- | -------------------------------------------------------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| param                | <code>object</code>                                                                          |                    | object containing the parameters                                                                                                              |
-| [param.url]          | <code>string</code>                                                                          |                    | url to load file from                                                                                                                         |
-| [param.file]         | <code>string</code>                                                                          |                    | full path of the file. Path has to be a for the ClassCAD process reachable local or UNC path.                                                 |
-| [param.data]         | <code>string</code>                                                                          |                    | data/content of the model to load. If you want to load binary data, you have to string encode first. See encoding for possible encodings.     |
-| [param.format]       | <code>&quot;OFB&quot;</code> \| <code>&quot;STP&quot;</code> \| <code>&quot;IWP&quot;</code> |                    | the format of the data. For load from file, the format is not needed if the extension fits the format.                                        |
-| [param.doClear]      | <code>boolean</code>                                                                         | <code>FALSE</code> | if true, the drawing is cleared before loading and BaseModeling is initialised if needed (default=FALSE)                                      |
-| [param.ident]        | <code>string</code>                                                                          |                    | custom string identifier for the loaded root product                                                                                          |
-| [param.encoding]     | <code>&quot;base64&quot;</code>                                                              |                    | the encoding the data is encoded with. If compression is also set, the decoding happens first! If loading as file, encoding has no influence. |
-| [param.compression]  | <code>&quot;deflate&quot;</code>                                                             |                    | the compression algorithm the data is compressed with. If saving as file, compression has no influence.                                       |
-| [param.ofb]          | <code>object</code>                                                                          |                    | options to configure the ofb data, if the format == ofb.                                                                                      |
-| [param.ofb.geometry] | <code>real</code>                                                                            | <code>2</code>     | (default=2). - 2: use stored geometry - 3: use stored graphics - 4: use stored geometry and graphics                                          |
-| [param.stp]          | <code>object</code>                                                                          |                    | options to configure the ofb data, if the format == stp.                                                                                      |
-| [param.stp.asPart]   | <code>boolean</code>                                                                         | <code>FALSE</code> | (default=FALSE). - FALSE: stp files are loaded using assembly structure. - TRUE: stp files are loaded into part without assembly structures.  |
+| Param                | Type                                                                                                                         | Default            | Description                                                                                                                                   |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| param                | <code>object</code>                                                                                                          |                    | object containing the parameters                                                                                                              |
+| [param.url]          | <code>string</code>                                                                                                          |                    | url to load file from                                                                                                                         |
+| [param.file]         | <code>string</code>                                                                                                          |                    | full path of the file. Path has to be a for the ClassCAD process reachable local or UNC path.                                                 |
+| [param.data]         | <code>string</code>                                                                                                          |                    | data/content of the model to load. If you want to load binary data, you have to string encode first. See encoding for possible encodings.     |
+| [param.format]       | <code>&quot;OFB&quot;</code> \| <code>&quot;STP&quot;</code> \| <code>&quot;IWP&quot;</code> \| <code>&quot;SCG&quot;</code> |                    | the format of the data. For load from file, the format is not needed if the extension fits the format.                                        |
+| [param.doClear]      | <code>boolean</code>                                                                                                         | <code>FALSE</code> | if true, the drawing is cleared before loading and BaseModeling is initialised if needed (default=FALSE)                                      |
+| [param.ident]        | <code>string</code>                                                                                                          |                    | custom string identifier for the loaded root product                                                                                          |
+| [param.encoding]     | <code>&quot;base64&quot;</code>                                                                                              |                    | the encoding the data is encoded with. If compression is also set, the decoding happens first! If loading as file, encoding has no influence. |
+| [param.compression]  | <code>&quot;deflate&quot;</code>                                                                                             |                    | the compression algorithm the data is compressed with. If saving as file, compression has no influence.                                       |
+| [param.ofb]          | <code>object</code>                                                                                                          |                    | options to configure the ofb data, if the format == ofb.                                                                                      |
+| [param.ofb.geometry] | <code>real</code>                                                                                                            | <code>2</code>     | (default=2). - 2: use stored geometry - 3: use stored graphics - 4: use stored geometry and graphics                                          |
+| [param.stp]          | <code>object</code>                                                                                                          |                    | options to configure the ofb data, if the format == stp.                                                                                      |
+| [param.stp.asPart]   | <code>boolean</code>                                                                                                         | <code>FALSE</code> | (default=FALSE). - FALSE: stp files are loaded using assembly structure. - TRUE: stp files are loaded into part without assembly structures.  |
 
 **Example**
 
@@ -320,6 +380,41 @@ api.v1.common.load({ url: 'https://.../file.ofb', format: 'OFB' })
 api.v1.common.load({ file: '/var/models/file.stp' })
 api.v1.common.load({ file: '/var/models/file.stp', stp: { asPart: TRUE } })
 api.v1.common.load({ data: 'xx124b', format: 'OFB' })
+```
+
+<a name="migrateReferencing"></a>
+
+## migrateReferencing(param)
+
+Converts the loaded model to a newer referencing version.
+
+A model keeps the referencing version it was stored with, so this is the only way to move an
+existing model forward. Downgrading is refused: the ids stored in a reference mean something
+different per version and there is no way back.
+
+References that could not be matched by identity are repaired by their position instead. Those
+are reported by name because a position match may have picked a different element than intended.
+
+**Kind**: v1.common function  
+**Returns**: <code>object</code> - object containing result and optional messages
+
+```
+{
+  result: { from: real, to: real, total: real, resolvedByPosition: string[], invalid: string[] }
+  messages?: { message: string, level: real, code: real, api: string }[]
+  maxLevel?: real
+}
+```
+
+| Param         | Type                | Description                           |
+| ------------- | ------------------- | ------------------------------------- |
+| param         | <code>object</code> | object containing all the parameters  |
+| param.version | <code>real</code>   | the referencing version to migrate to |
+
+**Example**
+
+```js
+api.v1.common.migrateReferencing({ version: 3 })
 ```
 
 <a name="recalc"></a>
@@ -415,7 +510,7 @@ and assembly information is lost. By default the model is written to a data stri
 ```
 {
   result: {
-    success: boolean,
+    success: boolean,  // FALSE when the data could not be written; the reason is in messages
     content?: string  // content is the data of the model and is only available if neither file nor url is defined.
   }
   messages?: { message: string, level: real, code: real, api: string }[]
@@ -531,6 +626,7 @@ Sets the current and initial general settings on the database.
 | [param.chordHeightTol]            | <code>real</code>    | distance tolerance between geometrical arc and tesselated arc                                                                                                                   |
 | [param.angleTol]                  | <code>real</code>    | angle tolerance between two surfaces of tesselation                                                                                                                             |
 | [param.doCurveTessellation]       | <code>boolean</code> | flag defines if analytic curves (e.g. arc) are tesselated on server (=true) or on client (=false)                                                                               |
+| [param.referencingVersion]        | <code>real</code>    | the version number to set for referencing, if not set the current version will be used as referencing version                                                                   |
 
 **Example**
 

@@ -20,7 +20,7 @@ const apiJsRoot = dirname(createRequire(import.meta.url).resolve('@classcad/api-
 const apisDir = join(apiJsRoot, 'build', 'types', 'apis', 'v1')
 const outputPath = join(root, 'method-registry.json')
 
-const DOMAINS = ['assembly', 'common', 'curve', 'drawing2d', 'part', 'sketch', 'solid']
+const DOMAINS = ['assembly', 'brep', 'common', 'curve', 'drawing2d', 'part', 'sketch', 'solid']
 
 function jsdocSummary(node) {
   // Concatenate all leading JSDoc comments' main text (before the first @tag).

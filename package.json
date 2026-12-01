@@ -14,7 +14,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@classcad/api-js": "https://awvstatic.com/classcad/download/release/21.2.0/classcad-api-js-21.2.0.tgz",
+    "@classcad/api-js": "https://awvstatic.com/classcad/download/alpha/21.2.1-alpha.273/js/classcad-api-js-21.2.1-alpha.273.tgz",
     "sharp": "^0.34.5",
     "ws": "^8.19.0",
     "@classcad/script": "0.x",

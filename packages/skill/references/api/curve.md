@@ -223,19 +223,21 @@ Creates one or multiple arcs defined by start-, end- and center point.
 }
 ```
 
-| Param               | Type                                                        | Default           | Description                                                                                                    |
-| ------------------- | ----------------------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------- |
-| param               | <code>object</code> \| <code>Array&lt;object&gt;</code>     |                   | object or objects containing all the parameters                                                                |
-| param.id            | <code>string</code> \| <code>real</code> \| <code>id</code> |                   | id of the shape, which is the container of the created arc                                                     |
-| param.startPos      | <code>point</code>                                          |                   | start position of the arc                                                                                      |
-| param.endPos        | <code>point</code>                                          |                   | end position of the arc                                                                                        |
-| param.centerPos     | <code>point</code>                                          |                   | center position of the arc                                                                                     |
-| [param.isClockwise] | <code>boolean</code>                                        | <code>TRUE</code> | flag to define whether the arc is clockwise from start- to end-point around center-point or not (default=TRUE) |
+| Param               | Type                                                        | Default                | Description                                                                                                                                                                                             |
+| ------------------- | ----------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| param               | <code>object</code> \| <code>Array&lt;object&gt;</code>     |                        | object or objects containing all the parameters                                                                                                                                                         |
+| param.id            | <code>string</code> \| <code>real</code> \| <code>id</code> |                        | id of the shape, which is the container of the created arc                                                                                                                                              |
+| param.startPos      | <code>point</code>                                          |                        | start position of the arc                                                                                                                                                                               |
+| param.endPos        | <code>point</code>                                          |                        | end position of the arc                                                                                                                                                                                 |
+| param.centerPos     | <code>point</code>                                          |                        | center position of the arc                                                                                                                                                                              |
+| [param.normal]      | <code>point</code>                                          | <code>\{0,0,1\}</code> | normal of the arc plane, defines what clockwise means. Start-, end- and center point must lie in the plane perpendicular to it; arcs outside a plane parallel to XY need their normal (default={0,0,1}) |
+| [param.isClockwise] | <code>boolean</code>                                        | <code>TRUE</code>      | sweep direction from start- to end-point about the normal, seen from the tip of the normal (looking against it): TRUE clockwise, FALSE counterclockwise, like isClockwise of sketch arcs (default=TRUE) |
 
 **Example**
 
 ```js
-api.v1.curve.arcByCenter({ id: shape, centerPos: [0, 0, 0], startPos: [10, 0, 0], endPos: [0, 10, 0] })
+api.v1.curve.arcByCenter({ id: shape, centerPos: [0, 0, 0], startPos: [10, 0, 0], endPos: [0, 10, 0], isClockwise: FALSE })
+api.v1.curve.arcByCenter({ id: shape, centerPos: [0, 0, 0], startPos: [10, 0, 0], endPos: [-10, 0, 0], normal: [0, 1, 0] })
 ```
 
 <a name="arcByCenterRadAngle"></a>
@@ -487,11 +489,12 @@ Creates an interpolation curve through given array of points
 }
 ```
 
-| Param        | Type                                                        | Description                                                                |
-| ------------ | ----------------------------------------------------------- | -------------------------------------------------------------------------- |
-| param        | <code>object</code>                                         | object containing all the parameters                                       |
-| param.id     | <code>string</code> \| <code>real</code> \| <code>id</code> | id of the shape, which is the container of the created interpolation curve |
-| param.points | <code>Array&lt;point&gt;</code>                             | needs always degree + 1 points                                             |
+| Param          | Type                                                        | Description                                                                                                                                                                                                                                                                    |
+| -------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| param          | <code>object</code>                                         | object containing all the parameters                                                                                                                                                                                                                                           |
+| param.id       | <code>string</code> \| <code>real</code> \| <code>id</code> | id of the shape, which is the container of the created interpolation curve                                                                                                                                                                                                     |
+| param.points   | <code>Array&lt;point&gt;</code>                             | points the curve passes through, at least 2 points are needed and consecutive points must not be identical                                                                                                                                                                     |
+| [param.degree] | <code>real</code>                                           | degree of the curve, an integer from 1 to 17 (limit of the geometry kernel) which is smaller than the number of points. If not provided, the degree is the number of points - 1 for up to 18 points (a single polynomial segment through all the points) and 3 for more points |
 
 **Example**
 
@@ -503,6 +506,17 @@ api.v1.curve.interpolationCurve({
     [5, 15, 0],
     [10, 0, 0],
   ],
+})
+api.v1.curve.interpolationCurve({
+  id: shape,
+  points: [
+    [0, 0, 0],
+    [5, 15, 0],
+    [10, 0, 0],
+    [15, -15, 0],
+    [20, 0, 0],
+  ],
+  degree: 3,
 })
 ```
 
@@ -571,9 +585,10 @@ api.v1.curve.line({ id: shape, startPos: [0, 0, 0], endPos: [10, 10, 0] })
 ## polyline2d(param)
 
 Creates a single or multiple entity array of lines and arcs, given a polyline definition with array of points and bulges
-The points of the poyline must lying in the same plane.
+All points must have the same z, i.e. lie in a plane parallel to XY; rotate or transform the shape for other planes.
 The bulge is tan(a/4), a is the included angle for the arc between the two points.
-A bulge is positive for arcs directed counterclockwise when looking in opposite direction of the normal.
+A positive bulge sweeps counterclockwise seen from +Z, i.e. the arc lies right of the travel direction:
+it rounds a counterclockwise outline outward and a clockwise outline inward. A negative bulge mirrors it.
 A semicircle has the bulge 1, a straight line the bulge 0.
 
 **Kind**: v1.curve function  

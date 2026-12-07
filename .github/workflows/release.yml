@@ -1,7 +1,9 @@
 # Release: push a tag mcp-vX.Y.Z and this publishes everything that is new.
 #
 #   1. builds and tests the monorepo at the tag
-#   2. checks that the MCP's versions agree with the tag (scripts/release-check.mjs)
+#   2. checks that the MCP's versions agree with the tag, and that every
+#      @classcad/api-js installed for the release is the ClassCAD release the
+#      engine runs (scripts/release-check.mjs)
 #   3. publishes to npm every package whose version is not there yet, in
 #      dependency order (@classcad/skill, script, renderer, @buerli.io/ai,
 #      @classcad/mcp) — through npm's trusted publishing: no token and no 2FA

@@ -44,11 +44,12 @@ const MEET_TIMEOUT_MS = 10_000
 /** How many guests one session takes at most: the most a plan names, and the host's own app. */
 const MAX_GUESTS = 17
 /**
- * Guests by the host's plan, as the plans name them by default (shareGuests in buerli-backend's
- * plans.ts). The sign-in's `guests` claim wins: the number admins set for the plan or the contract.
- * Free offers no sessions. A sign-in without either claim yet counts as the trial.
+ * Guests by the host's plan, as the plans name them by default (shareGuests in sdkjs's
+ * packages/backend/functions/src/plans/plans.ts), for sign-ins from before the `guests` claim. The
+ * claim wins: the number admins set for the plan or the contract. Solo, a plan there is no more (it went
+ * into Free), counts as Free. A sign-in without either claim yet counts as the trial.
  */
-export const GUESTS_BY_PLAN: Record<string, number> = { free: 0, trial: 2, solo: 2, pro: 16, business: 16, contract: 16, staff: 16, admin: 16 }
+export const GUESTS_BY_PLAN: Record<string, number> = { free: 2, trial: 2, solo: 2, pro: 16, business: 16, contract: 16, staff: 16, admin: 16 }
 /**
  * An MCP's own app comes in under the share link like a guest, so its session takes one more than its plan
  * names. A page is the host's app itself (`page`): its session takes what the plan names.

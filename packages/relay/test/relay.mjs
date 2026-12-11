@@ -174,10 +174,9 @@ test('a session is offered by a signed-in machine, and by nobody else', { skip: 
   await host.closed
 })
 
-test("the host's plan decides: Free offers no session, Solo takes two guests and the host's own app", { skip: OLD_NODE }, async () => {
-  await assert.rejects(asHost(invite('free'), { plan: 'free' }).opened, /HTTP 403/, 'Free does not share')
-  const t = invite('solo')
-  const host = asHost(t, { plan: 'solo' })
+test("the host's plan decides: Free takes two guests and the host's own app", { skip: OLD_NODE }, async () => {
+  const t = invite('free')
+  const host = asHost(t, { plan: 'free' })
   await host.opened
   // The host's own app, under the share link, and two guests
   const guests = [socket(`${SESSION}/?invite=${t}`), socket(`${SESSION}/?invite=${t}`), socket(`${SESSION}/?invite=${t}`)]
@@ -211,7 +210,7 @@ test('a page offers with its sign-in as a protocol, and hears a refusal as a clo
     [null, 4401, 'Unauthorized'],
     ['not.a.token', 4401, 'Unauthorized'],
     [idToken({ exp: now() - 600 }), 4401, 'Unauthorized'],
-    [idToken({ plan: 'free' }), 4403, 'Sharing a session is not part of your plan: https://classcad.ch/subscriptions'],
+    [idToken({ plan: 'free', guests: 0 }), 4403, 'Sharing a session is not part of your plan: https://classcad.ch/subscriptions'],
   ]) {
     const refused = asPage(t, sign)
     await refused.opened
@@ -236,8 +235,8 @@ test('a page offers with its sign-in as a protocol, and hears a refusal as a clo
 })
 
 test("a page is the host's app itself: its session takes the guests its plan names", { skip: OLD_NODE }, async () => {
-  const t = invite('page-solo')
-  const host = asPage(t, idToken({ plan: 'solo' }))
+  const t = invite('page-free')
+  const host = asPage(t, idToken({ plan: 'free' }))
   await host.opened
   const guests = [socket(`${SESSION}/?invite=${t}`), socket(`${SESSION}/?invite=${t}`)]
   await Promise.all(guests.map(g => g.opened))

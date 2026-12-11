@@ -150,6 +150,6 @@ export function exportAllowed(format: string): { ok: true } | { ok: false; messa
   const label = plan.plan ? plan.plan[0].toUpperCase() + plan.plan.slice(1) : 'This plan'
   return {
     ok: false,
-    message: `${label} exports ${plan.exportFormats.map(f => f.toUpperCase()).join(' and ')}. ${format.toUpperCase()} comes with Solo and up: https://classcad.ch/subscriptions`,
+    message: `${label} exports ${plan.exportFormats.map(f => f.toUpperCase()).join(' and ')}. ${format.toUpperCase()} comes with other plans: https://classcad.ch/subscriptions`,
   }
 }

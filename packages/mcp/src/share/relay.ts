@@ -84,7 +84,7 @@ const refusal = (status: number | undefined): string =>
   status === 401
     ? 'the relay did not accept this machine\'s sign-in'
     : status === 403
-      ? 'sharing a session comes with Solo and up (https://classcad.ch/subscriptions); on Free the session stays on this machine'
+      ? 'sharing a session is not part of this account\'s plan (https://classcad.ch/subscriptions); the session stays on this machine'
       : status === 409
         ? 'the relay holds this invite for somebody else'
         : `the relay answered HTTP ${status ?? '?'}`

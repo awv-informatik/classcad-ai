@@ -33,7 +33,7 @@ jobs:
       - name: npm with trusted publishing (11.5.1 or later)
         run: npm install -g npm@^11.5.1
       - run: npm install
-      # The app the MCP carries: packages/app, Buerligons from npm (@buerli.io/buerligons, at the
+      # The app the MCP carries: packages/app, ClassCAD Modeler from npm (@classcad/modeler, at the
       # version packages/app pins) in a page that joins its session, built into packages/mcp/app.
       - name: The app
         run: npm run build:app -w @classcad/mcp

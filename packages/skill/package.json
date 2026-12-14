@@ -1,6 +1,6 @@
 {
   "name": "@classcad/skill",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "description": "LLM skill for the ClassCAD headless CAD engine — structured API references with verified annotations that help AI agents generate correct ClassCAD code",
   "license": "MIT",
   "repository": {
@@ -47,7 +47,7 @@
     "test:update": "node test/snapshot.mjs --update"
   },
   "devDependencies": {
-    "@classcad/api-js": "https://awvstatic.com/classcad/download/alpha/21.2.1-alpha.273/js/classcad-api-js-21.2.1-alpha.273.tgz",
+    "@classcad/api-js": "https://awvstatic.com/classcad/download/release/21.3.0/js/classcad-api-js-21.3.0.tgz",
     "typescript": "^5.1.0"
   },
   "publishConfig": {

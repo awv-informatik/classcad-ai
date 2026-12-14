@@ -225,7 +225,7 @@ From a terminal, the same flow and more (`node dist/server.js <command>` in a ch
 | `CLASSCAD_WASM_ORIGIN`   | Origin the local engine says it runs on. Default `http://localhost`, which keys for local use allow on any port. |
 | `CLASSCAD_WASM`          | `off`: no local engine (a worker only).                                                                             |
 | `CLASSCAD_KEY_URL`, `CLASSCAD_KEY_FILE` | The token exchange (default the plans backend's `/api/v1/key`) and where the engine's key is kept (default `~/.classcad-mcp/engine-key.json`). |
-| `CLASSCAD_WASM_VERSION`  | ClassCAD release to host. Default `21.2.0` (what the buerli apps load).                                            |
+| `CLASSCAD_WASM_VERSION`  | ClassCAD release to host. Default `21.3.0` (what the SDK 3.0 apps load).                                             |
 | `CLASSCAD_WASM_DIR`      | Where the release assets are cached. Default `~/.classcad-mcp/wasm/<version>`.                                     |
 | `CLASSCAD_WASM_URL`      | Download base override. Default `https://awvstatic.com/classcad/download/release/<version>/wasm`.                  |
 
@@ -385,7 +385,7 @@ The local engine always generates everything a command changed. A session the MC
 npm install                      # monorepo root
 npm run build                    # skill → script → renderer → mcp (+ buerli-ai)
 cd packages/mcp
-npm run build:app                # the app: packages/app (Buerligons from npm, @buerli.io/buerligons) built → app/
+npm run build:app                # the app: packages/app (ClassCAD Modeler from npm, @classcad/modeler) built → app/
 npm run build                    # tsc, app/ → dist/app/; postbuild runs the contract tests (emission, daemon, sign-in, sharing, the relay)
 npm test                         # + the live tests: the local WASM engine, and a worker on CLASSCAD_WS_URL if one runs
 node dist/server.js              # the stdio shim by hand (starts/uses the daemon)
@@ -404,7 +404,7 @@ Source map: `src/server.ts` (stdio shim: find/start daemon, proxy, in-process fa
 
 Releases run in GitHub Actions ([release.yml](../../.github/workflows/release.yml)), without tokens or 2FA prompts:
 
-0. The app is Buerligons, from npm: `@buerli.io/buerligons` at the version `package.json` pins (a devDependency), built in its `mcp` mode (`dist/mcp`). Buerligons is developed in the [buerli](https://github.com/awv-informatik/buerli) repository, where every push to `next` publishes a beta (`npm view @buerli.io/buerligons dist-tags`). To ship another, change the pin. `npm run build:app` copies it into `packages/mcp/app/` (`app/SOURCE.txt` names the version), the workflow does too, and `release-check` stops a release that would go out without the app.
+0. The app is ClassCAD Modeler (Buerligons), from npm: `@classcad/modeler` in `packages/app`, at the version its `package.json` pins, with `@classcad/client` beside it. The modeler is developed in the [sdkjs](https://github.com/awv-informatik/sdkjs) repository, where every push to `next` publishes a beta (`npm view @classcad/modeler dist-tags`). To ship another, change the pins. `npm run build:app` builds the page into `packages/mcp/app/` (`app/SOURCE.txt` names the version), the workflow does too, and `release-check` stops a release that would go out without the app.
 1. Bump the MCP's version everywhere it is named: `package.json`, `VERSION` in `src/mcp-server.ts`, `server.json` (`version` and `packages[0].version`), and the Claude plugin (`plugins/classcad/.claude-plugin/plugin.json` and `PACKAGE` in `plugins/classcad/launch.mjs`). The plugin is installed from this repository's `master` and runs the package version it pins: its README and its skill describe that version, so what a release changes for the user goes into them with this step, not before. Bump `@classcad/skill`, `script` or `renderer` too if they changed.
 2. `node scripts/release-check.mjs mcp-vX.Y.Z` (from the repo root, after `npm install` and `npm run build:app`) checks that the versions agree and that every `@classcad/api-js` is the ClassCAD release the engine runs (below), and lists what is new on npm.
 3. Commit, push, then `git tag mcp-vX.Y.Z && git push origin mcp-vX.Y.Z`.

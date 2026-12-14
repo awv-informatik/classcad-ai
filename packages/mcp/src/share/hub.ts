@@ -11,8 +11,9 @@
 //   per command  StructurePatch · Graphic · Result   (streaming connections)
 //                Result with the graphic on it        (bundled connections)
 //   Presence     from the other guests and from the host
-// The engine itself speaks an older dialect (Patch/ops, binary packages, the
-// value nested in `result`); pieces() translates it.
+// The engine itself speaks an older dialect up to ClassCAD 21.2.0 (Patch/ops,
+// binary packages, the value nested in `result`), the server's frames from
+// 21.3.0 (StructurePatch, Graphic, the level on the Result); pieces() takes both.
 //
 // Where this differs from a server, and why:
 //   • Emission. A server generates per command what the ORIGINATOR's
@@ -137,6 +138,8 @@ export function pieces(req: Record<string, any>, res: EngineExecuteResult): Piec
   let answer: Record<string, any> | undefined
   for (const m of res.messages ?? []) {
     if (m?.command === 'Patch' && Array.isArray(m.ops) && m.ops.length) out.patches.push(m.ops)
+    // ClassCAD 21.3.0 and later send the server's own frame
+    else if (m?.command === 'StructurePatch' && Array.isArray(m.structurePatch) && m.structurePatch.length) out.patches.push(m.structurePatch)
     else if (m?.command === 'ErrorMessage' && Number(m.attributes?.errorState) >= 2)
       side.push({ level: ERROR, levelStr: 'ERROR', code: m.attributes?.errorCode ?? 0, message: String(m.attributes?.errorMessage ?? 'engine error') })
     else if (m?.command === 'Result') answer ??= m

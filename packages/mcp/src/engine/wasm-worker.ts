@@ -152,7 +152,11 @@ function execute(msg: ExecMsg): void {
       (mod: any, ptr: number, len: number) => {
         try {
           const bytes = mod.HEAPU8.slice(ptr, ptr + len)
-          binaryMessages.push(JSON.parse(inflateRawSync(Buffer.from(bytes)).toString()))
+          const pkg = JSON.parse(inflateRawSync(Buffer.from(bytes)).toString())
+          // From ClassCAD 21.3.0 a package comes as a server's Graphic frame, { command: 'Graphic', _from_,
+          // _transactionID_, graphic: { containers, properties } }; before, as the graphic itself. Passed on as
+          // the graphic, the form every reader here (the client's caches, the hub) and every app takes.
+          binaryMessages.push(pkg?.command === 'Graphic' && pkg.graphic && typeof pkg.graphic === 'object' ? pkg.graphic : pkg)
         } catch (err) {
           decodeErrors.push(`binary package: ${errorText(err)}`)
         }

@@ -763,10 +763,16 @@ export async function connect(url: string = DEFAULT_URL, opts: ConnectOptions = 
     if (cfg && typeof cfg.sendGraphic_Kernel === 'boolean') knownKernel = cfg.sendGraphic_Kernel
     return cfg as Record<string, unknown>
   }
+  // The MCP's own engine always emits everything, for every command: its graphic reaches this client and the
+  // apps docked into it (share/hub.ts) only as each command's packages, as a GetTree of the WASM brings none. So
+  // the commands never reach it, and the answer has no flags, as from an engine without them: runScript does not
+  // suppress, a pull switches nothing. (ClassCAD 21.3.0 is the first WASM to obey them; 21.2.0 answered "".)
   async function getEmissionConfig(): Promise<Record<string, unknown>> {
+    if (transport === 'wasm') return {}
     return rememberKernel((await request('GetEmissionConfig', {}, { track: false })).result as Record<string, unknown>)
   }
   async function setEmissionConfig(partial: Record<string, unknown>): Promise<Record<string, unknown>> {
+    if (transport === 'wasm') return {}
     return rememberKernel((await request('SetEmissionConfig', { config: partial }, { track: false })).result as Record<string, unknown>)
   }
 

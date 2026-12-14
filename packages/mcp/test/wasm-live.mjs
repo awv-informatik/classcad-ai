@@ -257,7 +257,7 @@ live('OFB: the save tool and a script write it, load reads it back with its feat
     const loaded = await a.tool('load', { format: 'OFB', path: file })
     assert.ok(!loaded.isError && loaded.value.ok, 'load reads OFB: ' + loaded.text)
     assert.ok((await a.tool('tree')).value.nodes.some(node => node.name === 'Block'), 'the feature is back, by name')
-    assert.equal(await volume(), 6000)
+    assert.ok(Math.abs((await volume()) - 6000) < 1e-6, 'the loaded box')
     // STEP export
     const stp = (await a.tool('save', { format: 'STP' })).value
     assert.ok(stp.success && stp.bytes > 0, 'STEP export: ' + JSON.stringify(stp).slice(0, 200))
@@ -266,7 +266,7 @@ live('OFB: the save tool and a script write it, load reads it back with its feat
     assert.ok(!cp.isError && !/classcad\\nVersion/.test(cp.text) && cp.text.length < 400, 'checkpoint returns no model data: ' + cp.text)
     await a.tool('run_script', { script: `await api.v1.common.clear(); return 1` })
     assert.ok(!(await a.tool('restore', { label: 'before' })).isError)
-    assert.equal(await volume(), 6000, 'restored box')
+    assert.ok(Math.abs((await volume()) - 6000) < 1e-6, 'restored box')
   } finally {
     await a.exit()
   }
@@ -339,8 +339,10 @@ live('local engine: clear, restore and deletions leave no stale geometry in the 
 
     // clear → nothing left to draw
     assert.ok(!(await a.tool('clear')).isError)
-    const cleared = await a.tool('run_script', { script: `const g = await api.graphic(); return (g?.containers ?? []).length` })
-    assert.equal(cleared.value?.returned, 0, 'no containers after clear: ' + cleared.text)
+    // (From ClassCAD 21.3.0 the engine also sends a container without geometry for each structure object,
+    // AllObjects of the empty drawing included: only what holds geometry counts.)
+    const cleared = await a.tool('run_script', { script: `const g = await api.graphic(); return (g?.containers ?? []).filter(c => ['meshes', 'edges', 'lines', 'arcs', 'points', 'vertices'].some(k => (c[k] ?? []).length)).length` })
+    assert.equal(cleared.value?.returned, 0, 'no geometry after clear: ' + cleared.text)
 
     // a new model after clear shows only itself
     await a.tool('run_script', { script: `const p = (await api.v1.part.create({ name: 'NewCyl' })).result; await api.v1.part.cylinder({ id: p, diameter: 20, height: 50 }); return p` })

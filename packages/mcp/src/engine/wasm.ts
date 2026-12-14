@@ -205,6 +205,12 @@ export async function startLocalEngine(opts: LocalWasmOptions): Promise<LocalEng
       worker.postMessage({ type: 'execute', id, command })
     })
 
+  // From ClassCAD 21.3.0 the engine reports every command call and its return as an INFO (level 31) on the
+  // Result, which lifts every success to maxLevel 31. Messages from WARNING up, as before. (21.2.0 answers "".)
+  await execute({ command: 'SetEmissionConfig', commandVersion: 'v1', transactionID: 'engine-start', config: { sendMessages_MinLevel: 41 } }).catch(err =>
+    log(`WASM engine: could not set the message level (${(err as Error).message})`),
+  )
+
   return {
     execute,
     ping: async (timeoutMs = 10_000) => {

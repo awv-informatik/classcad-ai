@@ -61,6 +61,20 @@ try {
     const a1 = Object.values(t).find(n => n.class === 'CC_ProductReference' && n.name === 'A1')
     return (await api.v1.assembly.calculateMassProperties({ id: a1.id })).result.volume` })
   assert.ok(!measure.isError, measure.text)
+  // ClassCAD 21.3.0 no longer materializes: measuring an instance leaves the instances drawing from their templates.
+  // Then nothing warns, and the OFB reopens as it was. Older engines materialize all three, and the MCP says so.
+  flow: {
+  const listed = await tool('run_script', { script: 'return Object.values(await api.tree({ refresh: true })).filter(n => n.class === "CC_ProductReference" && n.geometryIdList).length' })
+  if (listed.value.returned === 0) {
+    assert.ok(!measure.value.warnings, 'nothing materialized, nothing to warn about: ' + measure.text)
+    const saved = await tool('save', { format: 'OFB', path: join(dir, 'measured.ofb') })
+    assert.ok(!saved.isError && !saved.value.warning, 'save OFB has nothing to warn about: ' + saved.text)
+    assert.ok((await tool('load', { format: 'OFB', path: join(dir, 'measured.ofb') })).value.ok)
+    const after = await tool('run_script', { script: 'return Object.values(await api.tree({ refresh: true })).filter(n => n.class === "CC_ProductReference").map(n => [n.name, !!n.geometryIdList])' })
+    assert.deepEqual(after.value.returned.sort(), [['A1', false], ['A2', false], ['B1', false]], 'reopened: every instance draws from its template')
+    console.log('mcp materialized-live: ok (the engine does not materialize measured instances)')
+    break flow
+  }
   assert.match(measure.value.warnings?.[0] ?? '', /materialized 3 instance\(s\)/, 'measuring one instance materializes all three: ' + measure.text)
 
   const again = await tool('run_script', { script: 'return 1' })
@@ -91,6 +105,7 @@ try {
   const after = await tool('run_script', { script: 'return Object.values(await api.tree({ refresh: true })).filter(n => n.class === "CC_ProductReference").map(n => [n.name, !!n.geometryIdList])' })
   assert.deepEqual(after.value.returned.sort(), [['A1', false], ['A2', false], ['B1', false]], 'reopened: every instance draws from its template')
   console.log('mcp materialized-live: ok')
+  }
 } finally {
   p.stdin.end()
   p.kill()

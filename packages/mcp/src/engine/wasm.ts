@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url'
 import { engineKey } from './key.js'
 
 /** The ClassCAD release the MCP hosts (the same the buerli apps load). */
-export const DEFAULT_WASM_VERSION = '21.2.0'
+export const DEFAULT_WASM_VERSION = '21.3.0'
 export const DEFAULT_WASM_ORIGIN = 'http://localhost'
 /** Files of one release under https://awvstatic.com/classcad/download/release/<version>/wasm/. */
 export const WASM_ASSETS = ['ClassCADWasm.js', 'ClassCADWasm.wasm', 'lgs2d.wasm', 'lgs3d.wasm', 'ExpWasm.wasm', 'classcad.cfe', 'filterconfig.json']

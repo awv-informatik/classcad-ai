@@ -1,5 +1,5 @@
-import { init, WSClient } from '@buerli.io/classcad'
-import { Buerligons } from '@buerli.io/buerligons'
+import { init, WSClient } from '@classcad/client'
+import { Buerligons } from '@classcad/modeler'
 import { createRoot } from 'react-dom/client'
 
 // The page is opened with the invite of the session it shows (?invite=…), and joins it where the MCP serves it: at

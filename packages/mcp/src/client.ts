@@ -58,7 +58,23 @@ const READS = new Set(['GetTree', 'Sync', 'GetEmissionConfig', 'SetEmissionConfi
 
 const DEFAULT_URL = 'ws://0.0.0.0:9094/'
 const REQUEST_TIMEOUT = 30_000
+/** Loading/importing/saving whole models can take minutes in WASM (e.g. ~90s for large STEP/OFB files). */
+const LOAD_TIMEOUT = 300_000
 const CONNECT_TIMEOUT = 5_000
+/** Engine methods that parse or serialize whole model files and legitimately exceed REQUEST_TIMEOUT in WASM. */
+const LONG_METHODS = new Set([
+  'v1.common.load',
+  'v1.common.save',
+  'v1.part.importFeature',
+  'v1.assembly.loadProduct',
+])
+
+function isLongRequest(command: string, extra: object): boolean {
+  if (command !== 'Execute') return false
+  const tasks = (extra as { task?: unknown }).task
+  if (!Array.isArray(tasks)) return false
+  return tasks.some(t => t && typeof t === 'object' && Object.keys(t as Record<string, unknown>).some(k => LONG_METHODS.has(k)))
+}
 /** How often an 'auto' session that fell back to WASM looks for a worker again (ms). */
 const WORKER_PROBE_MS = 3_000
 
@@ -105,6 +121,7 @@ type Id = number | string
 export type ConnectOptions = {
   graphics?: boolean // default true — include kernel graphics in pulls
   requestTimeoutMs?: number
+  loadTimeoutMs?: number
   connectTimeoutMs?: number
   debug?: boolean // default false — disables all timeouts
   sessionId?: string | null // optional — initial session id to send as ClassCAD-Session-Id header
@@ -513,20 +530,24 @@ export async function connect(url: string = DEFAULT_URL, opts: ConnectOptions = 
     entry.resolve(normalizeResult(frame))
   }
 
-  async function request<T = unknown>(command: string, extra: object = {}, o: { track?: boolean } = {}): Promise<ApiResult<T>> {
+  async function request<T = unknown>(command: string, extra: object = {}, o: { track?: boolean; timeoutMs?: number } = {}): Promise<ApiResult<T>> {
     if (outcomeUnknown) throw new Error('Session outcome unknown after request timeout; reconnect before further work')
     lastUse = Date.now()
     await ensureOpen()
     if (o.track !== false) version++
     const transactionID = randomUUID()
+    const long = isLongRequest(command, extra)
+    const timeoutMs = debug
+      ? undefined
+      : o.timeoutMs ?? (long ? (opts.loadTimeoutMs ?? Math.max(opts.requestTimeoutMs ?? 0, LOAD_TIMEOUT)) : (opts.requestTimeoutMs ?? REQUEST_TIMEOUT))
     return new Promise((resolve, reject) => {
-      pending.register(transactionID, { resolve: resolve as (r: ApiResult) => void, reject, at: version }, { command, timeoutMs: debug ? undefined : opts.requestTimeoutMs ?? REQUEST_TIMEOUT, onTimeout: () => {
+      pending.register(transactionID, { resolve: resolve as (r: ApiResult) => void, reject, at: version }, { command, timeoutMs, onTimeout: () => {
         // The local engine runs one command at a time on its own thread: one
         // that does not answer is stuck, and everything queued behind it with
         // it. Retire it — the next command starts a new one (empty drawing).
         if (transport === 'wasm' && localEngine && !localEngine.closed) {
-          log(`local WASM engine did not answer ${command} within the request timeout — retired; the next command starts a new engine with an empty drawing`)
-          localEngine.close(`did not answer ${command} within the request timeout`)
+          log(`local WASM engine did not answer ${command} within ${timeoutMs}ms — retired; the next command starts a new engine with an empty drawing`)
+          localEngine.close(`did not answer ${command} within ${timeoutMs}ms`)
         } else outcomeUnknown = true
       } })
       // No emission flags travel with a request — the engine keeps them per
@@ -735,8 +756,8 @@ export async function connect(url: string = DEFAULT_URL, opts: ConnectOptions = 
     await openWasm()
   }
 
-  function execute<T = unknown>(task: object): Promise<ApiResult<T>> {
-    return request<T>('Execute', { task: [task], options: { undoable: false } })
+  function execute<T = unknown>(task: object, o: { timeoutMs?: number } = {}): Promise<ApiResult<T>> {
+    return request<T>('Execute', { task: [task], options: { undoable: false } }, o)
   }
 
   function close(): void {

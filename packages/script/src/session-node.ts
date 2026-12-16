@@ -31,6 +31,21 @@ import type { Envelope, ScriptSession, Task } from './types.js'
 
 const DEFAULT_URL = 'ws://0.0.0.0:9094/'
 const REQUEST_TIMEOUT = 30_000
+/** Loading/importing/saving whole models can take minutes in WASM (e.g. ~90s for large STEP/OFB files). */
+const LOAD_TIMEOUT = 300_000
+const LONG_METHODS = new Set([
+  'v1.common.load',
+  'v1.common.save',
+  'v1.part.importFeature',
+  'v1.assembly.loadProduct',
+])
+
+function isLongRequest(command: string, extra: Record<string, unknown>): boolean {
+  if (command !== 'Execute') return false
+  const tasks = extra.task
+  if (!Array.isArray(tasks)) return false
+  return tasks.some(t => t && typeof t === 'object' && Object.keys(t as Record<string, unknown>).some(k => LONG_METHODS.has(k)))
+}
 
 import { PULL_GRAPHIC_ON, SUPPRESS_EMISSION } from './emission.js'
 // Re-exported for existing importers; the profiles live in ./emission.ts.
@@ -41,6 +56,7 @@ const READS = new Set(['GetTree', 'Sync', 'GetEmissionConfig', 'SetEmissionConfi
 
 export interface NodeSessionOptions {
   requestTimeoutMs?: number
+  loadTimeoutMs?: number
   connectTimeoutMs?: number
   /** Include kernel graphics in pulls (api.graphic()). @defaultValue true */
   graphics?: boolean
@@ -166,13 +182,17 @@ export async function connectSession(url: string = DEFAULT_URL, opts: NodeSessio
   })
 
 
-  function request(command: string, extra: Record<string, unknown> = {}, o: { track?: boolean } = {}): Promise<Envelope> {
+  function request(command: string, extra: Record<string, unknown> = {}, o: { track?: boolean; timeoutMs?: number } = {}): Promise<Envelope> {
     if (outcomeUnknown) return Promise.reject(new Error('Session outcome unknown after request timeout; reconnect before further work'))
     if (o.track !== false) version++
     const transactionID = randomUUID()
+    const long = isLongRequest(command, extra)
+    const timeoutMs = debug
+      ? undefined
+      : o.timeoutMs ?? (long ? (opts.loadTimeoutMs ?? Math.max(opts.requestTimeoutMs ?? 0, LOAD_TIMEOUT)) : (opts.requestTimeoutMs ?? REQUEST_TIMEOUT))
     return new Promise<Envelope>((resolve, reject) => {
       // `at`: the model version this request's Result describes.
-      pending.register(transactionID, { resolve, reject, at: version }, { command, timeoutMs: debug ? undefined : opts.requestTimeoutMs ?? REQUEST_TIMEOUT, onTimeout: () => { outcomeUnknown = true } })
+      pending.register(transactionID, { resolve, reject, at: version }, { command, timeoutMs, onTimeout: () => { outcomeUnknown = true } })
       // No emission flags travel with a request — the engine keeps them per
       // connection (see SUPPRESS_EMISSION / setEmissionConfig).
       try { send({ command, commandVersion: 'v1', transactionID, ...extra }) }

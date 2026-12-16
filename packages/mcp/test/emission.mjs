@@ -137,3 +137,48 @@ test('successful connection survives its handshake timeout', async () => {
     await worker.close()
   }
 })
+
+test('file load/import/save get the longer load timeout instead of timing out at requestTimeoutMs', async () => {
+  const { WebSocketServer } = await import('ws')
+  const wss = new WebSocketServer({ port: 0 })
+  await new Promise(r => wss.once('listening', r))
+  const port = wss.address().port
+  wss.on('connection', ws => {
+    ws.on('message', data => {
+      const req = JSON.parse(data.toString())
+      const method = req.command === 'Execute' ? Object.keys(req.task?.[0] ?? {})[0] : ''
+      const delay = method && method !== 'v1.common.setDatabaseSettings' ? 120 : 0
+      setTimeout(() => {
+        if (ws.readyState !== 1) return
+        ws.send(JSON.stringify({
+          command: 'Result',
+          _from_: req.command,
+          _transactionID_: req.transactionID,
+          result: { result: 1 },
+          maxLevel: 0,
+          messages: [],
+          structure: { root: 1, currentProduct: 4, currentInstance: 0, tree: { 4: { id: 4, class: 'CC_Part', name: 'P' } } },
+        }))
+      }, delay)
+    })
+  })
+  const c = await connect(`ws://127.0.0.1:${port}/`, { engine: 'drogon', requestTimeoutMs: 40, loadTimeoutMs: 500 })
+  const cShortLoad = await connect(`ws://127.0.0.1:${port}/`, { engine: 'drogon', requestTimeoutMs: 40, loadTimeoutMs: 40 })
+  const cNormal = await connect(`ws://127.0.0.1:${port}/`, { engine: 'drogon', requestTimeoutMs: 40 })
+  try {
+    // Long file operations survive beyond requestTimeoutMs (40ms) and complete after 120ms
+    for (const method of ['v1.common.load', 'v1.common.save', 'v1.part.importFeature', 'v1.assembly.loadProduct']) {
+      const r = await c.execute({ [method]: [{}] })
+      assert.equal(r.maxLevel, 0, `${method} should succeed beyond requestTimeoutMs`)
+    }
+    // Load still respects loadTimeoutMs when exceeded
+    await assert.rejects(cShortLoad.execute({ 'v1.common.load': [{}] }), /timeout/i)
+    // Regular commands still use requestTimeoutMs
+    await assert.rejects(cNormal.execute({ 'v1.part.create': [{ name: 'P' }] }), /timeout/i)
+  } finally {
+    c.close()
+    cShortLoad.close()
+    cNormal.close()
+    await new Promise(r => wss.close(r))
+  }
+})

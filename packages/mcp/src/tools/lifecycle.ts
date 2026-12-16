@@ -15,6 +15,31 @@ async function materializedWarning(client: Client): Promise<{ warning?: string }
   return n ? { warning: `${n} instance(s) are materialized: ${MATERIALIZED_NOTE}` } : {}
 }
 
+/** Keep MCP hosts from timing out long WASM loads/restores when they supply a progressToken. */
+async function withProgressHeartbeat<T>(
+  extra: { _meta?: { progressToken?: string | number }; sendNotification: (n: any) => Promise<void> },
+  message: string,
+  run: () => Promise<T>,
+): Promise<T> {
+  const token = extra?._meta?.progressToken
+  if (token === undefined) return run()
+  let tick = 0
+  const ping = () => {
+    void extra.sendNotification({
+      method: 'notifications/progress',
+      params: { progressToken: token, progress: ++tick, message },
+    }).catch(() => {})
+  }
+  ping()
+  const timer = setInterval(ping, 10_000)
+  timer.unref?.()
+  try {
+    return await run()
+  } finally {
+    clearInterval(timer)
+  }
+}
+
 export function registerLifecycleTools(server: McpServer, client: Client): void {
   server.registerTool(
     'clear',
@@ -105,7 +130,7 @@ export function registerLifecycleTools(server: McpServer, client: Client): void 
         content: z.string().optional().describe('Base64-encoded payload, when there is no file.'),
       },
     },
-    async ({ format, path, content }) => {
+    async ({ format, path, content }, extra) => {
       const fail = (error: string) => ({ isError: true, content: [{ type: 'text' as const, text: JSON.stringify({ format, ok: false, error }) }] })
       if ((path === undefined) === (content === undefined)) return fail('Give exactly one of path and content.')
       let data = content as string
@@ -122,9 +147,11 @@ export function registerLifecycleTools(server: McpServer, client: Client): void 
       }
       // NOTE: the engine's load parameter is `data` (a prior save's payload) —
       // `content` is silently ignored (error 1004 "Either data, file or url…").
-      const r = await client.execute({
-        'v1.common.load': [{ format, encoding: 'base64', data, doClear: 1 }],
-      })
+      const r = await withProgressHeartbeat(extra, `Loading ${format} model…`, () =>
+        client.execute({
+          'v1.common.load': [{ format, encoding: 'base64', data, doClear: 1 }],
+        }),
+      )
       return {
         content: [{
           type: 'text',
@@ -208,7 +235,7 @@ export function registerLifecycleTools(server: McpServer, client: Client): void 
         label: z.string().optional().describe('Checkpoint name. Default: the most recently created one.'),
       },
     },
-    async ({ label }) => {
+    async ({ label }, extra) => {
       const m = bucket()
       if (m.size === 0) {
         return { isError: true, content: [{ type: 'text' as const, text: JSON.stringify({ error: 'No checkpoints exist for this session. Create one with checkpoint first.' }) }] }
@@ -220,7 +247,9 @@ export function registerLifecycleTools(server: McpServer, client: Client): void 
       if (!snap) {
         return { isError: true, content: [{ type: 'text' as const, text: JSON.stringify({ error: `No checkpoint named "${name}".`, available: [...m.keys()] }) }] }
       }
-      const r = await client.execute({ 'v1.common.load': [{ format: 'OFB', encoding: 'base64', data: snap.data, doClear: 1 }] })
+      const r = await withProgressHeartbeat(extra, `Restoring checkpoint "${name}"…`, () =>
+        client.execute({ 'v1.common.load': [{ format: 'OFB', encoding: 'base64', data: snap.data, doClear: 1 }] }),
+      )
       return {
         content: [{
           type: 'text' as const,

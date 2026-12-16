@@ -22,7 +22,7 @@ import { appAvailable, joinedHere, listen as listenForApps, waitForPage, SESSION
 import { relayUrl } from './share/relay.js'
 import { sharingFromEnv, showFromEnv, type Show } from './share/session.js'
 
-export const VERSION = '0.7.0'
+export const VERSION = '0.7.1'
 
 /** True for an address sessions are joined on (share/server.ts on this machine, or the share relay): an app's own engine, or another agent's. */
 const hostedOnThisMachine = (url: string): boolean => {
@@ -151,7 +151,7 @@ export async function createMcpServer(opts: McpServerOptions): Promise<{ server:
     {
       title: 'Switch session',
       description:
-        'Make this the FIRST call of a drawing (drawing: "new") when the user names a session or hands you a session/token URL — a drawing opens its engine link lazily, so its first tool call decides which session it is. Modes: (1) sessionId — attaches to a named ClassCAD session (ClassCAD-Session-Id header) on the configured worker; empty/omitted = fresh worker-assigned session. (2) url — a ws(s):// URL from a multi-client server, typically carrying an invite token (wss://host/?invite=…); connected VERBATIM. (3) an http(s):// APP SHARE LINK from a buerli app\'s Session Management (…?invite=…): the MCP joins the app\'s session as a guest, wherever its engine runs — on a ClassCAD server (the token is applied to the configured worker URL) or in the app\'s own page (WASM; the app must stay open: on this machine, or anywhere when it shares on the ClassCAD share relay, as buerligons.io does). Without a url the MCP runs its own session — and the user\'s app docks into THAT with the link `view` returns. (4) engine — WHICH ENGINE runs that own session: "drogon" = the configured ClassCAD worker (server), "wasm" = the MCP\'s OWN local engine (the published WASM build hosted in this process, no server and no browser needed; requires a configured key), "auto" (default) = the worker if reachable, otherwise the local engine. Use "drogon" when the user says to connect to their (Drogon/ClassCAD) server, "wasm" when they say WASM/local/offline; a token or URL always decides by itself. Reconnecting clears cached structure/graphic state — the next tool call repopulates it.',
+        'Make this the FIRST call of a drawing (drawing: "new") when the user names a session or hands you a session/token URL — a drawing opens its engine link lazily, so its first tool call decides which session it is. Modes: (1) sessionId — attaches to a named ClassCAD session (ClassCAD-Session-Id header) on the configured worker; empty/omitted = fresh worker-assigned session. (2) url — a ws(s):// URL from a multi-client server, typically carrying an invite token (wss://host/?invite=…); connected VERBATIM. (3) an http(s):// APP SHARE LINK from a ClassCAD app\'s Session Management (…?invite=…): the MCP joins the app\'s session as a guest, wherever its engine runs — on a ClassCAD server (the token is applied to the configured worker URL) or in the app\'s own page (WASM; the app must stay open: on this machine, or anywhere when it shares on the ClassCAD share relay, as modeler.classcad.ch does). Without a url the MCP runs its own session — and the user\'s app docks into THAT with the link `view` returns. (4) engine — WHICH ENGINE runs that own session: "drogon" = the configured ClassCAD worker (server), "wasm" = the MCP\'s OWN local engine (the published WASM build hosted in this process, no server and no browser needed; requires a configured key), "auto" (default) = the worker if reachable, otherwise the local engine. Use "drogon" when the user says to connect to their (Drogon/ClassCAD) server, "wasm" when they say WASM/local/offline; a token or URL always decides by itself. Reconnecting clears cached structure/graphic state — the next tool call repopulates it.',
       inputSchema: {
         sessionId: z.string().optional()
           .describe('Target session id (named-session model, worker only). Empty string or omitted = no header (worker-assigned session).'),
@@ -186,7 +186,7 @@ export async function createMcpServer(opts: McpServerOptions): Promise<{ server:
           }
           // Whose session the invite is for, the link does not say. An app that
           // runs the engine in its own page offers its invites on this machine's
-          // listener or on the share relay (buerligons.io), and so does every MCP
+          // listener or on the share relay (modeler.classcad.ch), and so does every MCP
           // session; any other invite is a ClassCAD server's.
           const relay = relayUrl()
           const local = async () => `ws://127.0.0.1:${(await listenForApps()).port}${SESSION_PATH}/?invite=${encodeURIComponent(invite)}`
@@ -198,7 +198,7 @@ export async function createMcpServer(opts: McpServerOptions): Promise<{ server:
               wsUrl = null
               joined = true
             } catch (err) {
-              // Not the server's. A page that shares on the relay (buerligons.io), or an MCP session shared with
+              // Not the server's. A page that shares on the relay (modeler.classcad.ch), or an MCP session shared with
               // `share`, is joined there, from anywhere.
               try {
                 if (!relay) throw new Error('no relay')

@@ -303,7 +303,7 @@ test('hub: a guest piped through to a ClassCAD server cannot switch them off eit
   const g = new WebSocket(`${SESSION}/?invite=${invite.invite}`)
   try {
     await new Promise((resolve, reject) => { g.once('open', resolve); g.once('error', reject) })
-    // What Buerligons sends on connect (before the server is reached, here), then anything else
+    // What ClassCAD Modeler sends on connect (before the server is reached, here), then anything else
     const app = { isGraphicEnabled: true, isCCGraphicEnabled: false, isInvisibleGraphicEnabled: true, isSketchGraphicEnabled: false, facetingParamsMode: 1, chordHeightTol: 0.1, angleTol: 0, doCurveTessellation: false }
     g.send(JSON.stringify({ command: 'Execute', commandVersion: 'v1', transactionID: 't1', task: [{ 'v1.common.setDatabaseSettings': [app] }] }))
     const other = '{"command":"Execute","commandVersion":"v1","transactionID":"t2","task":[{"v1.part.box":[{"id":4}]}]}'

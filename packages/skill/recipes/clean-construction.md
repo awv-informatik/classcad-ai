@@ -279,7 +279,7 @@ await asm.update3DConstraintValue({ id: pitch, name: 'Z_ROTATION', value: '20deg
 
 **Never measure an instance.** `calculateMassProperties({ id: instanceId })` materializes EVERY
 instance of the assembly (`isDirty` 0 and an own `geometryIdList`, also for instances of other
-templates). After an OFB save and load those lists point at nothing, so Buerligons and buerli
+templates). After an OFB save and load those lists point at nothing, so ClassCAD Modeler and SDK
 apps — which draw an instance from its `geometryIdList` when it has one — show only the
 instances that were never measured (in the case above: only the two sub-assemblies), and
 buerli-modeler hung on the file ("Maximum update depth exceeded"). Measuring templates or the

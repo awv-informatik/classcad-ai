@@ -25,8 +25,8 @@
     },
     "v1.assembly.calculateMassProperties": {
       "full": {
-        "chars": 5714,
-        "sha": "c5d6b58f10d7",
+        "chars": 5717,
+        "sha": "13394371c628",
         "headings": [
           "# v1.assembly.calculateMassProperties",
           "# Detailed notes",
@@ -3002,8 +3002,8 @@
     },
     "v1.part.entityInjection": {
       "full": {
-        "chars": 4236,
-        "sha": "625bf264955a",
+        "chars": 4242,
+        "sha": "3dd640528741",
         "headings": [
           "# v1.part.entityInjection",
           "# Detailed notes",

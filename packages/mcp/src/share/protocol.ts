@@ -42,7 +42,7 @@ export const SELECT_CHANNEL = 'select'
 
 /** What a participant says about itself on the 'client' channel. */
 export type ClientIdentity = {
-  /** The program: 'buerligons', 'classcad-mcp', … */
+  /** The program: 'classcad-modeler', 'classcad-mcp', … */
   app: string
   version?: string
   /** A name to show for this participant ("Claude Code"). */

@@ -1,5 +1,5 @@
 // Live counterpart of share.mjs for a session on a ClassCAD worker. An app
-// that docks sets database settings of its own (Buerligons does on every
+// that docks sets database settings of its own (ClassCAD Modeler does on every
 // connect: doCurveTessellation off, which puts the brep edges of a container
 // into `lines`/`arcs` and leaves no `edges`); a script of the MCP's must still
 // see `edges`, as packages/script/docs/DATA.md promises.
@@ -35,7 +35,7 @@ const sessionFor = c => ({
   getEmissionConfig: () => c.getEmissionConfig(), setEmissionConfig: p => c.setEmissionConfig(p),
 })
 
-/** What Buerligons sets on every connect (buerligons/src/initBuerli.ts). */
+/** What ClassCAD Modeler sets on every connect. */
 const APP_SETTINGS = { isGraphicEnabled: true, isCCGraphicEnabled: false, isInvisibleGraphicEnabled: true, isSketchGraphicEnabled: false, facetingParamsMode: 1, chordHeightTol: 0.1, angleTol: 0, doCurveTessellation: false }
 
 /** An app in the session: its requests, answered by their Results. */

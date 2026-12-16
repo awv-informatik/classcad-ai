@@ -1,6 +1,6 @@
 // Materialized instances. calculateMassProperties on an INSTANCE gives every instance of the
 // assembly its own geometryIdList (isDirty 0). Saved as OFB, those lists reopen as [0], and
-// Buerligons / buerli apps — which draw an instance from its geometryIdList when it has one —
+// ClassCAD Modeler / SDK apps — which draw an instance from its geometryIdList when it has one —
 // show nothing for it. Instances that were never measured (also those loaded from STEP) carry
 // no list, so a list on a template-level instance is the signal.
 
@@ -16,5 +16,5 @@ export function materializedInstances(tree: Record<string, TreeNode> | null | un
 
 export const MATERIALIZED_NOTE =
   'calculateMassProperties on an instance materialized them (own geometryIdList). Saved as OFB, they reopen ' +
-  'invisible in Buerligons and buerli apps. Measure templates and the root instead, and re-create these ' +
+  'invisible in ClassCAD Modeler and SDK apps. Measure templates and the root instead, and re-create these ' +
   'instances in place (same transformation and name) before saving — docs(["recipes/clean-construction"]), section 4.'

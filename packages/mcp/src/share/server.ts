@@ -1,6 +1,6 @@
 // share/server.ts — where sessions are joined on this machine: the local listener.
 //
-//   http://127.0.0.1:<port>/?invite=<token>     the app (Buerligons), docked into the session of that invite
+//   http://127.0.0.1:<port>/?invite=<token>     the app (ClassCAD Modeler), docked into the session of that invite
 //   ws://127.0.0.1:<port>/session/?invite=…     a session, joined as a guest: what a ClassCAD server's WebSocket is
 //   ws://127.0.0.1:<port>/session/?host=…       a page that hosts a session of its own and offers an invite here
 //   …/assets/…                                  the app's own files

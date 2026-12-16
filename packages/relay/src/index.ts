@@ -16,7 +16,7 @@
 //                                                     Cloudflare without running this Worker
 //
 // The host may also be a page: an app that runs the engine in its own tab
-// (buerli's WASMClient, Buerligons on buerligons.io) offers its invites here
+// (ClassCAD's WASMClient, ClassCAD Modeler on modeler.classcad.ch) offers its invites here
 // the way it offers them on an MCP's listener. A browser's WebSocket cannot
 // send an Authorization header, so a page names the protocol PAGE_PROTOCOL and
 // carries its sign-in as a second one, `bearer.<Firebase ID token>`. Nor does a

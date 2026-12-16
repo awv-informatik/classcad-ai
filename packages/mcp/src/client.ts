@@ -867,7 +867,7 @@ export async function connect(url: string = DEFAULT_URL, opts: ConnectOptions = 
   //   2. snapshot renders only the BaseWCSys axes because the renderer's
   //      pull has no current product to walk.
   // Both effects bite hardest when use_session attaches to a session another
-  // client (Buerligons, etc.) already has a model loaded in.
+  // client (ClassCAD Modeler, etc.) already has a model loaded in.
   async function bootstrapSession(): Promise<void> {
     try {
       await pull()

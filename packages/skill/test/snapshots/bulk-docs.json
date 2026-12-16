@@ -244,8 +244,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 9064,
-      "sha": "ff65aa1b65b4",
+      "chars": 9077,
+      "sha": "46d04022525a",
       "sections": [
         "# ═══ api/expressions ═══"
       ],
@@ -456,8 +456,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 23658,
-      "sha": "663f1657ff93",
+      "chars": 23661,
+      "sha": "37e68d90d7bc",
       "sections": [
         "# ═══ recipes/clean-construction ═══"
       ],
@@ -540,8 +540,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 6361,
-      "sha": "771bd842d85a",
+      "chars": 6364,
+      "sha": "954c309c84e8",
       "sections": [
         "# ═══ assembly/generic ═══"
       ],
@@ -792,8 +792,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 5761,
-      "sha": "3e556be862a3",
+      "chars": 5764,
+      "sha": "175d87f9df2b",
       "sections": [
         "# ═══ v1.assembly.calculateMassProperties ═══"
       ],
@@ -2920,8 +2920,8 @@
       ],
       "missing": [],
       "deferred": [],
-      "chars": 4271,
-      "sha": "8ad9bc6f0a3e",
+      "chars": 4277,
+      "sha": "e285a6e6d7c7",
       "sections": [
         "# ═══ v1.part.entityInjection ═══"
       ],
@@ -4976,8 +4976,8 @@
         "recipes/constrained-sketching",
         "recipes/verification"
       ],
-      "chars": 48029,
-      "sha": "b0050bcb06c7",
+      "chars": 48032,
+      "sha": "9f20ff231f4e",
       "sections": [
         "# ═══ response budget reached ═══",
         "# ═══ recipes/assembly-parameters ═══",
@@ -5013,8 +5013,8 @@
         "api/sketch",
         "api/solid"
       ],
-      "chars": 48151,
-      "sha": "1e95431fda1a",
+      "chars": 48154,
+      "sha": "dd4e74a4862e",
       "sections": [
         "# ═══ response budget reached ═══",
         "# ═══ recipes/assembly-parameters ═══",
@@ -5063,8 +5063,8 @@
         "v1.assembly.getMetadata",
         "v1.assembly.getParallel"
       ],
-      "chars": 48187,
-      "sha": "aedcc49457e8",
+      "chars": 48190,
+      "sha": "d0ac31f37797",
       "sections": [
         "# ═══ response budget reached ═══",
         "# ═══ v1.assembly.assemblyTemplate ═══",

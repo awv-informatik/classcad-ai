@@ -2,7 +2,7 @@
 //
 //   node scripts/build-app.mjs
 //
-// The app is packages/app (@classcad/mcp-app): ClassCAD Modeler (Buerligons), from the npm package @classcad/modeler,
+// The app is packages/app (@classcad/mcp-app): ClassCAD Modeler, from the npm package @classcad/modeler,
 // in a page that joins the session it was opened with at /session on the address it came from, which is where this
 // MCP serves it and its session. Its build goes to app/; `npm run build` copies app/ into dist/app/, and a build
 // without it has the read-only 3D view instead of the app. The modeler is developed in the sdkjs repository

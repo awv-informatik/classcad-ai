@@ -14,7 +14,7 @@ the MCP (anywhere, behind any firewall)                     the relay (Cloudflar
 - **Our servers are not in it.** The Worker runs on Cloudflare's network; who may offer a session is checked there, against Google's public keys.
 - **The relay keeps nothing**: no model, no account, no log of what passed. A Durable Object holds the sockets of one invite and sleeps while nobody speaks (WebSocket hibernation), so an idle shared session costs nothing.
 - **The protocol is the MCP listener's.** A page that hosts its own session offers it on `ws://127.0.0.1:9098/session/?host=…` and meets its guests there (`share/server.ts` in the MCP); the relay speaks the same to the MCP. `src/index.ts` has it in full.
-- **A page offers here too.** An app that runs ClassCAD in its own tab (buerli's `WASMClient`; Buerligons on buerligons.io) offers its invites on the relay the way the MCP does, so its guests join from anywhere and no MCP has to run. A browser's WebSocket sends no headers, so the page names the protocol `classcad-session` and carries its sign-in as a second one, `bearer.<Firebase ID token>`; the relay answers with `classcad-session`. A browser does not see the status of a handshake that failed either: a page is refused with a close code instead, 4000 + the status (4401, 4403, 4409), and the reason.
+- **A page offers here too.** An app that runs ClassCAD in its own tab (`WASMClient`; ClassCAD Modeler on [modeler.classcad.ch](https://modeler.classcad.ch)) offers its invites on the relay the way the MCP does, so its guests join from anywhere and no MCP has to run. A browser's WebSocket sends no headers, so the page names the protocol `classcad-session` and carries its sign-in as a second one, `bearer.<Firebase ID token>`; the relay answers with `classcad-session`. A browser does not see the status of a handshake that failed either: a page is refused with a close code instead, 4000 + the status (4401, 4403, 4409), and the reason.
 
 ## Who gets in
 
@@ -29,7 +29,7 @@ Limits, all in `src/index.ts`: guests per session by the host's plan, 17 at most
 ## Run it
 
 ```bash
-npm run build:app -w @classcad/mcp     # the app guests open (once; Buerligons from npm, see the MCP's README)
+npm run build:app -w @classcad/mcp     # the app guests open (once; ClassCAD Modeler from npm, see the MCP's README)
 npm run dev -w @classcad/relay         # http://127.0.0.1:8787, no Cloudflare account needed
 CLASSCAD_RELAY_URL=http://127.0.0.1:8787 …   # in the MCP's env: `share` now hands out links to it
 ```

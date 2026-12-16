@@ -44,7 +44,7 @@ const SHARE_NOTE: Record<Sharing, string> = {
 
 /** The part of the server instructions about the app, written for the way this session's app reaches the user and for how it is shared. */
 export const appNote = (show: Show, sharing: Sharing = 'off'): string =>
-  'APP: every drawing has a live CAD app (Buerligons), docked into its engine. It shows every change as it happens, and the user can work in it too — turn the model, select, measure, edit sketches and features, export. ' +
+  'APP: every drawing has a live CAD app (ClassCAD Modeler), docked into its engine. It shows every change as it happens, and the user can work in it too — turn the model, select, measure, edit sketches and features, export. ' +
   REACH[show] +
   'Do NOT repeat the link unasked in later answers: it is said once per drawing. When the user asks where the model is, wants to see it again or asks for the link, call `view`: it knows whether they still have the app open, brings it up again if not, and returns the link. ' +
   SHARE_NOTE[sharing] +
@@ -145,7 +145,7 @@ export function registerViewTool(server: McpServer, share: Share, viewer: Viewer
     {
       title: app ? 'Open the app' : 'Open the 3D view',
       description: app
-        ? 'The live CAD app of this session (Buerligons), docked into the same engine: returns its link and says how to bring it up. Where the session is shared from the start the link is its share link (it works from anywhere); local: true returns the link that works on this machine only instead — for when the share link does not load. The app shows every change as it happens, and the user can work in it — turn and zoom, select, measure, edit sketches and features, export STEP or STL. Call it when the user asks to see, turn or edit the model, or asks for the link. If the user already has it open, nothing is opened. Otherwise it is opened in the user\'s default browser — or, when your host has a browser pane of its own, you are told to open the link there. open: false only returns the link; open: true opens the user\'s default browser whatever the host.'
+        ? 'The live CAD app of this session (ClassCAD Modeler), docked into the same engine: returns its link and says how to bring it up. Where the session is shared from the start the link is its share link (it works from anywhere); local: true returns the link that works on this machine only instead — for when the share link does not load. The app shows every change as it happens, and the user can work in it — turn and zoom, select, measure, edit sketches and features, export STEP or STL. Call it when the user asks to see, turn or edit the model, or asks for the link. If the user already has it open, nothing is opened. Otherwise it is opened in the user\'s default browser — or, when your host has a browser pane of its own, you are told to open the link there. open: false only returns the link; open: true opens the user\'s default browser whatever the host.'
         : 'The live 3D view of this session\'s model: returns its link and brings it up in the user\'s browser. The view follows every change, turns and zooms, has light and dark, and lets the user download STEP, STL or glTF. Call it when the user wants to see or turn the model; hand them the link as a clickable link on its own line. open: false only returns the link.',
       inputSchema: {
         open: z.boolean().optional().describe('true: open the user\'s default browser now. false: only return the link. Default: bring it up where it belongs, unless the user already has it open.'),

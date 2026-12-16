@@ -2,12 +2,12 @@
   "name": "@classcad/mcp-app",
   "private": true,
   "type": "module",
-  "description": "The app a ClassCAD MCP serves next to its sessions: Buerligons, joined to the session it was opened with. Built into ../mcp/app.",
+  "description": "The app a ClassCAD MCP serves next to its sessions: ClassCAD Modeler, joined to the session it was opened with. Built into ../mcp/app.",
   "scripts": {
     "build": "vite build"
   },
   "dependencies": {
-    "@classcad/modeler": "1.0.0",
+    "@classcad/modeler": "1.0.1-beta.20261216140001",
     "@classcad/client": "3.0.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",

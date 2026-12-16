@@ -334,8 +334,8 @@
       "count": 15,
       "docs": [
         "recipes/constrained-sketching [Step 1 — Analyze the Technical Drawing | Reading technical drawings — common conventions | ClassCAD Sketch API — Quick Reference]",
-        "recipes/direct-modeling-eif []",
-        "recipes/verification []"
+        "recipes/clean-construction []",
+        "recipes/direct-modeling-eif []"
       ]
     },
     "recipes/direct-modeling-eif": {

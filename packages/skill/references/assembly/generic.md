@@ -29,7 +29,7 @@ AllObjects (id=1)
 
 ## Propagation Rules (CRITICAL)
 
-Template modifications **propagate** to existing instances by default. **But** `calculateMassProperties(instanceId)` **materializes** instances: every instance of the assembly — all templates, not only the measured one's — gets its own geometry copy (`isDirty` 0 and a `geometryIdList` on the node). This note used to say they then stop receiving template updates; in a local 21.2.1 build (Oct 2026) template edits still reached them in-session. The lasting damage is the file: after an OFB save and load the lists read `[0]`, and Buerligons and buerli apps — which draw an instance from its `geometryIdList` when it has one — show nothing for those instances.
+Template modifications **propagate** to existing instances by default. **But** `calculateMassProperties(instanceId)` **materializes** instances: every instance of the assembly — all templates, not only the measured one's — gets its own geometry copy (`isDirty` 0 and a `geometryIdList` on the node). This note used to say they then stop receiving template updates; in a local 21.2.1 build (Oct 2026) template edits still reached them in-session. The lasting damage is the file: after an OFB save and load the lists read `[0]`, and ClassCAD Modeler and SDK apps — which draw an instance from its `geometryIdList` when it has one — show nothing for those instances.
 
 | Operation | Materializes? |
 |---|---|

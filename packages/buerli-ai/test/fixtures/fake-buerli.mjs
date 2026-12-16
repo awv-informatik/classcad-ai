@@ -2,7 +2,7 @@
 // browser session uses of them. Its graphic follows the database settings as ClassCAD's does:
 // with doCurveTessellation off a solid's brep edges come as `lines`, and it has no `edges`.
 
-/** Buerligons' own settings (initBuerli.ts), set on every 'connected'. */
+/** ClassCAD Modeler's own settings, set on every 'connected'. */
 export const APP_SETTINGS = { isGraphicEnabled: true, isCCGraphicEnabled: false, isSketchGraphicEnabled: false, doCurveTessellation: false }
 
 const bits = settings => Object.fromEntries(Object.entries(settings).map(([key, value]) => [key, value ? 1 : 0]))

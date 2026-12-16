@@ -61,9 +61,9 @@ if (!existsSync(new URL('../packages/mcp/app/index.html', import.meta.url)))
 const root = realpathSync(fileURLToPath(new URL('..', import.meta.url)))
 const engine = /export const DEFAULT_WASM_VERSION = '([^']+)'/.exec(readFileSync(join(root, 'packages/mcp/src/engine/wasm.ts'), 'utf8'))?.[1]
 if (!engine) fail('DEFAULT_WASM_VERSION is not in packages/mcp/src/engine/wasm.ts')
-// The SDK's client and the modeler, under their names since sdkjs 3.0.0 and before it.
+// The SDK's client (under its name since sdkjs 3.0.0 and before it) and the modeler.
 const CLIENT = ['@classcad/client', '@buerli.io/classcad']
-const MODELER = ['@classcad/modeler', '@buerli.io/buerligons']
+const MODELER = ['@classcad/modeler']
 const manifest = dir => JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))
 // where node loads a package from, for code in a directory: the nearest node_modules that has it
 const find = (name, from) => {
@@ -77,7 +77,7 @@ const find = (name, from) => {
 const dependency = (names, dir, what) => {
   const where = relative(root, dir).split(sep).join('/')
   const name = names.find(n => manifest(dir).dependencies?.[n])
-  if (!name) fail(`${where} depends on neither ${names.join(' nor ')}, the ${what}: no telling which ClassCAD the app is built against`)
+  if (!name) fail(`${where} ${names.length === 1 ? `does not depend on ${names[0]}` : `depends on neither ${names.join(' nor ')}`}, the ${what}: no telling which ClassCAD the app is built against`)
   return find(name, dir) ?? fail(`${name} is not installed for ${where}: npm install`)
 }
 const appDir = join(root, 'packages/app')

@@ -1,6 +1,6 @@
 # Expressions
 
-> Source: [buerligons.io/docs/Expressions](https://buerligons.io/docs/Expressions)
+> Source: [modeler.classcad.ch/docs/Expressions](https://modeler.classcad.ch/docs/Expressions/)
 
 ## Mathematical Expressions
 

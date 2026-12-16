@@ -63,7 +63,7 @@ const cogB = [0, 1, 2].map(i => o[i] + x[i] * c.x + y[i] * c.y + z[i] * c.z) // 
 `calculateMassProperties({ id: instanceId })` is not read-only. Every instance of the assembly — of
 every template, not only the measured one's — gets `isDirty` 0 and its own `geometryIdList` (probe:
 measuring A1 materialized A2 and B1 of a second template too). After an OFB save and load those
-lists read `[0]`. Buerligons and buerli apps draw an instance from its `geometryIdList` when it has
+lists read `[0]`. ClassCAD Modeler and SDK apps draw an instance from its `geometryIdList` when it has
 one, so the instances are invisible in the app, and buerli-modeler hung on such a file ("Maximum
 update depth exceeded"). Measuring the root (it clears `isDirty`, attaches no list) or a template is
 harmless; so are `api.tree()` and `api.graphic()`.

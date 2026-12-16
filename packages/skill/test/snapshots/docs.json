@@ -492,8 +492,8 @@
   },
   "api/expressions": {
     "read": {
-      "chars": 9037,
-      "sha": "0f23ab2a4cc4",
+      "chars": 9050,
+      "sha": "7fad44ddf77f",
       "headings": [
         "# Expressions",
         "## Mathematical Expressions",
@@ -511,8 +511,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 9037,
-      "sha": "0f23ab2a4cc4",
+      "chars": 9050,
+      "sha": "7fad44ddf77f",
       "headings": [
         "# Expressions",
         "## Mathematical Expressions",
@@ -917,8 +917,8 @@
   },
   "assembly/calculateMassProperties": {
     "read": {
-      "chars": 4142,
-      "sha": "a0c95c9df551",
+      "chars": 4145,
+      "sha": "68caf0df7965",
       "headings": [
         "# assembly.calculateMassProperties",
         "## Key Parameters",
@@ -930,8 +930,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 4142,
-      "sha": "a0c95c9df551",
+      "chars": 4145,
+      "sha": "68caf0df7965",
       "headings": [
         "# assembly.calculateMassProperties",
         "## Key Parameters",
@@ -1382,8 +1382,8 @@
   },
   "assembly/generic": {
     "read": {
-      "chars": 6333,
-      "sha": "a532b08541da",
+      "chars": 6336,
+      "sha": "258569504d38",
       "headings": [
         "# Assembly: Template vs Instance Paradigm",
         "## Key Concepts",
@@ -1399,8 +1399,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 6333,
-      "sha": "a532b08541da",
+      "chars": 6336,
+      "sha": "258569504d38",
       "headings": [
         "# Assembly: Template vs Instance Paradigm",
         "## Key Concepts",
@@ -4786,8 +4786,8 @@
   },
   "part/entityInjection": {
     "read": {
-      "chars": 3917,
-      "sha": "0bd61f9457c2",
+      "chars": 3923,
+      "sha": "1303198e0e15",
       "headings": [
         "# part.entityInjection",
         "## Key Parameters",
@@ -4802,8 +4802,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 3917,
-      "sha": "0bd61f9457c2",
+      "chars": 3923,
+      "sha": "1303198e0e15",
       "headings": [
         "# part.entityInjection",
         "## Key Parameters",
@@ -6718,8 +6718,8 @@
   },
   "recipes/clean-construction": {
     "read": {
-      "chars": 23620,
-      "sha": "0e59ea5ce12e",
+      "chars": 23623,
+      "sha": "7ff05374daeb",
       "headings": [
         "# Recipe: Clean construction — one template per shape, one feature per operation (parts and assembly models without clutter, duplication or feature creep)",
         "## The rules",
@@ -6734,8 +6734,8 @@
     },
     "describe": {
       "kind": "doc",
-      "chars": 23620,
-      "sha": "0e59ea5ce12e",
+      "chars": 23623,
+      "sha": "7ff05374daeb",
       "headings": [
         "# Recipe: Clean construction — one template per shape, one feature per operation (parts and assembly models without clutter, duplication or feature creep)",
         "## The rules",

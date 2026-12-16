@@ -96,7 +96,7 @@ test('mcp client: the graphic settings are put back after anyone else in the ses
     await c.getGraphic()
     assert.deepEqual(since(n), [], 'nothing to send while the graphic is current, nor after an app\'s pull')
 
-    // An app's Execute may have been its own setDatabaseSettings (Buerligons sends one on every connect)
+    // An app's Execute may have been its own setDatabaseSettings (ClassCAD Modeler sends one on every connect)
     await sibling('Execute')
     n = worker.frames.length
     await c.getGraphic()

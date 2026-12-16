@@ -1,5 +1,5 @@
 // The browser session's graphic database settings, on a fake buerli (fixtures/fake-buerli.mjs):
-// an app that sets its own on every connect (Buerligons, doCurveTessellation off), a reconnect,
+// an app that sets its own on every connect (ClassCAD Modeler, doCurveTessellation off), a reconnect,
 // another participant of the session. A script reads `container.edges` as DATA.md shows.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'

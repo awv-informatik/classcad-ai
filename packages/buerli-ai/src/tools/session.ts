@@ -80,7 +80,7 @@ const GRAPHIC_SETTINGS = { isGraphicEnabled: true, isCCGraphicEnabled: true, isS
 // are on: with doCurveTessellation off a solid carries `lines`/`arcs` and no
 // `edges`, and a script that reads `container.edges` fails. The settings are
 // the engine's, shared by everyone on it, and others set their own: an app on
-// every connect (Buerligons: tessellation off), so after every reconnect, and
+// every connect (ClassCAD Modeler: tessellation off), so after every reconnect, and
 // another participant of a shared session when it joins. The MCP client hears
 // every frame and ensures again after those. Here nothing tells: buerli
 // applies another participant's frames without a word, and a command that only

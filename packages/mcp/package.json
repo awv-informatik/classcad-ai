@@ -1,6 +1,6 @@
 {
   "name": "@classcad/mcp",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "mcpName": "io.github.awv-informatik/classcad",
   "description": "ClassCAD MCP server: build, verify and export 3D CAD parts and assemblies with the ClassCAD engine, running locally",
   "homepage": "https://classcad.ai",
@@ -56,7 +56,7 @@
     "ws": "^8.19.0",
     "zod": "^4.4.3",
     "@classcad/renderer": "^0.1.0",
-    "@classcad/script": "^0.2.0"
+    "@classcad/script": "^0.2.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
